@@ -30,12 +30,20 @@ from ..errors.get_message_report_drilldown_error import (
 from ..errors.get_message_report_error import GetMessageReportErrorBody, get_message_report_error_mapper
 from ..errors.send_a_message_error import SendAMessageErrorBody, send_a_message_error_mapper
 from ..models.api1_message_report_response import Api1MessageReportResponse
-from ..models.api1_message_report_response1 import Api1MessageReportResponse1
+from ..models.api1_message_report_response_get_message_report_drilldown import (
+    Api1MessageReportResponseGetMessageReportDrilldown,
+)
 from ..models.api1_message_request import Api1MessageRequest, Api1MessageRequestDict
-from ..models.api1_message_request1 import Api1MessageRequest1, Api1MessageRequest1Dict
+from ..models.api1_message_request_update_template_or_draft_message import (
+    Api1MessageRequestUpdateTemplateOrDraftMessage,
+    Api1MessageRequestUpdateTemplateOrDraftMessageDict,
+)
 from ..models.api1_message_response import Api1MessageResponse
 from ..models.api1_message_send_request import Api1MessageSendRequest, Api1MessageSendRequestDict
-from ..models.api1_message_send_request1 import Api1MessageSendRequest1, Api1MessageSendRequest1Dict
+from ..models.api1_message_send_request_resend_a_message import (
+    Api1MessageSendRequestResendAMessage,
+    Api1MessageSendRequestResendAMessageDict,
+)
 from ..server.server import Server
 
 
@@ -48,7 +56,7 @@ class Message:
         *,
         body: Api1MessageRequest | Api1MessageRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a draft message or template message to your account.
 
         Args:
@@ -65,7 +73,7 @@ class Message:
             self._with_raw_response.add_new_template_or_draft_message(body=body, request_options=request_options)
         )
 
-    def delete_a_message(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_a_message(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete a specified message or template.
 
         Args:
@@ -82,7 +90,7 @@ class Message:
 
     def get_message_html_contents(
         self, id_: str, recid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get the HTML content of a Sent, Draft or Message Template
 
         Args:
@@ -141,7 +149,7 @@ class Message:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MessageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MessageReport400ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.get_message_report(id_, request_options=request_options))
 
     def get_message_report_by_time_period(
@@ -158,7 +166,7 @@ class Message:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MessageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MessageReport400ErrorModel | RawError``."""
         return unwrap(
             self._with_raw_response.get_message_report_by_time_period(period=period, request_options=request_options)
         )
@@ -172,7 +180,7 @@ class Message:
         offset: str | None = None,
         responseformat: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1MessageReportResponse1:
+    ) -> Api1MessageReportResponseGetMessageReportDrilldown:
         """Get a drilldown report for a specific email message.
 
         Args:
@@ -189,7 +197,8 @@ class Message:
             200
 
         Raises:
-            ApiError: 400 404 ``error`` is ``Api1MessageReport400Error1 | Api1MessageReport404Error1 | RawError``."""
+            ApiError: 400 404 ``error`` is ``Api1MessageReport400ErrorModel |
+                Api1MessageReport404ErrorGetMessageReportDrilldown | RawError``."""
         return unwrap(
             self._with_raw_response.get_message_report_drilldown(
                 id_,
@@ -205,9 +214,9 @@ class Message:
         self,
         msgid: str,
         *,
-        body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None,
+        body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update/resend the specified message.
 
         Args:
@@ -229,7 +238,7 @@ class Message:
         *,
         body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send the specified message with a simple HTTP POST to the Email Campaign API.
 
         Args:
@@ -243,16 +252,18 @@ class Message:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.send_a_message(msgid, body=body, request_options=request_options))
 
     def update_template_or_draft_message(
         self,
         id_: str,
         *,
-        body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None,
+        body: (
+            Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update an existing draft message or template in your account.
 
         Args:
@@ -284,7 +295,7 @@ class AsyncMessage:
         *,
         body: Api1MessageRequest | Api1MessageRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a draft message or template message to your account.
 
         Args:
@@ -301,7 +312,9 @@ class AsyncMessage:
             await self._with_raw_response.add_new_template_or_draft_message(body=body, request_options=request_options)
         )
 
-    async def delete_a_message(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_a_message(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete a specified message or template.
 
         Args:
@@ -318,7 +331,7 @@ class AsyncMessage:
 
     async def get_message_html_contents(
         self, id_: str, recid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get the HTML content of a Sent, Draft or Message Template
 
         Args:
@@ -379,7 +392,7 @@ class AsyncMessage:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MessageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MessageReport400ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.get_message_report(id_, request_options=request_options))
 
     async def get_message_report_by_time_period(
@@ -396,7 +409,7 @@ class AsyncMessage:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MessageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MessageReport400ErrorModel | RawError``."""
         return unwrap(
             await self._with_raw_response.get_message_report_by_time_period(
                 period=period, request_options=request_options
@@ -412,7 +425,7 @@ class AsyncMessage:
         offset: str | None = None,
         responseformat: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1MessageReportResponse1:
+    ) -> Api1MessageReportResponseGetMessageReportDrilldown:
         """Get a drilldown report for a specific email message.
 
         Args:
@@ -429,7 +442,8 @@ class AsyncMessage:
             200
 
         Raises:
-            ApiError: 400 404 ``error`` is ``Api1MessageReport400Error1 | Api1MessageReport404Error1 | RawError``."""
+            ApiError: 400 404 ``error`` is ``Api1MessageReport400ErrorModel |
+                Api1MessageReport404ErrorGetMessageReportDrilldown | RawError``."""
         return unwrap(
             await self._with_raw_response.get_message_report_drilldown(
                 id_,
@@ -445,9 +459,9 @@ class AsyncMessage:
         self,
         msgid: str,
         *,
-        body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None,
+        body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update/resend the specified message.
 
         Args:
@@ -469,7 +483,7 @@ class AsyncMessage:
         *,
         body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send the specified message with a simple HTTP POST to the Email Campaign API.
 
         Args:
@@ -483,16 +497,18 @@ class AsyncMessage:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.send_a_message(msgid, body=body, request_options=request_options))
 
     async def update_template_or_draft_message(
         self,
         id_: str,
         *,
-        body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None,
+        body: (
+            Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update an existing draft message or template in your account.
 
         Args:
@@ -523,7 +539,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         body: Api1MessageRequest | Api1MessageRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a draft message or template message to your account.
 
         Args:
@@ -539,14 +555,14 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MessageRequest | Api1MessageRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def delete_a_message(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete a specified message or template.
 
         Args:
@@ -562,14 +578,14 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def get_message_html_contents(
         self, id_: str, recid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the HTML content of a Sent, Draft or Message Template
 
         Args:
@@ -585,7 +601,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/message/{id}/{recid}"),
             path_params=[param[str]("id", id_), param[str]("recid", recid)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -614,7 +630,9 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/api/1/message?"),
             query_params=[
-                param[str | None]("type", type_), param[str | None]("count", count), param[str | None]("offset", offset)
+                param[str | None]("type", type_),
+                param[str | None]("count", count),
+                param[str | None]("offset", offset),
             ],
             auth_scheme=self._auth.sec0,
             decoder=json_decoder[Api1MessageResponse],
@@ -675,7 +693,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         offset: str | None = None,
         responseformat: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MessageReportResponse1, GetMessageReportDrilldownErrorBody]:
+    ) -> ApiResult[Api1MessageReportResponseGetMessageReportDrilldown, GetMessageReportDrilldownErrorBody]:
         """Get a drilldown report for a specific email message.
 
         Args:
@@ -700,7 +718,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("responseformat", responseformat),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1MessageReportResponse1],
+            decoder=json_decoder[Api1MessageReportResponseGetMessageReportDrilldown],
             error_mapper=get_message_report_drilldown_error_mapper,
             request_options=request_options,
         )
@@ -709,9 +727,9 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         self,
         msgid: str,
         *,
-        body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None,
+        body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update/resend the specified message.
 
         Args:
@@ -727,9 +745,11 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/message/{msgid}/send"),
             path_params=[param[str]("msgid", msgid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None](body),
+            body=json_body[Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None](
+                body
+            ),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -740,7 +760,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, SendAMessageErrorBody]:
+    ) -> ApiResult[dict[str, Any], SendAMessageErrorBody]:
         """Send the specified message with a simple HTTP POST to the Email Campaign API.
 
         Args:
@@ -759,7 +779,7 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MessageSendRequest | Api1MessageSendRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=send_a_message_error_mapper,
             request_options=request_options,
         )
@@ -768,9 +788,11 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         self,
         id_: str,
         *,
-        body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None,
+        body: (
+            Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update an existing draft message or template in your account.
 
         Args:
@@ -786,9 +808,15 @@ class MessageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/message/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MessageRequest1 | Api1MessageRequest1Dict | None](body),
+            body=json_body[
+                (
+                    Api1MessageRequestUpdateTemplateOrDraftMessage
+                    | Api1MessageRequestUpdateTemplateOrDraftMessageDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -800,7 +828,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         body: Api1MessageRequest | Api1MessageRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a draft message or template message to your account.
 
         Args:
@@ -816,14 +844,14 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MessageRequest | Api1MessageRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def delete_a_message(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete a specified message or template.
 
         Args:
@@ -839,14 +867,14 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_message_html_contents(
         self, id_: str, recid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the HTML content of a Sent, Draft or Message Template
 
         Args:
@@ -862,7 +890,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/message/{id}/{recid}"),
             path_params=[param[str]("id", id_), param[str]("recid", recid)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -891,7 +919,9 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/api/1/message?"),
             query_params=[
-                param[str | None]("type", type_), param[str | None]("count", count), param[str | None]("offset", offset)
+                param[str | None]("type", type_),
+                param[str | None]("count", count),
+                param[str | None]("offset", offset),
             ],
             auth_scheme=self._auth.sec0,
             decoder=async_json_decoder[Api1MessageResponse],
@@ -952,7 +982,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         offset: str | None = None,
         responseformat: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MessageReportResponse1, GetMessageReportDrilldownErrorBody]:
+    ) -> ApiResult[Api1MessageReportResponseGetMessageReportDrilldown, GetMessageReportDrilldownErrorBody]:
         """Get a drilldown report for a specific email message.
 
         Args:
@@ -977,7 +1007,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("responseformat", responseformat),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1MessageReportResponse1],
+            decoder=async_json_decoder[Api1MessageReportResponseGetMessageReportDrilldown],
             error_mapper=get_message_report_drilldown_error_mapper,
             request_options=request_options,
         )
@@ -986,9 +1016,9 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         msgid: str,
         *,
-        body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None,
+        body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update/resend the specified message.
 
         Args:
@@ -1004,9 +1034,11 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/message/{msgid}/send"),
             path_params=[param[str]("msgid", msgid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None](body),
+            body=json_body[Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None](
+                body
+            ),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1017,7 +1049,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, SendAMessageErrorBody]:
+    ) -> ApiResult[dict[str, Any], SendAMessageErrorBody]:
         """Send the specified message with a simple HTTP POST to the Email Campaign API.
 
         Args:
@@ -1036,7 +1068,7 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MessageSendRequest | Api1MessageSendRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=send_a_message_error_mapper,
             request_options=request_options,
         )
@@ -1045,9 +1077,11 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         id_: str,
         *,
-        body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None,
+        body: (
+            Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update an existing draft message or template in your account.
 
         Args:
@@ -1063,9 +1097,15 @@ class AsyncMessageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/message/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MessageRequest1 | Api1MessageRequest1Dict | None](body),
+            body=json_body[
+                (
+                    Api1MessageRequestUpdateTemplateOrDraftMessage
+                    | Api1MessageRequestUpdateTemplateOrDraftMessageDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

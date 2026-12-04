@@ -12,8 +12,8 @@ from .quote import Quote, QuoteOrStr
 from .standard_field_mapping import StandardFieldMapping, StandardFieldMappingOrStr
 from .status import Status, StatusOrStr
 from .type import Type, TypeOrStr
-from .type2 import Type2, Type2OrStr
-from .type3 import Type3, Type3OrStr
+from .type_expression import TypeExpression, TypeExpressionOrStr
+from .type_ucl_v2_segment_request import TypeUclV2SegmentRequest, TypeUclV2SegmentRequestOrStr
 from .upsert_contact_policy import UpsertContactPolicy, UpsertContactPolicyOrStr
 
 __all__ = [
@@ -44,11 +44,11 @@ __all__ = [
     "Status",
     "StatusOrStr",
     "Type",
-    "Type2",
-    "Type2OrStr",
-    "Type3",
-    "Type3OrStr",
+    "TypeExpression",
+    "TypeExpressionOrStr",
     "TypeOrStr",
+    "TypeUclV2SegmentRequest",
+    "TypeUclV2SegmentRequestOrStr",
     "UpsertContactPolicy",
     "UpsertContactPolicyOrStr",
 ]

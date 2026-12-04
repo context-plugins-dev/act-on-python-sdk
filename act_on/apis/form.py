@@ -27,7 +27,7 @@ class Form:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = FormWithRawResponse(client, server, auth)
 
-    def get_classic_form_urls(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_classic_form_urls(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get the promotional URLs associated with the specified form, by form ID. To get a listing of forms in an
         account with their associated IDs, use the Get Forms List API.
 
@@ -71,7 +71,7 @@ class Form:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1FormReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1FormReport400ErrorGetFormReport | RawError``."""
         return unwrap(self._with_raw_response.get_form_report(id_, request_options=request_options))
 
     @property
@@ -83,7 +83,9 @@ class AsyncForm:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncFormWithRawResponse(client, server, auth)
 
-    async def get_classic_form_urls(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_classic_form_urls(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get the promotional URLs associated with the specified form, by form ID. To get a listing of forms in an
         account with their associated IDs, use the Get Forms List API.
 
@@ -129,7 +131,7 @@ class AsyncForm:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1FormReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1FormReport400ErrorGetFormReport | RawError``."""
         return unwrap(await self._with_raw_response.get_form_report(id_, request_options=request_options))
 
     @property
@@ -140,7 +142,7 @@ class AsyncForm:
 class FormWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_classic_form_urls(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the promotional URLs associated with the specified form, by form ID. To get a listing of forms in an
         account with their associated IDs, use the Get Forms List API.
 
@@ -156,7 +158,7 @@ class FormWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/form/{id}/urls"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -207,7 +209,7 @@ class FormWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 class AsyncFormWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_classic_form_urls(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the promotional URLs associated with the specified form, by form ID. To get a listing of forms in an
         account with their associated IDs, use the Get Forms List API.
 
@@ -223,7 +225,7 @@ class AsyncFormWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/api/1/form/{id}/urls"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

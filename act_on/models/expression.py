@@ -5,18 +5,18 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .condition import Condition, ConditionDict
-from .enums.type3 import Type3OrStr
+from .enums.type_expression import TypeExpressionOrStr
 
 
 class Expression(SdkBaseModel):
-    type_: Optional[Type3OrStr] = Field(default=UNSET, alias="type")
+    type_: Optional[TypeExpressionOrStr] = Field(default=UNSET, alias="type")
     id: Optional[str] = UNSET
     field: Optional[str] = UNSET
     condition: Optional[Condition] = UNSET
 
 
 class ExpressionDict(TypedDict):
-    type_: NotRequired[Type3OrStr]
+    type_: NotRequired[TypeExpressionOrStr]
     id: NotRequired[str]
     field: NotRequired[str]
     condition: NotRequired[ConditionDict]

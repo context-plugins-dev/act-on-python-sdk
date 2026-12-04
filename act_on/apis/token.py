@@ -53,7 +53,7 @@ class Token:
             200
 
         Raises:
-            ApiError: Invalid client_id or client_secret Invalid username or password ``error`` is ``Any |
+            ApiError: Invalid client_id or client_secret Invalid username or password ``error`` is ``dict[str, Any] |
                 RawError``."""
         return unwrap(
             self._with_raw_response.grant_type_password(
@@ -61,7 +61,7 @@ class Token:
             ),
         )
 
-    def grant_type_password_scott(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def grant_type_password_scott(self, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -72,7 +72,7 @@ class Token:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.grant_type_password_scott(request_options=request_options))
 
     @property
@@ -107,7 +107,7 @@ class AsyncToken:
             200
 
         Raises:
-            ApiError: Invalid client_id or client_secret Invalid username or password ``error`` is ``Any |
+            ApiError: Invalid client_id or client_secret Invalid username or password ``error`` is ``dict[str, Any] |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.grant_type_password(
@@ -115,7 +115,9 @@ class AsyncToken:
             ),
         )
 
-    async def grant_type_password_scott(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def grant_type_password_scott(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -126,7 +128,7 @@ class AsyncToken:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.grant_type_password_scott(request_options=request_options))
 
     @property
@@ -173,7 +175,7 @@ class TokenWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def grant_type_password_scott(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GrantTypePasswordScottErrorBody]:
+    ) -> ApiResult[dict[str, Any], GrantTypePasswordScottErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -187,7 +189,7 @@ class TokenWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/token"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=grant_type_password_scott_error_mapper,
             request_options=request_options,
         )
@@ -232,7 +234,7 @@ class AsyncTokenWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
     async def grant_type_password_scott(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GrantTypePasswordScottErrorBody]:
+    ) -> ApiResult[dict[str, Any], GrantTypePasswordScottErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -246,7 +248,7 @@ class AsyncTokenWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/token"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=grant_type_password_scott_error_mapper,
             request_options=request_options,
         )

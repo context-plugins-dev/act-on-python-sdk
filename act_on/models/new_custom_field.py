@@ -6,11 +6,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .source1 import Source1, Source1Dict
+from .source_new_custom_field import SourceNewCustomField, SourceNewCustomFieldDict
 
 
 class NewCustomField(SdkBaseModel):
-    source: Optional[Source1] = UNSET
+    source: Optional[SourceNewCustomField] = UNSET
     error_message: Optional[Any] = Field(default=UNSET, alias="errorMessage")
     status_code: int = Field(default=0, alias="statusCode")
     object_id: Optional[str] = Field(default=UNSET, alias="objectId")
@@ -18,7 +18,7 @@ class NewCustomField(SdkBaseModel):
 
 
 class NewCustomFieldDict(TypedDict):
-    source: NotRequired[Source1Dict]
+    source: NotRequired[SourceNewCustomFieldDict]
     error_message: NotRequired[Any]
     status_code: NotRequired[int]
     object_id: NotRequired[str]

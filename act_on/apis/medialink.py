@@ -43,7 +43,7 @@ class Medialink:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Medialink400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Medialink400ErrorAddAMediaLink | RawError``."""
         return unwrap(self._with_raw_response.add_a_media_link(body=body, request_options=request_options))
 
     @property
@@ -72,7 +72,7 @@ class AsyncMedialink:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Medialink400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Medialink400ErrorAddAMediaLink | RawError``."""
         return unwrap(await self._with_raw_response.add_a_media_link(body=body, request_options=request_options))
 
     @property

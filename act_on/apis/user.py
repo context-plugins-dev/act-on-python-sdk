@@ -48,7 +48,7 @@ class User:
             self._with_raw_response.create_new_account_user(raw_body=raw_body, request_options=request_options)
         )
 
-    def delete_account_user(self, email: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_account_user(self, email: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete one user from an account.
 
         Args:
@@ -65,7 +65,7 @@ class User:
 
     def delete_account_users(
         self, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         r"""Delete one or more users from an account.
 
         Args:
@@ -110,7 +110,9 @@ class AsyncUser:
             await self._with_raw_response.create_new_account_user(raw_body=raw_body, request_options=request_options)
         )
 
-    async def delete_account_user(self, email: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_account_user(
+        self, email: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete one user from an account.
 
         Args:
@@ -127,7 +129,7 @@ class AsyncUser:
 
     async def delete_account_users(
         self, *, raw_body: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         r"""Delete one or more users from an account.
 
         Args:
@@ -177,7 +179,7 @@ class UserWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def delete_account_user(
         self, email: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete one user from an account.
 
         Args:
@@ -193,14 +195,14 @@ class UserWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("email", email)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def delete_account_users(
         self, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         r"""Delete one or more users from an account.
 
         Args:
@@ -216,7 +218,7 @@ class UserWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -250,7 +252,7 @@ class AsyncUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
 
     async def delete_account_user(
         self, email: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete one user from an account.
 
         Args:
@@ -266,14 +268,14 @@ class AsyncUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             path_params=[param[str]("email", email)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def delete_account_users(
         self, *, raw_body: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         r"""Delete one or more users from an account.
 
         Args:
@@ -289,7 +291,7 @@ class AsyncUserWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

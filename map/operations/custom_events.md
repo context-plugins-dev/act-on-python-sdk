@@ -14,8 +14,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_upload_custom_event_status(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.custom_events.upload_custom_events
@@ -25,8 +25,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def upload_custom_events(*, body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |

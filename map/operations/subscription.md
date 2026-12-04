@@ -23,8 +23,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def get_subscription_opt_outs_by_category(*, category: str | None = None, count: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `category` — query · `count` — query · `offset` — query
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.subscription.set_multiple_subscriptions_by_email_address
@@ -34,8 +34,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def set_multiple_subscriptions_by_email_address(*, body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
@@ -50,8 +50,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def update_subscription_by_email(*, body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |

@@ -13,8 +13,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def add_new_template_or_draft_message(*, body: Api1MessageRequest | Api1MessageRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
@@ -30,8 +30,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_a_message(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.message.get_message_html_contents
@@ -42,8 +42,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_message_html_contents(id_: str, recid: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `recid`
 - **Params**: `id_` — path `id` · `recid` — path
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.message.get_message_list
@@ -72,13 +72,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Api1MessageReportResponse`
 - **Returns (raw)**: `ApiResult[Api1MessageReportResponse, GetMessageReportErrorBody]`
 - **Error**: `GetMessageReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MessageReport400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MessageReport400ErrorModel` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MessageReportResponse` | `act_on/models/api1_message_report_response.py` |
 | `GetMessageReportErrorBody` | `act_on/errors/get_message_report_error.py` |
-| `Api1MessageReport400Error1` | `act_on/models/api1_message_report400_error1.py` |
+| `Api1MessageReport400ErrorModel` | `act_on/models/api1_message_report400_error_model.py` |
 
 ### client.message.get_message_report_by_time_period
 
@@ -90,12 +90,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Any`
 - **Returns (raw)**: `ApiResult[Any, GetMessageReportByTimePeriodErrorBody]`
 - **Error**: `GetMessageReportByTimePeriodErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MessageReport400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MessageReport400ErrorModel` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `GetMessageReportByTimePeriodErrorBody` | `act_on/errors/get_message_report_by_time_period_error.py` |
-| `Api1MessageReport400Error1` | `act_on/models/api1_message_report400_error1.py` |
+| `Api1MessageReport400ErrorModel` | `act_on/models/api1_message_report400_error_model.py` |
 
 ### client.message.get_message_report_drilldown
 
@@ -105,34 +105,34 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_message_report_drilldown(id_: str, drilldown: str, *, count: str | None = None, offset: str | None = None, responseformat: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`, `drilldown`
 - **Params**: `id_` — path `id` · `drilldown` — path · `count` — query · `offset` — query · `responseformat` — query
-- **Returns (parsed)**: `Api1MessageReportResponse1`
-- **Returns (raw)**: `ApiResult[Api1MessageReportResponse1, GetMessageReportDrilldownErrorBody]`
+- **Returns (parsed)**: `Api1MessageReportResponseGetMessageReportDrilldown`
+- **Returns (raw)**: `ApiResult[Api1MessageReportResponseGetMessageReportDrilldown, GetMessageReportDrilldownErrorBody]`
 - **Error**: `GetMessageReportDrilldownErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MessageReport400Error1` [400] · `Api1MessageReport404Error1` [404] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MessageReport400ErrorModel` [400] · `Api1MessageReport404ErrorGetMessageReportDrilldown` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `Api1MessageReportResponse1` | `act_on/models/api1_message_report_response1.py` |
+| `Api1MessageReportResponseGetMessageReportDrilldown` | `act_on/models/api1_message_report_response_get_message_report_drilldown.py` |
 | `GetMessageReportDrilldownErrorBody` | `act_on/errors/get_message_report_drilldown_error.py` |
-| `Api1MessageReport400Error1` | `act_on/models/api1_message_report400_error1.py` |
-| `Api1MessageReport404Error1` | `act_on/models/api1_message_report404_error1.py` |
+| `Api1MessageReport400ErrorModel` | `act_on/models/api1_message_report400_error_model.py` |
+| `Api1MessageReport404ErrorGetMessageReportDrilldown` | `act_on/models/api1_message_report404_error_get_message_report_drilldown.py` |
 
 ### client.message.resend_a_message
 
 - **Route**: `PUT /api/1/message/{msgid}/send`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def resend_a_message(msgid: str, *, body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def resend_a_message(msgid: str, *, body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `msgid`
 - **Params**: `msgid` — path · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1MessageSendRequest1` | `act_on/models/api1_message_send_request1.py` |
-| `Api1MessageSendRequest1Dict` | `act_on/models/api1_message_send_request1.py` |
+| `Api1MessageSendRequestResendAMessage` | `act_on/models/api1_message_send_request_resend_a_message.py` |
+| `Api1MessageSendRequestResendAMessageDict` | `act_on/models/api1_message_send_request_resend_a_message.py` |
 
 ### client.message.send_a_message
 
@@ -142,10 +142,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def send_a_message(msgid: str, *, body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `msgid`
 - **Params**: `msgid` — path · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, SendAMessageErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], SendAMessageErrorBody]`
 - **Error**: `SendAMessageErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -158,15 +158,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `PUT /api/1/message/{id}`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def update_template_or_draft_message(id_: str, *, body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_template_or_draft_message(id_: str, *, body: Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1MessageRequest1` | `act_on/models/api1_message_request1.py` |
-| `Api1MessageRequest1Dict` | `act_on/models/api1_message_request1.py` |
+| `Api1MessageRequestUpdateTemplateOrDraftMessage` | `act_on/models/api1_message_request_update_template_or_draft_message.py` |
+| `Api1MessageRequestUpdateTemplateOrDraftMessageDict` | `act_on/models/api1_message_request_update_template_or_draft_message.py` |
 

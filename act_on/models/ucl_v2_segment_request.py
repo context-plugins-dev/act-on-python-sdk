@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.type2 import Type2OrStr
+from .enums.type_ucl_v2_segment_request import TypeUclV2SegmentRequestOrStr
 
 
 class UclV2SegmentRequest(SdkBaseModel):
@@ -15,14 +15,14 @@ class UclV2SegmentRequest(SdkBaseModel):
     """For top-level segments, set this to "l-unified-contacts"
     """
 
-    type_: Type2OrStr = Field(alias="type")
+    type_: TypeUclV2SegmentRequestOrStr = Field(alias="type")
     """See "What's Next" for information on segmentation types."""
 
-    filter: Optional[Any] = UNSET
+    filter: Optional[dict[str, Any]] = UNSET
 
 
 class UclV2SegmentRequestDict(TypedDict):
     name: str
     parent_id: str
-    type_: Type2OrStr
-    filter: NotRequired[Any]
+    type_: TypeUclV2SegmentRequestOrStr
+    filter: NotRequired[dict[str, Any]]

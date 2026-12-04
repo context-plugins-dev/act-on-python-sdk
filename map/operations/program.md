@@ -13,7 +13,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Server**: `default`
 - **Signature**: `def get_list_of_programs(*, type_: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `type_` — query `type`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 

@@ -23,11 +23,11 @@ from ..errors.delete_a_logo_error import DeleteALogoErrorBody, delete_a_logo_err
 from ..errors.get_a_logo_error import GetALogoErrorBody, get_a_logo_error_mapper
 from ..errors.update_a_logo_error import UpdateALogoErrorBody, update_a_logo_error_mapper
 from ..models.api1_logo_request import Api1LogoRequest, Api1LogoRequestDict
-from ..models.api1_logo_request1 import Api1LogoRequest1, Api1LogoRequest1Dict
+from ..models.api1_logo_request_update_a_logo import Api1LogoRequestUpdateALogo, Api1LogoRequestUpdateALogoDict
 from ..models.api1_logo_response import Api1LogoResponse
-from ..models.api1_logo_response1 import Api1LogoResponse1
-from ..models.api1_logo_response2 import Api1LogoResponse2
-from ..models.api1_logo_response4 import Api1LogoResponse4
+from ..models.api1_logo_response_delete_a_logo import Api1LogoResponseDeleteALogo
+from ..models.api1_logo_response_get_a_logo import Api1LogoResponseGetALogo
+from ..models.api1_logo_response_with_status import Api1LogoResponseWithStatus
 from ..server.server import Server
 
 
@@ -40,7 +40,7 @@ class Logo:
         *,
         body: Api1LogoRequest | Api1LogoRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1LogoResponse1:
+    ) -> Api1LogoResponseWithStatus:
         """Add a logo image file or URL to your account.
 
         Args:
@@ -52,10 +52,12 @@ class Logo:
             200
 
         Raises:
-            ApiError: 400 422 ``error`` is ``Api1Logo400Error1 | Api1Logo422Error1 | RawError``."""
+            ApiError: 400 422 ``error`` is ``Api1Logo400ErrorModel | Api1Logo422ErrorAddALogo | RawError``."""
         return unwrap(self._with_raw_response.add_a_logo(body=body, request_options=request_options))
 
-    def delete_a_logo(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1LogoResponse4:
+    def delete_a_logo(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> Api1LogoResponseDeleteALogo:
         """Delete the specified logo from your account.
 
         Args:
@@ -67,10 +69,10 @@ class Logo:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Logo404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Logo404ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.delete_a_logo(id_, request_options=request_options))
 
-    def get_a_logo(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1LogoResponse2:
+    def get_a_logo(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1LogoResponseGetALogo:
         """Gets the specified logo from your account.
 
         Args:
@@ -82,7 +84,7 @@ class Logo:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Logo404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Logo404ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.get_a_logo(id_, request_options=request_options))
 
     def get_logo_list(self, *, request_options: RequestOptionsOrDict | None = None) -> Api1LogoResponse:
@@ -103,9 +105,9 @@ class Logo:
         self,
         id_: str,
         *,
-        body: Api1LogoRequest1 | Api1LogoRequest1Dict | None = None,
+        body: Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1LogoResponse1:
+    ) -> Api1LogoResponseWithStatus:
         """Updates the information for an existing logo in your logo repository.
 
         Args:
@@ -118,7 +120,7 @@ class Logo:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Logo400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Logo400ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.update_a_logo(id_, body=body, request_options=request_options))
 
     @property
@@ -135,7 +137,7 @@ class AsyncLogo:
         *,
         body: Api1LogoRequest | Api1LogoRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1LogoResponse1:
+    ) -> Api1LogoResponseWithStatus:
         """Add a logo image file or URL to your account.
 
         Args:
@@ -147,12 +149,12 @@ class AsyncLogo:
             200
 
         Raises:
-            ApiError: 400 422 ``error`` is ``Api1Logo400Error1 | Api1Logo422Error1 | RawError``."""
+            ApiError: 400 422 ``error`` is ``Api1Logo400ErrorModel | Api1Logo422ErrorAddALogo | RawError``."""
         return unwrap(await self._with_raw_response.add_a_logo(body=body, request_options=request_options))
 
     async def delete_a_logo(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1LogoResponse4:
+    ) -> Api1LogoResponseDeleteALogo:
         """Delete the specified logo from your account.
 
         Args:
@@ -164,12 +166,12 @@ class AsyncLogo:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Logo404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Logo404ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.delete_a_logo(id_, request_options=request_options))
 
     async def get_a_logo(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1LogoResponse2:
+    ) -> Api1LogoResponseGetALogo:
         """Gets the specified logo from your account.
 
         Args:
@@ -181,7 +183,7 @@ class AsyncLogo:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Logo404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Logo404ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.get_a_logo(id_, request_options=request_options))
 
     async def get_logo_list(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Api1LogoResponse:
@@ -202,9 +204,9 @@ class AsyncLogo:
         self,
         id_: str,
         *,
-        body: Api1LogoRequest1 | Api1LogoRequest1Dict | None = None,
+        body: Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1LogoResponse1:
+    ) -> Api1LogoResponseWithStatus:
         """Updates the information for an existing logo in your logo repository.
 
         Args:
@@ -217,7 +219,7 @@ class AsyncLogo:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Logo400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Logo400ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.update_a_logo(id_, body=body, request_options=request_options))
 
     @property
@@ -231,7 +233,7 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: Api1LogoRequest | Api1LogoRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1LogoResponse1, AddALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseWithStatus, AddALogoErrorBody]:
         """Add a logo image file or URL to your account.
 
         Args:
@@ -247,14 +249,14 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1LogoRequest | Api1LogoRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1LogoResponse1],
+            decoder=json_decoder[Api1LogoResponseWithStatus],
             error_mapper=add_a_logo_error_mapper,
             request_options=request_options,
         )
 
     def delete_a_logo(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1LogoResponse4, DeleteALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseDeleteALogo, DeleteALogoErrorBody]:
         """Delete the specified logo from your account.
 
         Args:
@@ -270,14 +272,14 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1LogoResponse4],
+            decoder=json_decoder[Api1LogoResponseDeleteALogo],
             error_mapper=delete_a_logo_error_mapper,
             request_options=request_options,
         )
 
     def get_a_logo(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1LogoResponse2, GetALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseGetALogo, GetALogoErrorBody]:
         """Gets the specified logo from your account.
 
         Args:
@@ -292,7 +294,7 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/logo/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1LogoResponse2],
+            decoder=json_decoder[Api1LogoResponseGetALogo],
             error_mapper=get_a_logo_error_mapper,
             request_options=request_options,
         )
@@ -321,9 +323,9 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         self,
         id_: str,
         *,
-        body: Api1LogoRequest1 | Api1LogoRequest1Dict | None = None,
+        body: Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1LogoResponse1, UpdateALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseWithStatus, UpdateALogoErrorBody]:
         """Updates the information for an existing logo in your logo repository.
 
         Args:
@@ -339,9 +341,9 @@ class LogoWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/logo/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1LogoRequest1 | Api1LogoRequest1Dict | None](body),
+            body=json_body[Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1LogoResponse1],
+            decoder=json_decoder[Api1LogoResponseWithStatus],
             error_mapper=update_a_logo_error_mapper,
             request_options=request_options,
         )
@@ -353,7 +355,7 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         *,
         body: Api1LogoRequest | Api1LogoRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1LogoResponse1, AddALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseWithStatus, AddALogoErrorBody]:
         """Add a logo image file or URL to your account.
 
         Args:
@@ -369,14 +371,14 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1LogoRequest | Api1LogoRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1LogoResponse1],
+            decoder=async_json_decoder[Api1LogoResponseWithStatus],
             error_mapper=add_a_logo_error_mapper,
             request_options=request_options,
         )
 
     async def delete_a_logo(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1LogoResponse4, DeleteALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseDeleteALogo, DeleteALogoErrorBody]:
         """Delete the specified logo from your account.
 
         Args:
@@ -392,14 +394,14 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1LogoResponse4],
+            decoder=async_json_decoder[Api1LogoResponseDeleteALogo],
             error_mapper=delete_a_logo_error_mapper,
             request_options=request_options,
         )
 
     async def get_a_logo(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1LogoResponse2, GetALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseGetALogo, GetALogoErrorBody]:
         """Gets the specified logo from your account.
 
         Args:
@@ -414,7 +416,7 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/api/1/logo/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1LogoResponse2],
+            decoder=async_json_decoder[Api1LogoResponseGetALogo],
             error_mapper=get_a_logo_error_mapper,
             request_options=request_options,
         )
@@ -443,9 +445,9 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
         self,
         id_: str,
         *,
-        body: Api1LogoRequest1 | Api1LogoRequest1Dict | None = None,
+        body: Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1LogoResponse1, UpdateALogoErrorBody]:
+    ) -> ApiResult[Api1LogoResponseWithStatus, UpdateALogoErrorBody]:
         """Updates the information for an existing logo in your logo repository.
 
         Args:
@@ -461,9 +463,9 @@ class AsyncLogoWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/api/1/logo/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1LogoRequest1 | Api1LogoRequest1Dict | None](body),
+            body=json_body[Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1LogoResponse1],
+            decoder=async_json_decoder[Api1LogoResponseWithStatus],
             error_mapper=update_a_logo_error_mapper,
             request_options=request_options,
         )

@@ -51,7 +51,7 @@ class Subscription:
         count: str | None = None,
         offset: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Download list of records specifically opted out of a specific category
 
         Args:
@@ -77,7 +77,7 @@ class Subscription:
         *,
         body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -101,7 +101,7 @@ class Subscription:
         *,
         body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -143,7 +143,7 @@ class AsyncSubscription:
         count: str | None = None,
         offset: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Download list of records specifically opted out of a specific category
 
         Args:
@@ -169,7 +169,7 @@ class AsyncSubscription:
         *,
         body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -193,7 +193,7 @@ class AsyncSubscription:
         *,
         body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -243,7 +243,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         count: str | None = None,
         offset: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Download list of records specifically opted out of a specific category
 
         Args:
@@ -264,7 +264,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str | None]("offset", offset),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -274,7 +274,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -292,7 +292,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -302,7 +302,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -318,7 +318,7 @@ class SubscriptionWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -352,7 +352,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         count: str | None = None,
         offset: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Download list of records specifically opted out of a specific category
 
         Args:
@@ -373,7 +373,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str | None]("offset", offset),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -383,7 +383,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -401,7 +401,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -411,7 +411,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add/remove individual records from a subscription category by email address.
 
         Args:
@@ -427,7 +427,7 @@ class AsyncSubscriptionWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

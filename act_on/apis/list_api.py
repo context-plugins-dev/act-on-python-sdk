@@ -42,12 +42,15 @@ from ..errors.update_or_merge_a_list_error import UpdateOrMergeAListErrorBody, u
 from ..models.api1_list_optin_request import Api1ListOptinRequest, Api1ListOptinRequestDict
 from ..models.api1_list_optout_request import Api1ListOptoutRequest, Api1ListOptoutRequestDict
 from ..models.api1_list_record_response import Api1ListRecordResponse
-from ..models.api1_list_record_response2 import Api1ListRecordResponse2
-from ..models.api1_list_record_response4 import Api1ListRecordResponse4
+from ..models.api1_list_record_response_add_a_contact import Api1ListRecordResponseAddAContact
+from ..models.api1_list_record_response_delete_records_from_a_list import Api1ListRecordResponseDeleteRecordsFromAList
 from ..models.api1_list_request import Api1ListRequest, Api1ListRequestDict
-from ..models.api1_list_request1 import Api1ListRequest1, Api1ListRequest1Dict
+from ..models.api1_list_request_update_or_merge_a_list import (
+    Api1ListRequestUpdateOrMergeAList,
+    Api1ListRequestUpdateOrMergeAListDict,
+)
 from ..models.api1_list_response import Api1ListResponse
-from ..models.api1_list_response1 import Api1ListResponse1
+from ..models.api1_list_response_update_or_merge_a_list import Api1ListResponseUpdateOrMergeAList
 from ..models.unions.api1_list_status_response import Api1ListStatusResponse
 from ..server.server import Server
 
@@ -58,7 +61,7 @@ class ListApi:
 
     def add_a_contact(
         self, listid: str, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Api1ListRecordResponse4:
+    ) -> Api1ListRecordResponseAddAContact:
         r"""Add a contact record to the specified list.
 
         Args:
@@ -80,7 +83,7 @@ class ListApi:
         *,
         body: Api1ListRequest | Api1ListRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Create a new list in your account.
 
         Args:
@@ -110,10 +113,10 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.delete_a_contact(listid, recordid, request_options=request_options))
 
-    def delete_a_list(self, listid: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_a_list(self, listid: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete the specified list from your account.
 
         Args:
@@ -130,7 +133,7 @@ class ListApi:
 
     def delete_records_from_a_list(
         self, listid: str, *, contactids: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Api1ListRecordResponse2:
+    ) -> Api1ListRecordResponseDeleteRecordsFromAList:
         """Delete multiple records from the specified list.
 
         Args:
@@ -212,7 +215,7 @@ class ListApi:
         email: str | None = None,
         cookieid: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets a contact record from a list based on a cookie ID and/or email address.
 
         Args:
@@ -226,7 +229,7 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_from_list_based_on_cookie_id_or_e_mail(
                 listid, email=email, cookieid=cookieid, request_options=request_options
@@ -235,7 +238,7 @@ class ListApi:
 
     def get_contact_history_and_score(
         self, listid: str, recordid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Download a contact record from your account. For information about how to get a contact record when you do
         not know the record's recID and only have their email address, please review question #8 on our API FAQ
 
@@ -270,12 +273,12 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(self._with_raw_response.get_contact_record(listid, recordid, request_options=request_options))
 
     def get_contact_record_id_based_on_cookie_value(
         self, *, cookie: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets a contact record ID from your account based on a cookie ID.
 
         Args:
@@ -302,7 +305,7 @@ class ListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of hard bounces associated with the account.
 
         Args:
@@ -373,7 +376,7 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListStatus400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListStatus400ErrorGetListUploadStatus | RawError``."""
         return unwrap(self._with_raw_response.get_list_upload_status(jobid, request_options=request_options))
 
     def get_opt_out_list(
@@ -384,7 +387,7 @@ class ListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -422,7 +425,7 @@ class ListApi:
                 count and statuses.
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.get_rejected_records_from_an_upload(
                 filename=filename, request_options=request_options
@@ -437,7 +440,7 @@ class ListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -468,7 +471,7 @@ class ListApi:
         *,
         body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -508,7 +511,7 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(
             self._with_raw_response.update_a_contact_by_record_id(
                 listid, recordid, returncontact=returncontact, raw_body=raw_body, request_options=request_options
@@ -520,7 +523,7 @@ class ListApi:
         *,
         body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update or Merge to an existing optout list.
 
         Args:
@@ -539,9 +542,9 @@ class ListApi:
         self,
         listid: str,
         *,
-        body: Api1ListRequest1 | Api1ListRequest1Dict | None = None,
+        body: Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1ListResponse1:
+    ) -> Api1ListResponseUpdateOrMergeAList:
         """Update or Merge to an existing Act-On list.
 
         Args:
@@ -554,7 +557,7 @@ class ListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListResponse2 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListResponseUpdateOrMergeAListOneOf | RawError``."""
         return unwrap(
             self._with_raw_response.update_or_merge_a_list(listid, body=body, request_options=request_options)
         )
@@ -566,7 +569,7 @@ class ListApi:
         email: str | None = None,
         raw_body: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         r"""Update an existing record or insert a new contact record using the email address that you specify using the
         following logic: If the email address exists in the list, only the first record matching that email address is
         updated with the data you provide.
@@ -605,7 +608,7 @@ class AsyncListApi:
 
     async def add_a_contact(
         self, listid: str, *, raw_body: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1ListRecordResponse4:
+    ) -> Api1ListRecordResponseAddAContact:
         r"""Add a contact record to the specified list.
 
         Args:
@@ -629,7 +632,7 @@ class AsyncListApi:
         *,
         body: Api1ListRequest | Api1ListRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Create a new list in your account.
 
         Args:
@@ -659,10 +662,12 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(await self._with_raw_response.delete_a_contact(listid, recordid, request_options=request_options))
 
-    async def delete_a_list(self, listid: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_a_list(
+        self, listid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete the specified list from your account.
 
         Args:
@@ -679,7 +684,7 @@ class AsyncListApi:
 
     async def delete_records_from_a_list(
         self, listid: str, *, contactids: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1ListRecordResponse2:
+    ) -> Api1ListRecordResponseDeleteRecordsFromAList:
         """Delete multiple records from the specified list.
 
         Args:
@@ -761,7 +766,7 @@ class AsyncListApi:
         email: str | None = None,
         cookieid: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets a contact record from a list based on a cookie ID and/or email address.
 
         Args:
@@ -775,7 +780,7 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_from_list_based_on_cookie_id_or_e_mail(
                 listid, email=email, cookieid=cookieid, request_options=request_options
@@ -784,7 +789,7 @@ class AsyncListApi:
 
     async def get_contact_history_and_score(
         self, listid: str, recordid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Download a contact record from your account. For information about how to get a contact record when you do
         not know the record's recID and only have their email address, please review question #8 on our API FAQ
 
@@ -821,14 +826,14 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_record(listid, recordid, request_options=request_options)
         )
 
     async def get_contact_record_id_based_on_cookie_value(
         self, *, cookie: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Gets a contact record ID from your account based on a cookie ID.
 
         Args:
@@ -855,7 +860,7 @@ class AsyncListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of hard bounces associated with the account.
 
         Args:
@@ -926,7 +931,7 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListStatus400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListStatus400ErrorGetListUploadStatus | RawError``."""
         return unwrap(await self._with_raw_response.get_list_upload_status(jobid, request_options=request_options))
 
     async def get_opt_out_list(
@@ -937,7 +942,7 @@ class AsyncListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -975,7 +980,7 @@ class AsyncListApi:
                 count and statuses.
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.get_rejected_records_from_an_upload(
                 filename=filename, request_options=request_options
@@ -990,7 +995,7 @@ class AsyncListApi:
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -1021,7 +1026,7 @@ class AsyncListApi:
         *,
         body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1061,7 +1066,7 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListRecord400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListRecord400ErrorModel | RawError``."""
         return unwrap(
             await self._with_raw_response.update_a_contact_by_record_id(
                 listid, recordid, returncontact=returncontact, raw_body=raw_body, request_options=request_options
@@ -1073,7 +1078,7 @@ class AsyncListApi:
         *,
         body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update or Merge to an existing optout list.
 
         Args:
@@ -1092,9 +1097,9 @@ class AsyncListApi:
         self,
         listid: str,
         *,
-        body: Api1ListRequest1 | Api1ListRequest1Dict | None = None,
+        body: Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1ListResponse1:
+    ) -> Api1ListResponseUpdateOrMergeAList:
         """Update or Merge to an existing Act-On list.
 
         Args:
@@ -1107,7 +1112,7 @@ class AsyncListApi:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1ListResponse2 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1ListResponseUpdateOrMergeAListOneOf | RawError``."""
         return unwrap(
             await self._with_raw_response.update_or_merge_a_list(listid, body=body, request_options=request_options)
         )
@@ -1119,7 +1124,7 @@ class AsyncListApi:
         email: str | None = None,
         raw_body: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         r"""Update an existing record or insert a new contact record using the email address that you specify using the
         following logic: If the email address exists in the list, only the first record matching that email address is
         updated with the data you provide.
@@ -1155,7 +1160,7 @@ class AsyncListApi:
 class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def add_a_contact(
         self, listid: str, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ListRecordResponse4, AddAContactErrorBody]:
+    ) -> ApiResult[Api1ListRecordResponseAddAContact, AddAContactErrorBody]:
         r"""Add a contact record to the specified list.
 
         Args:
@@ -1174,7 +1179,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1ListRecordResponse4],
+            decoder=json_decoder[Api1ListRecordResponseAddAContact],
             error_mapper=add_a_contact_error_mapper,
             request_options=request_options,
         )
@@ -1184,7 +1189,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         body: Api1ListRequest | Api1ListRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Create a new list in your account.
 
         Args:
@@ -1200,7 +1205,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListRequest | Api1ListRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1231,7 +1236,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
     def delete_a_list(
         self, listid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete the specified list from your account.
 
         Args:
@@ -1247,14 +1252,14 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("listid", listid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def delete_records_from_a_list(
         self, listid: str, *, contactids: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ListRecordResponse2, RawError]:
+    ) -> ApiResult[Api1ListRecordResponseDeleteRecordsFromAList, RawError]:
         """Delete multiple records from the specified list.
 
         Args:
@@ -1272,7 +1277,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             query_params=[param[str | None]("contactids", contactids)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1ListRecordResponse2],
+            decoder=json_decoder[Api1ListRecordResponseDeleteRecordsFromAList],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1341,7 +1346,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         email: str | None = None,
         cookieid: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactFromListBasedOnCookieIdOrEMailErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactFromListBasedOnCookieIdOrEMailErrorBody]:
         """Gets a contact record from a list based on a cookie ID and/or email address.
 
         Args:
@@ -1359,14 +1364,14 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             path_params=[param[str]("listid", listid)],
             query_params=[param[str | None]("email", email), param[str | None]("cookieid", cookieid)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_from_list_based_on_cookie_id_or_e_mail_error_mapper,
             request_options=request_options,
         )
 
     def get_contact_history_and_score(
         self, listid: str, recordid: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Download a contact record from your account. For information about how to get a contact record when you do
         not know the record's recID and only have their email address, please review question #8 on our API FAQ
 
@@ -1383,7 +1388,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/list/{listid}/record/{recordid}/facts"),
             path_params=[param[str]("listid", listid), param[str]("recordid", recordid)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1414,7 +1419,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 
     def get_contact_record_id_based_on_cookie_value(
         self, *, cookie: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Gets a contact record ID from your account based on a cookie ID.
 
         Args:
@@ -1429,7 +1434,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/list/lookup"),
             query_params=[param[str | None]("cookie", cookie)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1442,7 +1447,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of hard bounces associated with the account.
 
         Args:
@@ -1465,7 +1470,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1536,7 +1541,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -1559,7 +1564,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1595,7 +1600,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -1618,7 +1623,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1628,7 +1633,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1644,7 +1649,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListOptinRequest | Api1ListOptinRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1690,7 +1695,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         *,
         body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update or Merge to an existing optout list.
 
         Args:
@@ -1706,7 +1711,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListOptoutRequest | Api1ListOptoutRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1715,9 +1720,9 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         self,
         listid: str,
         *,
-        body: Api1ListRequest1 | Api1ListRequest1Dict | None = None,
+        body: Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1ListResponse1, UpdateOrMergeAListErrorBody]:
+    ) -> ApiResult[Api1ListResponseUpdateOrMergeAList, UpdateOrMergeAListErrorBody]:
         """Update or Merge to an existing Act-On list.
 
         Args:
@@ -1733,9 +1738,9 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/list/{listid}"),
             path_params=[param[str]("listid", listid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1ListRequest1 | Api1ListRequest1Dict | None](body),
+            body=json_body[Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1ListResponse1],
+            decoder=json_decoder[Api1ListResponseUpdateOrMergeAList],
             error_mapper=update_or_merge_a_list_error_mapper,
             request_options=request_options,
         )
@@ -1747,7 +1752,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
         email: str | None = None,
         raw_body: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         r"""Update an existing record or insert a new contact record using the email address that you specify using the
         following logic: If the email address exists in the list, only the first record matching that email address is
         updated with the data you provide.
@@ -1774,7 +1779,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1783,7 +1788,7 @@ class ListApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def add_a_contact(
         self, listid: str, *, raw_body: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ListRecordResponse4, AddAContactErrorBody]:
+    ) -> ApiResult[Api1ListRecordResponseAddAContact, AddAContactErrorBody]:
         r"""Add a contact record to the specified list.
 
         Args:
@@ -1802,7 +1807,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1ListRecordResponse4],
+            decoder=async_json_decoder[Api1ListRecordResponseAddAContact],
             error_mapper=add_a_contact_error_mapper,
             request_options=request_options,
         )
@@ -1812,7 +1817,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         body: Api1ListRequest | Api1ListRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Create a new list in your account.
 
         Args:
@@ -1828,7 +1833,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListRequest | Api1ListRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1859,7 +1864,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
     async def delete_a_list(
         self, listid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete the specified list from your account.
 
         Args:
@@ -1875,14 +1880,14 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("listid", listid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def delete_records_from_a_list(
         self, listid: str, *, contactids: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ListRecordResponse2, RawError]:
+    ) -> ApiResult[Api1ListRecordResponseDeleteRecordsFromAList, RawError]:
         """Delete multiple records from the specified list.
 
         Args:
@@ -1900,7 +1905,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             query_params=[param[str | None]("contactids", contactids)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1ListRecordResponse2],
+            decoder=async_json_decoder[Api1ListRecordResponseDeleteRecordsFromAList],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -1969,7 +1974,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         email: str | None = None,
         cookieid: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactFromListBasedOnCookieIdOrEMailErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactFromListBasedOnCookieIdOrEMailErrorBody]:
         """Gets a contact record from a list based on a cookie ID and/or email address.
 
         Args:
@@ -1987,14 +1992,14 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             path_params=[param[str]("listid", listid)],
             query_params=[param[str | None]("email", email), param[str | None]("cookieid", cookieid)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_from_list_based_on_cookie_id_or_e_mail_error_mapper,
             request_options=request_options,
         )
 
     async def get_contact_history_and_score(
         self, listid: str, recordid: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Download a contact record from your account. For information about how to get a contact record when you do
         not know the record's recID and only have their email address, please review question #8 on our API FAQ
 
@@ -2011,7 +2016,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/list/{listid}/record/{recordid}/facts"),
             path_params=[param[str]("listid", listid), param[str]("recordid", recordid)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2042,7 +2047,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
 
     async def get_contact_record_id_based_on_cookie_value(
         self, *, cookie: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Gets a contact record ID from your account based on a cookie ID.
 
         Args:
@@ -2057,7 +2062,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/list/lookup"),
             query_params=[param[str | None]("cookie", cookie)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2070,7 +2075,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of hard bounces associated with the account.
 
         Args:
@@ -2093,7 +2098,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2164,7 +2169,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -2187,7 +2192,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2223,7 +2228,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         createdbefore: str | None = None,
         createdafter: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of spam complaints from your account.
 
         Args:
@@ -2246,7 +2251,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
                 param[str | None]("createdafter", createdafter),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2256,7 +2261,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2272,7 +2277,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListOptinRequest | Api1ListOptinRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2318,7 +2323,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         *,
         body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update or Merge to an existing optout list.
 
         Args:
@@ -2334,7 +2339,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1ListOptoutRequest | Api1ListOptoutRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -2343,9 +2348,9 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         self,
         listid: str,
         *,
-        body: Api1ListRequest1 | Api1ListRequest1Dict | None = None,
+        body: Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1ListResponse1, UpdateOrMergeAListErrorBody]:
+    ) -> ApiResult[Api1ListResponseUpdateOrMergeAList, UpdateOrMergeAListErrorBody]:
         """Update or Merge to an existing Act-On list.
 
         Args:
@@ -2361,9 +2366,9 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/list/{listid}"),
             path_params=[param[str]("listid", listid)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1ListRequest1 | Api1ListRequest1Dict | None](body),
+            body=json_body[Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1ListResponse1],
+            decoder=async_json_decoder[Api1ListResponseUpdateOrMergeAList],
             error_mapper=update_or_merge_a_list_error_mapper,
             request_options=request_options,
         )
@@ -2375,7 +2380,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
         email: str | None = None,
         raw_body: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         r"""Update an existing record or insert a new contact record using the email address that you specify using the
         following logic: If the email address exists in the list, only the first record matching that email address is
         updated with the data you provide.
@@ -2402,7 +2407,7 @@ class AsyncListApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=form_body(param[str | None]("RAW_BODY", raw_body)),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

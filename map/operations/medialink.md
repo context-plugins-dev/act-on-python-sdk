@@ -16,12 +16,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Any`
 - **Returns (raw)**: `ApiResult[Any, AddAMediaLinkErrorBody]`
 - **Error**: `AddAMediaLinkErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Medialink400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Medialink400ErrorAddAMediaLink` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MedialinkRequest` | `act_on/models/api1_medialink_request.py` |
 | `Api1MedialinkRequestDict` | `act_on/models/api1_medialink_request.py` |
 | `AddAMediaLinkErrorBody` | `act_on/errors/add_a_media_link_error.py` |
-| `Api1Medialink400Error1` | `act_on/models/api1_medialink400_error1.py` |
+| `Api1Medialink400ErrorAddAMediaLink` | `act_on/models/api1_medialink400_error_add_a_media_link.py` |
 

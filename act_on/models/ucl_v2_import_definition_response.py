@@ -3,12 +3,15 @@ from __future__ import annotations
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .data1 import Data1, Data1Dict
+from .data_ucl_v2_import_definition_response import (
+    DataUclV2ImportDefinitionResponse,
+    DataUclV2ImportDefinitionResponseDict,
+)
 
 
 class UclV2ImportDefinitionResponse(SdkBaseModel):
-    data: Optional[Data1] = UNSET
+    data: Optional[DataUclV2ImportDefinitionResponse] = UNSET
 
 
 class UclV2ImportDefinitionResponseDict(TypedDict):
-    data: NotRequired[Data1Dict]
+    data: NotRequired[DataUclV2ImportDefinitionResponseDict]

@@ -16,14 +16,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Any`
 - **Returns (raw)**: `ApiResult[Any, AddAnImageErrorBody]`
 - **Error**: `AddAnImageErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Image400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Image400ErrorAddAnImage` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1ImageRequest` | `act_on/models/api1_image_request.py` |
 | `Api1ImageRequestDict` | `act_on/models/api1_image_request.py` |
 | `AddAnImageErrorBody` | `act_on/errors/add_an_image_error.py` |
-| `Api1Image400Error1` | `act_on/models/api1_image400_error1.py` |
+| `Api1Image400ErrorAddAnImage` | `act_on/models/api1_image400_error_add_an_image.py` |
 
 ### client.image.delete_an_image
 
@@ -33,16 +33,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Api1ImageResponse2`
-- **Returns (raw)**: `ApiResult[Api1ImageResponse2, DeleteAnImageErrorBody]`
+- **Returns (parsed)**: `Api1ImageResponseDeleteAnImage`
+- **Returns (raw)**: `ApiResult[Api1ImageResponseDeleteAnImage, DeleteAnImageErrorBody]`
 - **Error**: `DeleteAnImageErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Image404Error1` [404] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Image404ErrorDeleteAnImage` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `Api1ImageResponse2` | `act_on/models/api1_image_response2.py` |
+| `Api1ImageResponseDeleteAnImage` | `act_on/models/api1_image_response_delete_an_image.py` |
 | `DeleteAnImageErrorBody` | `act_on/errors/delete_an_image_error.py` |
-| `Api1Image404Error1` | `act_on/models/api1_image404_error1.py` |
+| `Api1Image404ErrorDeleteAnImage` | `act_on/models/api1_image404_error_delete_an_image.py` |
 
 ### client.image.get_an_image
 
@@ -52,13 +52,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Api1ImageResponse1`
-- **Returns (raw)**: `ApiResult[Api1ImageResponse1, RawError]`
+- **Returns (parsed)**: `Api1ImageResponseGetAnImage`
+- **Returns (raw)**: `ApiResult[Api1ImageResponseGetAnImage, RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1ImageResponse1` | `act_on/models/api1_image_response1.py` |
+| `Api1ImageResponseGetAnImage` | `act_on/models/api1_image_response_get_an_image.py` |
 
 ### client.image.get_image_list
 
@@ -79,7 +79,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `PUT /api/1/image/{id}`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def update_an_image(id_: str, *, body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_an_image(id_: str, *, body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `body` — JSON body
 - **Returns (parsed)**: `Any`
@@ -88,6 +88,6 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `Api1ImageRequest1` | `act_on/models/api1_image_request1.py` |
-| `Api1ImageRequest1Dict` | `act_on/models/api1_image_request1.py` |
+| `Api1ImageRequestUpdateAnImage` | `act_on/models/api1_image_request_update_an_image.py` |
+| `Api1ImageRequestUpdateAnImageDict` | `act_on/models/api1_image_request_update_an_image.py` |
 

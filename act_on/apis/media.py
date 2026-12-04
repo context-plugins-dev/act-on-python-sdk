@@ -32,11 +32,14 @@ from ..models.api1_media_report_response import Api1MediaReportResponse
 from ..models.api1_media_report_timeline_response import Api1MediaReportTimelineResponse
 from ..models.api1_media_report_views_response import Api1MediaReportViewsResponse
 from ..models.api1_media_request import Api1MediaRequest, Api1MediaRequestDict
-from ..models.api1_media_request1 import Api1MediaRequest1, Api1MediaRequest1Dict
+from ..models.api1_media_request_add_a_media_file import (
+    Api1MediaRequestAddAMediaFile,
+    Api1MediaRequestAddAMediaFileDict,
+)
 from ..models.api1_media_response import Api1MediaResponse
-from ..models.api1_media_response1 import Api1MediaResponse1
-from ..models.api1_media_response2 import Api1MediaResponse2
-from ..models.api1_media_response3 import Api1MediaResponse3
+from ..models.api1_media_response_delete_a_media_object import Api1MediaResponseDeleteAMediaObject
+from ..models.api1_media_response_get_media_file import Api1MediaResponseGetMediaFile
+from ..models.api1_media_response_with_status import Api1MediaResponseWithStatus
 from ..server.server import Server
 
 
@@ -47,9 +50,9 @@ class Media:
     def add_a_media_file(
         self,
         *,
-        body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None,
+        body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1MediaResponse2:
+    ) -> Api1MediaResponseWithStatus:
         """Add a media file to your account.
 
         Args:
@@ -61,12 +64,12 @@ class Media:
             200
 
         Raises:
-            ApiError: 403 ``error`` is ``Api1Media403Error1 | RawError``."""
+            ApiError: 403 ``error`` is ``Api1Media403ErrorAddAMediaFile | RawError``."""
         return unwrap(self._with_raw_response.add_a_media_file(body=body, request_options=request_options))
 
     def delete_a_media_object(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Api1MediaResponse3:
+    ) -> Api1MediaResponseDeleteAMediaObject:
         """Delete a media file from your account.
 
         Args:
@@ -78,7 +81,7 @@ class Media:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Media404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Media404ErrorDeleteAMediaObject | RawError``."""
         return unwrap(self._with_raw_response.delete_a_media_object(id_, request_options=request_options))
 
     def get_a_media_timeline_report(
@@ -95,7 +98,7 @@ class Media:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReportTimeline400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReportTimeline400ErrorGetAMediaTimelineReport | RawError``."""
         return unwrap(self._with_raw_response.get_a_media_timeline_report(id_, request_options=request_options))
 
     def get_a_media_view_report(
@@ -112,10 +115,12 @@ class Media:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReportViews400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReportViews400ErrorGetAMediaViewReport | RawError``."""
         return unwrap(self._with_raw_response.get_a_media_view_report(id_, request_options=request_options))
 
-    def get_media_file(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1MediaResponse1:
+    def get_media_file(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> Api1MediaResponseGetMediaFile:
         """Gets a path to the specified media file that was previously added to your account.
 
         Args:
@@ -144,7 +149,9 @@ class Media:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.get_media_list(request_options=request_options))
 
-    def get_media_message_report(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_media_message_report(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get a media message report from your account.
 
         Args:
@@ -173,7 +180,7 @@ class Media:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReport400ErrorGetMediaReport | RawError``."""
         return unwrap(self._with_raw_response.get_media_report(id_, request_options=request_options))
 
     def update_media_file(
@@ -182,7 +189,7 @@ class Media:
         *,
         body: Api1MediaRequest | Api1MediaRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Api1MediaResponse2:
+    ) -> Api1MediaResponseWithStatus:
         """Update/replace an existing media file in your account.
 
         Args:
@@ -195,7 +202,7 @@ class Media:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Media400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Media400ErrorUpdateMediaFile | RawError``."""
         return unwrap(self._with_raw_response.update_media_file(id_, body=body, request_options=request_options))
 
     @property
@@ -210,9 +217,9 @@ class AsyncMedia:
     async def add_a_media_file(
         self,
         *,
-        body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None,
+        body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1MediaResponse2:
+    ) -> Api1MediaResponseWithStatus:
         """Add a media file to your account.
 
         Args:
@@ -224,12 +231,12 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 403 ``error`` is ``Api1Media403Error1 | RawError``."""
+            ApiError: 403 ``error`` is ``Api1Media403ErrorAddAMediaFile | RawError``."""
         return unwrap(await self._with_raw_response.add_a_media_file(body=body, request_options=request_options))
 
     async def delete_a_media_object(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1MediaResponse3:
+    ) -> Api1MediaResponseDeleteAMediaObject:
         """Delete a media file from your account.
 
         Args:
@@ -241,7 +248,7 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Media404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Media404ErrorDeleteAMediaObject | RawError``."""
         return unwrap(await self._with_raw_response.delete_a_media_object(id_, request_options=request_options))
 
     async def get_a_media_timeline_report(
@@ -258,7 +265,7 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReportTimeline400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReportTimeline400ErrorGetAMediaTimelineReport | RawError``."""
         return unwrap(await self._with_raw_response.get_a_media_timeline_report(id_, request_options=request_options))
 
     async def get_a_media_view_report(
@@ -275,12 +282,12 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReportViews400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReportViews400ErrorGetAMediaViewReport | RawError``."""
         return unwrap(await self._with_raw_response.get_a_media_view_report(id_, request_options=request_options))
 
     async def get_media_file(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1MediaResponse1:
+    ) -> Api1MediaResponseGetMediaFile:
         """Gets a path to the specified media file that was previously added to your account.
 
         Args:
@@ -313,7 +320,7 @@ class AsyncMedia:
 
     async def get_media_message_report(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a media message report from your account.
 
         Args:
@@ -342,7 +349,7 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1MediaReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1MediaReport400ErrorGetMediaReport | RawError``."""
         return unwrap(await self._with_raw_response.get_media_report(id_, request_options=request_options))
 
     async def update_media_file(
@@ -351,7 +358,7 @@ class AsyncMedia:
         *,
         body: Api1MediaRequest | Api1MediaRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Api1MediaResponse2:
+    ) -> Api1MediaResponseWithStatus:
         """Update/replace an existing media file in your account.
 
         Args:
@@ -364,7 +371,7 @@ class AsyncMedia:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Media400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Media400ErrorUpdateMediaFile | RawError``."""
         return unwrap(await self._with_raw_response.update_media_file(id_, body=body, request_options=request_options))
 
     @property
@@ -376,9 +383,9 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def add_a_media_file(
         self,
         *,
-        body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None,
+        body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MediaResponse2, AddAMediaFileErrorBody]:
+    ) -> ApiResult[Api1MediaResponseWithStatus, AddAMediaFileErrorBody]:
         """Add a media file to your account.
 
         Args:
@@ -392,16 +399,16 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="POST",
             url_template=self._server.default("/api/1/media"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MediaRequest1 | Api1MediaRequest1Dict | None](body),
+            body=json_body[Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1MediaResponse2],
+            decoder=json_decoder[Api1MediaResponseWithStatus],
             error_mapper=add_a_media_file_error_mapper,
             request_options=request_options,
         )
 
     def delete_a_media_object(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1MediaResponse3, DeleteAMediaObjectErrorBody]:
+    ) -> ApiResult[Api1MediaResponseDeleteAMediaObject, DeleteAMediaObjectErrorBody]:
         """Delete a media file from your account.
 
         Args:
@@ -417,7 +424,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1MediaResponse3],
+            decoder=json_decoder[Api1MediaResponseDeleteAMediaObject],
             error_mapper=delete_a_media_object_error_mapper,
             request_options=request_options,
         )
@@ -468,7 +475,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def get_media_file(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1MediaResponse1, RawError]:
+    ) -> ApiResult[Api1MediaResponseGetMediaFile, RawError]:
         """Gets a path to the specified media file that was previously added to your account.
 
         Args:
@@ -483,7 +490,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/media/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1MediaResponse1],
+            decoder=json_decoder[Api1MediaResponseGetMediaFile],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -510,7 +517,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def get_media_message_report(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a media message report from your account.
 
         Args:
@@ -525,7 +532,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/media/{id}/report/messages"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -558,7 +565,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: Api1MediaRequest | Api1MediaRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MediaResponse2, UpdateMediaFileErrorBody]:
+    ) -> ApiResult[Api1MediaResponseWithStatus, UpdateMediaFileErrorBody]:
         """Update/replace an existing media file in your account.
 
         Args:
@@ -576,7 +583,7 @@ class MediaWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MediaRequest | Api1MediaRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1MediaResponse2],
+            decoder=json_decoder[Api1MediaResponseWithStatus],
             error_mapper=update_media_file_error_mapper,
             request_options=request_options,
         )
@@ -586,9 +593,9 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
     async def add_a_media_file(
         self,
         *,
-        body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None,
+        body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MediaResponse2, AddAMediaFileErrorBody]:
+    ) -> ApiResult[Api1MediaResponseWithStatus, AddAMediaFileErrorBody]:
         """Add a media file to your account.
 
         Args:
@@ -602,16 +609,16 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             http_method="POST",
             url_template=self._server.default("/api/1/media"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1MediaRequest1 | Api1MediaRequest1Dict | None](body),
+            body=json_body[Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1MediaResponse2],
+            decoder=async_json_decoder[Api1MediaResponseWithStatus],
             error_mapper=add_a_media_file_error_mapper,
             request_options=request_options,
         )
 
     async def delete_a_media_object(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1MediaResponse3, DeleteAMediaObjectErrorBody]:
+    ) -> ApiResult[Api1MediaResponseDeleteAMediaObject, DeleteAMediaObjectErrorBody]:
         """Delete a media file from your account.
 
         Args:
@@ -627,7 +634,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1MediaResponse3],
+            decoder=async_json_decoder[Api1MediaResponseDeleteAMediaObject],
             error_mapper=delete_a_media_object_error_mapper,
             request_options=request_options,
         )
@@ -678,7 +685,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
     async def get_media_file(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1MediaResponse1, RawError]:
+    ) -> ApiResult[Api1MediaResponseGetMediaFile, RawError]:
         """Gets a path to the specified media file that was previously added to your account.
 
         Args:
@@ -693,7 +700,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/api/1/media/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1MediaResponse1],
+            decoder=async_json_decoder[Api1MediaResponseGetMediaFile],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -720,7 +727,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
     async def get_media_message_report(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a media message report from your account.
 
         Args:
@@ -735,7 +742,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/api/1/media/{id}/report/messages"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -768,7 +775,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         *,
         body: Api1MediaRequest | Api1MediaRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Api1MediaResponse2, UpdateMediaFileErrorBody]:
+    ) -> ApiResult[Api1MediaResponseWithStatus, UpdateMediaFileErrorBody]:
         """Update/replace an existing media file in your account.
 
         Args:
@@ -786,7 +793,7 @@ class AsyncMediaWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1MediaRequest | Api1MediaRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1MediaResponse2],
+            decoder=async_json_decoder[Api1MediaResponseWithStatus],
             error_mapper=update_media_file_error_mapper,
             request_options=request_options,
         )

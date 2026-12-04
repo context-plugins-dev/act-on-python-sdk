@@ -5,7 +5,7 @@ from typing import Any, Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 
-GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody: TypeAlias = Any | RawError
+GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody: TypeAlias = dict[str, Any] | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +15,7 @@ class _GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError:
     ) -> GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody:
         match status_code:
             case 400:
-                return decode_json[Any](content)
+                return decode_json[dict[str, Any]](content)
             case _:
                 return RawError(status_code, content)
 

@@ -17,12 +17,12 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `EteV1EmailResponse`
 - **Returns (raw)**: `ApiResult[EteV1EmailResponse, EteRequestErrorBody]`
 - **Error**: `EteRequestErrorBody` — **Case A (typed)**
-- **Error arms**: `EteV1EmailResponse1` [400] · `EteV1Email500Error1` [500] · `RawError` [anything unmapped]
+- **Error arms**: `EteV1EmailResponseEteRequest` [400] · `EteV1Email500ErrorEteRequest` [500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `EteV1EmailResponse` | `act_on/models/ete_v1_email_response.py` |
 | `EteRequestErrorBody` | `act_on/errors/ete_request_error.py` |
-| `EteV1EmailResponse1` | `act_on/models/unions/ete_v1_email_response1.py` |
-| `EteV1Email500Error1` | `act_on/models/ete_v1_email500_error1.py` |
+| `EteV1EmailResponseEteRequest` | `act_on/models/unions/ete_v1_email_response_ete_request.py` |
+| `EteV1Email500ErrorEteRequest` | `act_on/models/ete_v1_email500_error_ete_request.py` |
 

@@ -12,7 +12,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `sec0`
 - **Server**: `default`
 - **Signature**: `def get_defined_email_senders(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 

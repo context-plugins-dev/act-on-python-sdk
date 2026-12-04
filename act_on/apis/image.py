@@ -22,10 +22,10 @@ from ..core import (
 from ..errors.add_an_image_error import AddAnImageErrorBody, add_an_image_error_mapper
 from ..errors.delete_an_image_error import DeleteAnImageErrorBody, delete_an_image_error_mapper
 from ..models.api1_image_request import Api1ImageRequest, Api1ImageRequestDict
-from ..models.api1_image_request1 import Api1ImageRequest1, Api1ImageRequest1Dict
+from ..models.api1_image_request_update_an_image import Api1ImageRequestUpdateAnImage, Api1ImageRequestUpdateAnImageDict
 from ..models.api1_image_response import Api1ImageResponse
-from ..models.api1_image_response1 import Api1ImageResponse1
-from ..models.api1_image_response2 import Api1ImageResponse2
+from ..models.api1_image_response_delete_an_image import Api1ImageResponseDeleteAnImage
+from ..models.api1_image_response_get_an_image import Api1ImageResponseGetAnImage
 from ..server.server import Server
 
 
@@ -50,10 +50,12 @@ class Image:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Image400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Image400ErrorAddAnImage | RawError``."""
         return unwrap(self._with_raw_response.add_an_image(body=body, request_options=request_options))
 
-    def delete_an_image(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1ImageResponse2:
+    def delete_an_image(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> Api1ImageResponseDeleteAnImage:
         """Delete an image (by id) from your account. To obtain a list of all images in the account the associated ids,
         use Get image list
 
@@ -66,10 +68,12 @@ class Image:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Image404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Image404ErrorDeleteAnImage | RawError``."""
         return unwrap(self._with_raw_response.delete_an_image(id_, request_options=request_options))
 
-    def get_an_image(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Api1ImageResponse1:
+    def get_an_image(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> Api1ImageResponseGetAnImage:
         """Get the image, specified by Act-On id, from the account. To obtain a list of all images in the account the
         associated ids, use Get image list.
 
@@ -103,7 +107,7 @@ class Image:
         self,
         id_: str,
         *,
-        body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None,
+        body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> Any:
         """Replace an existing image in the image repository.
@@ -147,12 +151,12 @@ class AsyncImage:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1Image400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1Image400ErrorAddAnImage | RawError``."""
         return unwrap(await self._with_raw_response.add_an_image(body=body, request_options=request_options))
 
     async def delete_an_image(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1ImageResponse2:
+    ) -> Api1ImageResponseDeleteAnImage:
         """Delete an image (by id) from your account. To obtain a list of all images in the account the associated ids,
         use Get image list
 
@@ -165,12 +169,12 @@ class AsyncImage:
             200
 
         Raises:
-            ApiError: 404 ``error`` is ``Api1Image404Error1 | RawError``."""
+            ApiError: 404 ``error`` is ``Api1Image404ErrorDeleteAnImage | RawError``."""
         return unwrap(await self._with_raw_response.delete_an_image(id_, request_options=request_options))
 
     async def get_an_image(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Api1ImageResponse1:
+    ) -> Api1ImageResponseGetAnImage:
         """Get the image, specified by Act-On id, from the account. To obtain a list of all images in the account the
         associated ids, use Get image list.
 
@@ -206,7 +210,7 @@ class AsyncImage:
         self,
         id_: str,
         *,
-        body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None,
+        body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Any:
         """Replace an existing image in the image repository.
@@ -258,7 +262,7 @@ class ImageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def delete_an_image(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ImageResponse2, DeleteAnImageErrorBody]:
+    ) -> ApiResult[Api1ImageResponseDeleteAnImage, DeleteAnImageErrorBody]:
         """Delete an image (by id) from your account. To obtain a list of all images in the account the associated ids,
         use Get image list
 
@@ -275,14 +279,14 @@ class ImageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1ImageResponse2],
+            decoder=json_decoder[Api1ImageResponseDeleteAnImage],
             error_mapper=delete_an_image_error_mapper,
             request_options=request_options,
         )
 
     def get_an_image(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ImageResponse1, RawError]:
+    ) -> ApiResult[Api1ImageResponseGetAnImage, RawError]:
         """Get the image, specified by Act-On id, from the account. To obtain a list of all images in the account the
         associated ids, use Get image list.
 
@@ -298,7 +302,7 @@ class ImageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/image/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Api1ImageResponse1],
+            decoder=json_decoder[Api1ImageResponseGetAnImage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -327,7 +331,7 @@ class ImageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         self,
         id_: str,
         *,
-        body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None,
+        body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[Any, RawError]:
         """Replace an existing image in the image repository.
@@ -345,7 +349,7 @@ class ImageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/image/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1ImageRequest1 | Api1ImageRequest1Dict | None](body),
+            body=json_body[Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None](body),
             auth_scheme=self._auth.sec0,
             decoder=json_decoder[Any],
             error_mapper=raw_error_response,
@@ -382,7 +386,7 @@ class AsyncImageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
 
     async def delete_an_image(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ImageResponse2, DeleteAnImageErrorBody]:
+    ) -> ApiResult[Api1ImageResponseDeleteAnImage, DeleteAnImageErrorBody]:
         """Delete an image (by id) from your account. To obtain a list of all images in the account the associated ids,
         use Get image list
 
@@ -399,14 +403,14 @@ class AsyncImageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1ImageResponse2],
+            decoder=async_json_decoder[Api1ImageResponseDeleteAnImage],
             error_mapper=delete_an_image_error_mapper,
             request_options=request_options,
         )
 
     async def get_an_image(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Api1ImageResponse1, RawError]:
+    ) -> ApiResult[Api1ImageResponseGetAnImage, RawError]:
         """Get the image, specified by Act-On id, from the account. To obtain a list of all images in the account the
         associated ids, use Get image list.
 
@@ -422,7 +426,7 @@ class AsyncImageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/api/1/image/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Api1ImageResponse1],
+            decoder=async_json_decoder[Api1ImageResponseGetAnImage],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -451,7 +455,7 @@ class AsyncImageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
         self,
         id_: str,
         *,
-        body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None,
+        body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Any, RawError]:
         """Replace an existing image in the image repository.
@@ -469,7 +473,7 @@ class AsyncImageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Async
             url_template=self._server.default("/api/1/image/{id}"),
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1ImageRequest1 | Api1ImageRequest1Dict | None](body),
+            body=json_body[Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None](body),
             auth_scheme=self._auth.sec0,
             decoder=async_json_decoder[Any],
             error_mapper=raw_error_response,

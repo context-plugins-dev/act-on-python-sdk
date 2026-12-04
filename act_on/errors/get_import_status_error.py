@@ -5,14 +5,16 @@ from typing import Any, Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 
-GetImportStatusErrorBody: TypeAlias = Any | RawError
+GetImportStatusErrorBody: TypeAlias = dict[str, Any] | Any | RawError
 
 
 @dataclass(frozen=True, slots=True)
 class _GetImportStatusError:
     def map(self, status_code: int, content: bytes) -> GetImportStatusErrorBody:
         match status_code:
-            case 400 | 401 | 415 | 500:
+            case 400:
+                return decode_json[dict[str, Any]](content)
+            case 401 | 415 | 500:
                 return decode_json[Any](content)
             case _:
                 return RawError(status_code, content)

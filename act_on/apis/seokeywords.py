@@ -24,7 +24,9 @@ class Seokeywords:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = SeokeywordsWithRawResponse(client, server, auth)
 
-    def get_seo_keywords(self, *, url: str | None = None, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_seo_keywords(
+        self, *, url: str | None = None, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Fetch the SEO keywords defined in your account.
 
         Args:
@@ -50,7 +52,7 @@ class AsyncSeokeywords:
 
     async def get_seo_keywords(
         self, *, url: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Fetch the SEO keywords defined in your account.
 
         Args:
@@ -73,7 +75,7 @@ class AsyncSeokeywords:
 class SeokeywordsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_seo_keywords(
         self, *, url: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Fetch the SEO keywords defined in your account.
 
         Args:
@@ -88,7 +90,7 @@ class SeokeywordsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/api/1/seokeywords"),
             query_params=[param[str | None]("url", url)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -97,7 +99,7 @@ class SeokeywordsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 class AsyncSeokeywordsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_seo_keywords(
         self, *, url: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Fetch the SEO keywords defined in your account.
 
         Args:
@@ -112,7 +114,7 @@ class AsyncSeokeywordsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/api/1/seokeywords"),
             query_params=[param[str | None]("url", url)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

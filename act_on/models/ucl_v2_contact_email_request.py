@@ -42,7 +42,7 @@ class UclV2ContactEmailRequest(SdkBaseModel):
     created_date: Optional[str] = Field(default=UNSET, alias="createdDate")
     """The contact's created date"""
 
-    custom_fields: Optional[Any] = Field(default=UNSET, alias="customFields")
+    custom_fields: Optional[dict[str, Any]] = Field(default=UNSET, alias="customFields")
     """Custom field data by column index"""
 
     date_of_birth: Optional[str] = Field(default=UNSET, alias="dateOfBirth")
@@ -124,7 +124,7 @@ class UclV2ContactEmailRequestDict(TypedDict):
     business_zip: NotRequired[str]
     company: NotRequired[str]
     created_date: NotRequired[str]
-    custom_fields: NotRequired[Any]
+    custom_fields: NotRequired[dict[str, Any]]
     date_of_birth: NotRequired[str]
     department: NotRequired[str]
     email: NotRequired[str]

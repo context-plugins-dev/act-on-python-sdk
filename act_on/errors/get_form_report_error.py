@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.api1_form_report400_error1 import Api1FormReport400Error1
+from ..models.api1_form_report400_error_get_form_report import Api1FormReport400ErrorGetFormReport
 
-GetFormReportErrorBody: TypeAlias = Api1FormReport400Error1 | RawError
+GetFormReportErrorBody: TypeAlias = Api1FormReport400ErrorGetFormReport | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,7 @@ class _GetFormReportError:
     def map(self, status_code: int, content: bytes) -> GetFormReportErrorBody:
         match status_code:
             case 400:
-                return decode_json[Api1FormReport400Error1](content)
+                return decode_json[Api1FormReport400ErrorGetFormReport](content)
             case _:
                 return RawError(status_code, content)
 

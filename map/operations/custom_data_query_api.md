@@ -14,10 +14,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cache_hydration_preflight(account_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, CacheHydrationPreflightErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], CacheHydrationPreflightErrorBody]`
 - **Error**: `CacheHydrationPreflightErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -32,10 +32,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def internal_query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `dataset_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `dataset_id` — path `datasetId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, InternalQueryDataErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], InternalQueryDataErrorBody]`
 - **Error**: `InternalQueryDataErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 404] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -52,10 +52,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `dataset_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `dataset_id` — path `datasetId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, QueryDataErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], QueryDataErrorBody]`
 - **Error**: `QueryDataErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 404] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |

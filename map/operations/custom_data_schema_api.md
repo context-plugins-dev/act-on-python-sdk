@@ -14,10 +14,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def add_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, AddFieldsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], AddFieldsErrorBody]`
 - **Error**: `AddFieldsErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -34,10 +34,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_schema(account_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, dry_run: bool | None = False, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `body`
 - **Params**: `account_id` — path `accountId` · `dry_run` — query `dryRun` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, CreateSchemaErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], CreateSchemaErrorBody]`
 - **Error**: `CreateSchemaErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -54,10 +54,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_all_schemas(account_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `hard` — query
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteAllSchemasErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteAllSchemasErrorBody]`
 - **Error**: `DeleteAllSchemasErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -72,10 +72,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_fields(account_id: str, object_id: str, body: list[str], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteFieldsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteFieldsErrorBody]`
 - **Error**: `DeleteFieldsErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -90,10 +90,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_schema(account_id: str, object_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `hard` — query
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteSchemaErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteSchemaErrorBody]`
 - **Error**: `DeleteSchemaErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -108,10 +108,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_schemas(account_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllSchemasErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllSchemasErrorBody]`
 - **Error**: `GetAllSchemasErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -126,10 +126,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_schema(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetSchemaApiErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetSchemaApiErrorBody]`
 - **Error**: `GetSchemaApiErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -144,10 +144,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateFieldsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateFieldsErrorBody]`
 - **Error**: `UpdateFieldsErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -164,10 +164,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_schema(account_id: str, object_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateSchemaErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateSchemaErrorBody]`
 - **Error**: `UpdateSchemaErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [404] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |

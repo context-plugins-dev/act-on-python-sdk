@@ -11,20 +11,20 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /api/1/media`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def add_a_media_file(*, body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def add_a_media_file(*, body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Api1MediaResponse2`
-- **Returns (raw)**: `ApiResult[Api1MediaResponse2, AddAMediaFileErrorBody]`
+- **Returns (parsed)**: `Api1MediaResponseWithStatus`
+- **Returns (raw)**: `ApiResult[Api1MediaResponseWithStatus, AddAMediaFileErrorBody]`
 - **Error**: `AddAMediaFileErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Media403Error1` [403] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Media403ErrorAddAMediaFile` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `Api1MediaRequest1` | `act_on/models/api1_media_request1.py` |
-| `Api1MediaRequest1Dict` | `act_on/models/api1_media_request1.py` |
-| `Api1MediaResponse2` | `act_on/models/api1_media_response2.py` |
+| `Api1MediaRequestAddAMediaFile` | `act_on/models/api1_media_request_add_a_media_file.py` |
+| `Api1MediaRequestAddAMediaFileDict` | `act_on/models/api1_media_request_add_a_media_file.py` |
+| `Api1MediaResponseWithStatus` | `act_on/models/api1_media_response_with_status.py` |
 | `AddAMediaFileErrorBody` | `act_on/errors/add_a_media_file_error.py` |
-| `Api1Media403Error1` | `act_on/models/api1_media403_error1.py` |
+| `Api1Media403ErrorAddAMediaFile` | `act_on/models/api1_media403_error_add_a_media_file.py` |
 
 ### client.media.delete_a_media_object
 
@@ -34,16 +34,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_a_media_object(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Api1MediaResponse3`
-- **Returns (raw)**: `ApiResult[Api1MediaResponse3, DeleteAMediaObjectErrorBody]`
+- **Returns (parsed)**: `Api1MediaResponseDeleteAMediaObject`
+- **Returns (raw)**: `ApiResult[Api1MediaResponseDeleteAMediaObject, DeleteAMediaObjectErrorBody]`
 - **Error**: `DeleteAMediaObjectErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Media404Error1` [404] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Media404ErrorDeleteAMediaObject` [404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `Api1MediaResponse3` | `act_on/models/api1_media_response3.py` |
+| `Api1MediaResponseDeleteAMediaObject` | `act_on/models/api1_media_response_delete_a_media_object.py` |
 | `DeleteAMediaObjectErrorBody` | `act_on/errors/delete_a_media_object_error.py` |
-| `Api1Media404Error1` | `act_on/models/api1_media404_error1.py` |
+| `Api1Media404ErrorDeleteAMediaObject` | `act_on/models/api1_media404_error_delete_a_media_object.py` |
 
 ### client.media.get_a_media_timeline_report
 
@@ -56,13 +56,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `list[Api1MediaReportTimelineResponse]`
 - **Returns (raw)**: `ApiResult[list[Api1MediaReportTimelineResponse], GetAMediaTimelineReportErrorBody]`
 - **Error**: `GetAMediaTimelineReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MediaReportTimeline400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MediaReportTimeline400ErrorGetAMediaTimelineReport` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MediaReportTimelineResponse` | `act_on/models/api1_media_report_timeline_response.py` |
 | `GetAMediaTimelineReportErrorBody` | `act_on/errors/get_a_media_timeline_report_error.py` |
-| `Api1MediaReportTimeline400Error1` | `act_on/models/api1_media_report_timeline400_error1.py` |
+| `Api1MediaReportTimeline400ErrorGetAMediaTimelineReport` | `act_on/models/api1_media_report_timeline400_error_get_a_media_timeline_report.py` |
 
 ### client.media.get_a_media_view_report
 
@@ -75,13 +75,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `list[Api1MediaReportViewsResponse]`
 - **Returns (raw)**: `ApiResult[list[Api1MediaReportViewsResponse], GetAMediaViewReportErrorBody]`
 - **Error**: `GetAMediaViewReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MediaReportViews400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MediaReportViews400ErrorGetAMediaViewReport` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MediaReportViewsResponse` | `act_on/models/api1_media_report_views_response.py` |
 | `GetAMediaViewReportErrorBody` | `act_on/errors/get_a_media_view_report_error.py` |
-| `Api1MediaReportViews400Error1` | `act_on/models/api1_media_report_views400_error1.py` |
+| `Api1MediaReportViews400ErrorGetAMediaViewReport` | `act_on/models/api1_media_report_views400_error_get_a_media_view_report.py` |
 
 ### client.media.get_media_file
 
@@ -91,13 +91,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_media_file(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Api1MediaResponse1`
-- **Returns (raw)**: `ApiResult[Api1MediaResponse1, RawError]`
+- **Returns (parsed)**: `Api1MediaResponseGetMediaFile`
+- **Returns (raw)**: `ApiResult[Api1MediaResponseGetMediaFile, RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1MediaResponse1` | `act_on/models/api1_media_response1.py` |
+| `Api1MediaResponseGetMediaFile` | `act_on/models/api1_media_response_get_media_file.py` |
 
 ### client.media.get_media_list
 
@@ -121,8 +121,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_media_message_report(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.media.get_media_report
@@ -136,13 +136,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Api1MediaReportResponse`
 - **Returns (raw)**: `ApiResult[Api1MediaReportResponse, GetMediaReportErrorBody]`
 - **Error**: `GetMediaReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1MediaReport400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1MediaReport400ErrorGetMediaReport` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MediaReportResponse` | `act_on/models/api1_media_report_response.py` |
 | `GetMediaReportErrorBody` | `act_on/errors/get_media_report_error.py` |
-| `Api1MediaReport400Error1` | `act_on/models/api1_media_report400_error1.py` |
+| `Api1MediaReport400ErrorGetMediaReport` | `act_on/models/api1_media_report400_error_get_media_report.py` |
 
 ### client.media.update_media_file
 
@@ -152,16 +152,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_media_file(id_: str, *, body: Api1MediaRequest | Api1MediaRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `body` — JSON body
-- **Returns (parsed)**: `Api1MediaResponse2`
-- **Returns (raw)**: `ApiResult[Api1MediaResponse2, UpdateMediaFileErrorBody]`
+- **Returns (parsed)**: `Api1MediaResponseWithStatus`
+- **Returns (raw)**: `ApiResult[Api1MediaResponseWithStatus, UpdateMediaFileErrorBody]`
 - **Error**: `UpdateMediaFileErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1Media400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1Media400ErrorUpdateMediaFile` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1MediaRequest` | `act_on/models/api1_media_request.py` |
 | `Api1MediaRequestDict` | `act_on/models/api1_media_request.py` |
-| `Api1MediaResponse2` | `act_on/models/api1_media_response2.py` |
+| `Api1MediaResponseWithStatus` | `act_on/models/api1_media_response_with_status.py` |
 | `UpdateMediaFileErrorBody` | `act_on/errors/update_media_file_error.py` |
-| `Api1Media400Error1` | `act_on/models/api1_media400_error1.py` |
+| `Api1Media400ErrorUpdateMediaFile` | `act_on/models/api1_media400_error_update_media_file.py` |
 

@@ -42,7 +42,7 @@ class CustomDataSchemaApi:
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -57,7 +57,7 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request Unauthorized Schema not found Unsupported Media Type Internal Server Error
-                ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.add_fields(account_id, object_id, body, request_options=request_options))
 
     def create_schema(
@@ -67,7 +67,7 @@ class CustomDataSchemaApi:
         *,
         dry_run: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -82,14 +82,14 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Schema already exists Unsupported Media Type Internal Server
-                Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.create_schema(account_id, body, dry_run=dry_run, request_options=request_options)
         )
 
     def delete_all_schemas(
         self, account_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -103,14 +103,14 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_all_schemas(account_id, hard=hard, request_options=request_options)
         )
 
     def delete_fields(
         self, account_id: str, object_id: str, body: list[str], *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -125,7 +125,7 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request Unauthorized Schema or fields not found Unsupported Media Type Internal
-                Server Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_fields(account_id, object_id, body, request_options=request_options)
         )
@@ -137,7 +137,7 @@ class CustomDataSchemaApi:
         *,
         hard: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -152,12 +152,14 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Object Schema not found. Unsupported Media Type. Internal
-                Server Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_schema(account_id, object_id, hard=hard, request_options=request_options)
         )
 
-    def get_all_schemas(self, account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_all_schemas(
+        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get all Custom Data schemas
 
         Args:
@@ -170,12 +172,12 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.get_all_schemas(account_id, request_options=request_options))
 
     def get_schema(
         self, account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a Custom Data schema
 
         Args:
@@ -189,7 +191,7 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Object schema not found. Unsupported Media Type. Internal
-                Server Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.get_schema(account_id, object_id, request_options=request_options))
 
     def update_fields(
@@ -199,7 +201,7 @@ class CustomDataSchemaApi:
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Updates a Custom Data schema fields basic properties
 
         Args:
@@ -214,7 +216,7 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Schema or fields not found Internal Server Error ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.update_fields(account_id, object_id, body, request_options=request_options)
         )
@@ -226,7 +228,7 @@ class CustomDataSchemaApi:
         body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -241,7 +243,7 @@ class CustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Schema not found Internal Server Error ``error`` is ``HttpErrorResponse |
-                Any | RawError``."""
+                dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.update_schema(account_id, object_id, body, request_options=request_options)
         )
@@ -262,7 +264,7 @@ class AsyncCustomDataSchemaApi:
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -277,7 +279,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request Unauthorized Schema not found Unsupported Media Type Internal Server Error
-                ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.add_fields(account_id, object_id, body, request_options=request_options)
         )
@@ -289,7 +291,7 @@ class AsyncCustomDataSchemaApi:
         *,
         dry_run: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -304,7 +306,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Schema already exists Unsupported Media Type Internal Server
-                Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.create_schema(
                 account_id, body, dry_run=dry_run, request_options=request_options
@@ -313,7 +315,7 @@ class AsyncCustomDataSchemaApi:
 
     async def delete_all_schemas(
         self, account_id: str, *, hard: bool | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -327,7 +329,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_all_schemas(account_id, hard=hard, request_options=request_options)
         )
@@ -339,7 +341,7 @@ class AsyncCustomDataSchemaApi:
         body: list[str],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -354,7 +356,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request Unauthorized Schema or fields not found Unsupported Media Type Internal
-                Server Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_fields(account_id, object_id, body, request_options=request_options)
         )
@@ -366,7 +368,7 @@ class AsyncCustomDataSchemaApi:
         *,
         hard: bool | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -381,7 +383,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Object Schema not found. Unsupported Media Type. Internal
-                Server Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_schema(
                 account_id, object_id, hard=hard, request_options=request_options
@@ -390,7 +392,7 @@ class AsyncCustomDataSchemaApi:
 
     async def get_all_schemas(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get all Custom Data schemas
 
         Args:
@@ -403,12 +405,12 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.get_all_schemas(account_id, request_options=request_options))
 
     async def get_schema(
         self, account_id: str, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a Custom Data schema
 
         Args:
@@ -422,7 +424,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Received a bad request. Unauthorized Object schema not found. Unsupported Media Type. Internal
-                Server Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Server Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.get_schema(account_id, object_id, request_options=request_options))
 
     async def update_fields(
@@ -432,7 +434,7 @@ class AsyncCustomDataSchemaApi:
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Updates a Custom Data schema fields basic properties
 
         Args:
@@ -447,7 +449,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Schema or fields not found Internal Server Error ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.update_fields(account_id, object_id, body, request_options=request_options)
         )
@@ -459,7 +461,7 @@ class AsyncCustomDataSchemaApi:
         body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -474,7 +476,7 @@ class AsyncCustomDataSchemaApi:
 
         Raises:
             ApiError: Bad request Unauthorized Schema not found Internal Server Error ``error`` is ``HttpErrorResponse |
-                Any | RawError``."""
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.update_schema(account_id, object_id, body, request_options=request_options)
         )
@@ -492,7 +494,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddFieldsErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -513,7 +515,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[FieldDefinitionDto | FieldDefinitionDtoDict]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=add_fields_error_mapper,
             request_options=request_options,
         )
@@ -525,7 +527,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         dry_run: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateSchemaErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -545,14 +547,14 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateSchemaRequestDto | CreateSchemaRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=create_schema_error_mapper,
             request_options=request_options,
         )
 
     def delete_all_schemas(
         self, account_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteAllSchemasErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteAllSchemasErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -572,14 +574,14 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             query_params=[param[bool | None]("hard", hard)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_all_schemas_error_mapper,
             request_options=request_options,
         )
 
     def delete_fields(
         self, account_id: str, object_id: str, body: list[str], *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteFieldsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -600,7 +602,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[str]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_fields_error_mapper,
             request_options=request_options,
         )
@@ -612,7 +614,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         hard: bool | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteSchemaErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -633,14 +635,14 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             query_params=[param[bool | None]("hard", hard)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_schema_error_mapper,
             request_options=request_options,
         )
 
     def get_all_schemas(
         self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSchemasErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSchemasErrorBody]:
         """Get all Custom Data schemas
 
         Args:
@@ -657,14 +659,14 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             ),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_schemas_error_mapper,
             request_options=request_options,
         )
 
     def get_schema(
         self, account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetSchemaApiErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSchemaApiErrorBody]:
         """Get a Custom Data schema
 
         Args:
@@ -682,7 +684,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             ),
             path_params=[param[str]("accountId", account_id), param[str]("objectId", object_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_schema_api_error_mapper,
             request_options=request_options,
         )
@@ -694,7 +696,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateFieldsErrorBody]:
         """Updates a Custom Data schema fields basic properties
 
         Args:
@@ -715,7 +717,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[FieldDefinitionDto | FieldDefinitionDtoDict]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_fields_error_mapper,
             request_options=request_options,
         )
@@ -727,7 +729,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
         body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateSchemaErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -748,7 +750,7 @@ class CustomDataSchemaApiWithRawResponse(SecuredRawResponse[RawClient, Server, A
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateSchemaRequestDto | CreateSchemaRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_schema_error_mapper,
             request_options=request_options,
         )
@@ -762,7 +764,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddFieldsErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -783,7 +785,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[FieldDefinitionDto | FieldDefinitionDtoDict]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=add_fields_error_mapper,
             request_options=request_options,
         )
@@ -795,7 +797,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         *,
         dry_run: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateSchemaErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -815,14 +817,14 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateSchemaRequestDto | CreateSchemaRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=create_schema_error_mapper,
             request_options=request_options,
         )
 
     async def delete_all_schemas(
         self, account_id: str, *, hard: bool | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteAllSchemasErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteAllSchemasErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -842,7 +844,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             query_params=[param[bool | None]("hard", hard)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_all_schemas_error_mapper,
             request_options=request_options,
         )
@@ -854,7 +856,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         body: list[str],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteFieldsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -875,7 +877,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[str]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_fields_error_mapper,
             request_options=request_options,
         )
@@ -887,7 +889,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         *,
         hard: bool | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteSchemaErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -908,14 +910,14 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             query_params=[param[bool | None]("hard", hard)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_schema_error_mapper,
             request_options=request_options,
         )
 
     async def get_all_schemas(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSchemasErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSchemasErrorBody]:
         """Get all Custom Data schemas
 
         Args:
@@ -932,14 +934,14 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             ),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_schemas_error_mapper,
             request_options=request_options,
         )
 
     async def get_schema(
         self, account_id: str, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetSchemaApiErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSchemaApiErrorBody]:
         """Get a Custom Data schema
 
         Args:
@@ -957,7 +959,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             ),
             path_params=[param[str]("accountId", account_id), param[str]("objectId", object_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_schema_api_error_mapper,
             request_options=request_options,
         )
@@ -969,7 +971,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         body: list[FieldDefinitionDto | FieldDefinitionDtoDict],
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateFieldsErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateFieldsErrorBody]:
         """Updates a Custom Data schema fields basic properties
 
         Args:
@@ -990,7 +992,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[list[FieldDefinitionDto | FieldDefinitionDtoDict]](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_fields_error_mapper,
             request_options=request_options,
         )
@@ -1002,7 +1004,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
         body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateSchemaErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1023,7 +1025,7 @@ class AsyncCustomDataSchemaApiWithRawResponse(SecuredRawResponse[AsyncRawClient,
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateSchemaRequestDto | CreateSchemaRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_schema_error_mapper,
             request_options=request_options,
         )

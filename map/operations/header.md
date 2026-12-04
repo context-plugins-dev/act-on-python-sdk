@@ -11,16 +11,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /api/1/header/`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def add_a_header(*, body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def add_a_header(*, body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1HeaderRequest1` | `act_on/models/api1_header_request1.py` |
-| `Api1HeaderRequest1Dict` | `act_on/models/api1_header_request1.py` |
+| `Api1HeaderRequestAddAHeader` | `act_on/models/api1_header_request_add_a_header.py` |
+| `Api1HeaderRequestAddAHeaderDict` | `act_on/models/api1_header_request_add_a_header.py` |
 
 ### client.header.delete_a_header
 
@@ -30,8 +30,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.header.get_a_header
@@ -42,8 +42,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.header.get_header_list
@@ -52,8 +52,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `sec0`
 - **Server**: `default`
 - **Signature**: `def get_header_list(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.header.update_a_header
@@ -64,8 +64,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_a_header(id_: str, *, body: Api1HeaderRequest | Api1HeaderRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |

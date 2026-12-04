@@ -14,10 +14,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def add_a_single_contact_to_the_act_on_contacts_list(account_id: str, create_contact_method: CreateContactMethodOrStr, *, body: UclV2ContactRequest | UclV2ContactRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `create_contact_method`
 - **Params**: `account_id` — path `accountId` · `create_contact_method` — query `createContactMethod` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, AddASingleContactToTheActOnContactsListErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], AddASingleContactToTheActOnContactsListErrorBody]`
 - **Error**: `AddASingleContactToTheActOnContactsListErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -34,10 +34,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def add_contacts_to_a_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, AddContactsToADirectSelectSegmentErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentErrorBody]`
 - **Error**: `AddContactsToADirectSelectSegmentErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -53,10 +53,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def add_contacts_to_a_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, AddContactsToADirectSelectSegmentByExternalIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentByExternalIdErrorBody]`
 - **Error**: `AddContactsToADirectSelectSegmentByExternalIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -75,7 +75,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `UclV2SchemaFieldResponse`
 - **Returns (raw)**: `ApiResult[UclV2SchemaFieldResponse, AddFieldErrorBody]`
 - **Error**: `AddFieldErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -95,7 +95,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `UclV2SegmentResponse`
 - **Returns (raw)**: `ApiResult[UclV2SegmentResponse, CreateASegmentErrorBody]`
 - **Error**: `CreateASegmentErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -115,7 +115,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `UclV2ImportDefinitionResponse`
 - **Returns (raw)**: `ApiResult[UclV2ImportDefinitionResponse, CreateAnImportDefinitionErrorBody]`
 - **Error**: `CreateAnImportDefinitionErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 401, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [401, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -132,10 +132,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_contact_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress` · `delete_contact_policy` — query `deleteContactPolicy`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteContactInTheActOnContactsListByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteContactInTheActOnContactsListByEmailAddressErrorBody]`
 - **Error**: `DeleteContactInTheActOnContactsListByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 406, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 406, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -152,7 +152,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `bool`
 - **Returns (raw)**: `ApiResult[bool, DeleteContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]`
 - **Error**: `DeleteContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 406, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 406, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -166,10 +166,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_contacts_in_the_act_on_contacts_list_by_emails(account_id: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `delete_contact_policy` — query `deleteContactPolicy` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteContactsInTheActOnContactsListByEmailsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByEmailsErrorBody]`
 - **Error**: `DeleteContactsInTheActOnContactsListByEmailsErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -185,10 +185,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_contacts_in_the_act_on_contacts_list_by_ids(account_id: str, *, body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteContactsInTheActOnContactsListByIdsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByIdsErrorBody]`
 - **Error**: `DeleteContactsInTheActOnContactsListByIdsErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -204,10 +204,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_field(account_id: str, field_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `field_id`
 - **Params**: `account_id` — path `accountId` · `field_id` — path `fieldId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteFieldErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteFieldErrorBody]`
 - **Error**: `DeleteFieldErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -221,10 +221,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `import_definition_id`
 - **Params**: `account_id` — path `accountId` · `import_definition_id` — path `importDefinitionId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteImportDefinitionByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteImportDefinitionByIdErrorBody]`
 - **Error**: `DeleteImportDefinitionByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 401, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [401, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -238,10 +238,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_segment(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteSegmentErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteSegmentErrorBody]`
 - **Error**: `DeleteSegmentErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 403, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [403, 404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -255,10 +255,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_scores_for_a_contact_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllScoresForAContactByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllScoresForAContactByEmailAddressErrorBody]`
 - **Error**: `GetAllScoresForAContactByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -272,10 +272,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_scores_for_a_contact_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `external_id`, `object_type`
 - **Params**: `account_id` — path `accountId` · `external_id` — path `externalId` · `object_type` — path `objectType`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]`
 - **Error**: `GetAllScoresForAContactByExternalidAndObjectTypeErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -289,10 +289,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_scores_for_a_contact_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `id_`
 - **Params**: `account_id` — path `accountId` · `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllScoresForAContactByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllScoresForAContactByIdErrorBody]`
 - **Error**: `GetAllScoresForAContactByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -306,10 +306,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_segments_that_the_contact_belong_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]`
 - **Error**: `GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -323,10 +323,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_segments_that_the_contact_belong_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `external_id`, `object_type`
 - **Params**: `account_id` — path `accountId` · `external_id` — path `externalId` · `object_type` — path `objectType`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]`
 - **Error**: `GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -340,10 +340,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_all_segments_that_the_contact_belong_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `id_`
 - **Params**: `account_id` — path `accountId` · `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetAllSegmentsThatTheContactBelongByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByIdErrorBody]`
 - **Error**: `GetAllSegmentsThatTheContactBelongByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -357,10 +357,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_history_by_email_address(account_id: str, email_address: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress` · `months_of_past_data` — query `monthsOfPastData`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactHistoryByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactHistoryByEmailAddressErrorBody]`
 - **Error**: `GetContactHistoryByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -374,10 +374,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_history_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `external_id`, `object_type`
 - **Params**: `account_id` — path `accountId` · `external_id` — path `externalId` · `object_type` — path `objectType` · `months_of_past_data` — query `monthsOfPastData`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactHistoryByExternalidAndObjectTypeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactHistoryByExternalidAndObjectTypeErrorBody]`
 - **Error**: `GetContactHistoryByExternalidAndObjectTypeErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -391,10 +391,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_history_by_id(account_id: str, id_: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `id_`
 - **Params**: `account_id` — path `accountId` · `id_` — path `id` · `months_of_past_data` — query `monthsOfPastData`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactHistoryByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactHistoryByIdErrorBody]`
 - **Error**: `GetContactHistoryByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -408,10 +408,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_in_the_act_on_contacts_list_by_cookie_id(account_id: str, cookie_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `cookie_id`
 - **Params**: `account_id` — path `accountId` · `cookie_id` — path `cookieId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactInTheActOnContactsListByCookieIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactInTheActOnContactsListByCookieIdErrorBody]`
 - **Error**: `GetContactInTheActOnContactsListByCookieIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -425,10 +425,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `external_id`, `object_type`
 - **Params**: `account_id` — path `accountId` · `external_id` — path `externalId` · `object_type` — path `objectType`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]`
 - **Error**: `GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -442,10 +442,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `id_`
 - **Params**: `account_id` — path `accountId` · `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactInTheActOnContactsListByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactInTheActOnContactsListByIdErrorBody]`
 - **Error**: `GetContactInTheActOnContactsListByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -459,10 +459,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contacts_from_a_segment(account_id: str, segment_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `page` — query · `page_size` — query `pageSize`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactsFromASegmentErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactsFromASegmentErrorBody]`
 - **Error**: `GetContactsFromASegmentErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -476,10 +476,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contacts_from_the_act_on_contacts_list(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `created_after` — query `createdAfter` · `created_before` — query `createdBefore` · `page` — query · `page_size` — query `pageSize` · `updated_after` — query `updatedAfter` · `updated_before` — query `updatedBefore`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactsFromTheActOnContactsListErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListErrorBody]`
 - **Error**: `GetContactsFromTheActOnContactsListErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -493,10 +493,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contacts_from_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, page: int | None = 0, page_size: int | None = 2, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress` · `page` — query · `page_size` — query `pageSize`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactsFromTheActOnContactsListByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListByEmailAddressErrorBody]`
 - **Error**: `GetContactsFromTheActOnContactsListByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -510,10 +510,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `created_after` — query `createdAfter` · `created_before` — query `createdBefore` · `page` — query · `page_size` — query `pageSize` · `updated_after` — query `updatedAfter` · `updated_before` — query `updatedBefore` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]`
 - **Error**: `GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -529,10 +529,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `import_definition_id`
 - **Params**: `account_id` — path `accountId` · `import_definition_id` — path `importDefinitionId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetImportDefinitionByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetImportDefinitionByIdErrorBody]`
 - **Error**: `GetImportDefinitionByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 401, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [401, 404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -546,10 +546,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_import_definitions(account_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetImportDefinitionsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetImportDefinitionsErrorBody]`
 - **Error**: `GetImportDefinitionsErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 401, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [401, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -566,7 +566,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `UclV2ImportStatusResponse`
 - **Returns (raw)**: `ApiResult[UclV2ImportStatusResponse, GetImportStatusErrorBody]`
 - **Error**: `GetImportStatusErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 401, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [401, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -581,10 +581,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_schema(account_id: str, *, skip_hidden: bool | None = True, skip_read_only: bool | None = True, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `skip_hidden` — query `skipHidden` · `skip_read_only` — query `skipReadOnly`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetSchemaErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetSchemaErrorBody]`
 - **Error**: `GetSchemaErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -598,10 +598,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_segment_by_id(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetSegmentByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetSegmentByIdErrorBody]`
 - **Error**: `GetSegmentByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -615,10 +615,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_segments(account_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId` · `page` — query · `page_size` — query `pageSize`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetSegmentsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetSegmentsErrorBody]`
 - **Error**: `GetSegmentsErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -635,7 +635,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `UclV2ImportContactsResponse`
 - **Returns (raw)**: `ApiResult[UclV2ImportContactsResponse, ImportContactsErrorBody]`
 - **Error**: `ImportContactsErrorBody` — **Case A (typed)**
-- **Error arms**: `UclV2ImportContacts400Error1` [400] · `Any` [401, 403, 413, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `UclV2ImportContacts400ErrorImportContacts` [400] · `Any` [401, 403, 413, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -643,25 +643,25 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `UclV2ImportContactsRequestDict` | `act_on/models/ucl_v2_import_contacts_request.py` |
 | `UclV2ImportContactsResponse` | `act_on/models/ucl_v2_import_contacts_response.py` |
 | `ImportContactsErrorBody` | `act_on/errors/import_contacts_error.py` |
-| `UclV2ImportContacts400Error1` | `act_on/models/ucl_v2_import_contacts400_error1.py` |
+| `UclV2ImportContacts400ErrorImportContacts` | `act_on/models/ucl_v2_import_contacts400_error_import_contacts.py` |
 
 ### client.ucl.remove_contacts_from_direct_select_segment
 
 - **Route**: `DELETE /ucl/v2/{accountId}/segment/{segmentId}/contacts`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def remove_contacts_from_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def remove_contacts_from_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RemoveContactsFromDirectSelectSegmentErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentErrorBody]`
 - **Error**: `RemoveContactsFromDirectSelectSegmentErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UclV2SegmentContactsRequest1` | `act_on/models/ucl_v2_segment_contacts_request1.py` |
-| `UclV2SegmentContactsRequest1Dict` | `act_on/models/ucl_v2_segment_contacts_request1.py` |
+| `UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment` | `act_on/models/ucl_v2_segment_contacts_request_remove_contacts_from_direct_select_segment.py` |
+| `UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict` | `act_on/models/ucl_v2_segment_contacts_request_remove_contacts_from_direct_select_segment.py` |
 | `RemoveContactsFromDirectSelectSegmentErrorBody` | `act_on/errors/remove_contacts_from_direct_select_segment_error.py` |
 
 ### client.ucl.remove_contacts_from_direct_select_segment_by_email
@@ -672,10 +672,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def remove_contacts_from_direct_select_segment_by_email(account_id: str, segment_id: str, email: str, *, policy: str = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`, `email`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `email` — query · `policy` — query
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RemoveContactsFromDirectSelectSegmentByEmailErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByEmailErrorBody]`
 - **Error**: `RemoveContactsFromDirectSelectSegmentByEmailErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -689,10 +689,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def remove_contacts_from_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]`
 - **Error**: `RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -725,18 +725,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `PUT /ucl/v2/{accountId}/import/definition/{importDefinitionId}`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def update_an_import_definition(account_id: int, import_definition_id: str, *, body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_an_import_definition(account_id: int, import_definition_id: str, *, body: UclV2ImportDefinitionRequestUpdateAnImportDefinition | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `import_definition_id`
 - **Params**: `account_id` — path `accountId` · `import_definition_id` — path `importDefinitionId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateAnImportDefinitionErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateAnImportDefinitionErrorBody]`
 - **Error**: `UpdateAnImportDefinitionErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UclV2ImportDefinitionRequest1` | `act_on/models/ucl_v2_import_definition_request1.py` |
-| `UclV2ImportDefinitionRequest1Dict` | `act_on/models/ucl_v2_import_definition_request1.py` |
+| `UclV2ImportDefinitionRequestUpdateAnImportDefinition` | `act_on/models/ucl_v2_import_definition_request_update_an_import_definition.py` |
+| `UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict` | `act_on/models/ucl_v2_import_definition_request_update_an_import_definition.py` |
 | `UpdateAnImportDefinitionErrorBody` | `act_on/errors/update_an_import_definition_error.py` |
 
 ### client.ucl.update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match
@@ -747,10 +747,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match(account_id: str, external_id: str, object_type: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `external_id`, `object_type`
 - **Params**: `account_id` — path `accountId` · `external_id` — path `externalId` · `object_type` — path `objectType` · `upsert_contact_policy` — query `upsertContactPolicy` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]`
 - **Error**: `UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -767,10 +767,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `id_`
 - **Params**: `account_id` — path `accountId` · `id_` — path `id` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateContactInTheActOnContactsListByIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByIdErrorBody]`
 - **Error**: `UpdateContactInTheActOnContactsListByIdErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 404, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [404, 406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -786,10 +786,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_contacts_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `email_address`
 - **Params**: `account_id` — path `accountId` · `email_address` — path `emailAddress` · `upsert_contact_policy` — query `upsertContactPolicy` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]`
 - **Error**: `UpdateContactsInTheActOnContactsListByEmailAddressErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 406, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [406, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -803,18 +803,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `PUT /ucl/v2/{accountId}/schema/field/{fieldId}`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def update_fielddefinition(account_id: str, field_id: str, *, body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_fielddefinition(account_id: str, field_id: str, *, body: UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `field_id`
 - **Params**: `account_id` — path `accountId` · `field_id` — path `fieldId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateFielddefinitionErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateFielddefinitionErrorBody]`
 - **Error**: `UpdateFielddefinitionErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 415, 500] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [415, 500] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UclV2SchemaFieldRequest1` | `act_on/models/ucl_v2_schema_field_request1.py` |
-| `UclV2SchemaFieldRequest1Dict` | `act_on/models/ucl_v2_schema_field_request1.py` |
+| `UclV2SchemaFieldRequestUpdateFielddefinition` | `act_on/models/ucl_v2_schema_field_request_update_fielddefinition.py` |
+| `UclV2SchemaFieldRequestUpdateFielddefinitionDict` | `act_on/models/ucl_v2_schema_field_request_update_fielddefinition.py` |
 | `UpdateFielddefinitionErrorBody` | `act_on/errors/update_fielddefinition_error.py` |
 
 ### client.ucl.update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated
@@ -822,17 +822,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `PUT /ucl/v2/{accountId}/segment/{segmentId}`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(account_id: str, segment_id: str, *, body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(account_id: str, segment_id: str, *, body: UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `segment_id`
 - **Params**: `account_id` — path `accountId` · `segment_id` — path `segmentId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]`
 - **Error**: `UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400, 403, 404, 415] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `Any` [403, 404, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `UclV2SegmentRequest1` | `act_on/models/ucl_v2_segment_request1.py` |
-| `UclV2SegmentRequest1Dict` | `act_on/models/ucl_v2_segment_request1.py` |
+| `UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated` | `act_on/models/ucl_v2_segment_request_update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated.py` |
+| `UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict` | `act_on/models/ucl_v2_segment_request_update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated.py` |
 | `UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody` | `act_on/errors/update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error.py` |
 

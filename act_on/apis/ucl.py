@@ -182,19 +182,31 @@ from ..models.ucl_v2_contact_request import UclV2ContactRequest, UclV2ContactReq
 from ..models.ucl_v2_import_contacts_request import UclV2ImportContactsRequest, UclV2ImportContactsRequestDict
 from ..models.ucl_v2_import_contacts_response import UclV2ImportContactsResponse
 from ..models.ucl_v2_import_definition_request import UclV2ImportDefinitionRequest, UclV2ImportDefinitionRequestDict
-from ..models.ucl_v2_import_definition_request1 import UclV2ImportDefinitionRequest1, UclV2ImportDefinitionRequest1Dict
+from ..models.ucl_v2_import_definition_request_update_an_import_definition import (
+    UclV2ImportDefinitionRequestUpdateAnImportDefinition,
+    UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict,
+)
 from ..models.ucl_v2_import_definition_response import UclV2ImportDefinitionResponse
 from ..models.ucl_v2_import_status_response import UclV2ImportStatusResponse
 from ..models.ucl_v2_schema_field_request import UclV2SchemaFieldRequest, UclV2SchemaFieldRequestDict
-from ..models.ucl_v2_schema_field_request1 import UclV2SchemaFieldRequest1, UclV2SchemaFieldRequest1Dict
+from ..models.ucl_v2_schema_field_request_update_fielddefinition import (
+    UclV2SchemaFieldRequestUpdateFielddefinition,
+    UclV2SchemaFieldRequestUpdateFielddefinitionDict,
+)
 from ..models.ucl_v2_segment_contacts_request import UclV2SegmentContactsRequest, UclV2SegmentContactsRequestDict
-from ..models.ucl_v2_segment_contacts_request1 import UclV2SegmentContactsRequest1, UclV2SegmentContactsRequest1Dict
+from ..models.ucl_v2_segment_contacts_request_remove_contacts_from_direct_select_segment import (
+    UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment,
+    UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict,
+)
 from ..models.ucl_v2_segment_external_id_contacts_request import (
     UclV2SegmentExternalIdContactsRequest,
     UclV2SegmentExternalIdContactsRequestDict,
 )
 from ..models.ucl_v2_segment_request import UclV2SegmentRequest, UclV2SegmentRequestDict
-from ..models.ucl_v2_segment_request1 import UclV2SegmentRequest1, UclV2SegmentRequest1Dict
+from ..models.ucl_v2_segment_request_update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated import (
+    UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated,
+    UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict,
+)
 from ..models.ucl_v2_segment_response import UclV2SegmentResponse
 from ..models.ucl_v2_ucl_v2_import_contacts_response import UclV2UclV2ImportContactsResponse
 from ..models.unions.ucl_v2_schema_field_response import UclV2SchemaFieldResponse
@@ -212,7 +224,7 @@ class Ucl:
         *,
         body: UclV2ContactRequest | UclV2ContactRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -226,7 +238,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 409 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 409 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.add_a_single_contact_to_the_act_on_contacts_list(
                 account_id, create_contact_method, body=body, request_options=request_options
@@ -240,7 +252,7 @@ class Ucl:
         *,
         body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -254,7 +266,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.add_contacts_to_a_direct_select_segment(
                 account_id, segment_id, body=body, request_options=request_options
@@ -268,7 +280,7 @@ class Ucl:
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -282,7 +294,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.add_contacts_to_a_direct_select_segment_by_external_id(
                 account_id, segment_id, body=body, request_options=request_options
@@ -308,7 +320,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.add_field(account_id, body=body, request_options=request_options))
 
     def create_a_segment(
@@ -330,7 +342,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 409 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 409 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.create_a_segment(account_id, body=body, request_options=request_options))
 
     def create_an_import_definition(
@@ -352,7 +364,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.create_an_import_definition(account_id, body=body, request_options=request_options)
         )
@@ -364,7 +376,7 @@ class Ucl:
         *,
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -378,7 +390,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.delete_contact_in_the_act_on_contacts_list_by_email_address(
                 account_id, email_address, delete_contact_policy=delete_contact_policy, request_options=request_options
@@ -406,7 +418,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.delete_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -420,7 +432,7 @@ class Ucl:
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -434,7 +446,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_emails(
                 account_id, delete_contact_policy=delete_contact_policy, body=body, request_options=request_options
@@ -447,7 +459,7 @@ class Ucl:
         *,
         body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -460,7 +472,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_ids(
                 account_id, body=body, request_options=request_options
@@ -469,7 +481,7 @@ class Ucl:
 
     def delete_field(
         self, account_id: str, field_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -482,12 +494,12 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.delete_field(account_id, field_id, request_options=request_options))
 
     def delete_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -500,7 +512,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.delete_import_definition_by_id(
                 account_id, import_definition_id, request_options=request_options
@@ -509,7 +521,7 @@ class Ucl:
 
     def delete_segment(
         self, account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -522,12 +534,12 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 403 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 403 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.delete_segment(account_id, segment_id, request_options=request_options))
 
     def get_all_scores_for_a_contact_by_email_address(
         self, account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -540,7 +552,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_scores_for_a_contact_by_email_address(
                 account_id, email_address, request_options=request_options
@@ -554,7 +566,7 @@ class Ucl:
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -568,7 +580,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_scores_for_a_contact_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -577,7 +589,7 @@ class Ucl:
 
     def get_all_scores_for_a_contact_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -590,14 +602,14 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_scores_for_a_contact_by_id(account_id, id_, request_options=request_options)
         )
 
     def get_all_segments_that_the_contact_belong_by_email_address(
         self, account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -610,7 +622,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_segments_that_the_contact_belong_by_email_address(
                 account_id, email_address, request_options=request_options
@@ -624,7 +636,7 @@ class Ucl:
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -638,7 +650,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_segments_that_the_contact_belong_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -647,7 +659,7 @@ class Ucl:
 
     def get_all_segments_that_the_contact_belong_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -660,7 +672,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_all_segments_that_the_contact_belong_by_id(
                 account_id, id_, request_options=request_options
@@ -674,7 +686,7 @@ class Ucl:
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -688,7 +700,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_history_by_email_address(
                 account_id, email_address, months_of_past_data=months_of_past_data, request_options=request_options
@@ -703,7 +715,7 @@ class Ucl:
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -718,7 +730,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_history_by_externalid_and_object_type(
                 account_id,
@@ -736,7 +748,7 @@ class Ucl:
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -750,7 +762,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_history_by_id(
                 account_id, id_, months_of_past_data=months_of_past_data, request_options=request_options
@@ -759,7 +771,7 @@ class Ucl:
 
     def get_contact_in_the_act_on_contacts_list_by_cookie_id(
         self, account_id: str, cookie_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -772,7 +784,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_cookie_id(
                 account_id, cookie_id, request_options=request_options
@@ -786,7 +798,7 @@ class Ucl:
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -800,7 +812,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -809,7 +821,7 @@ class Ucl:
 
     def get_contact_in_the_act_on_contacts_list_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -822,7 +834,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_id(
                 account_id, id_, request_options=request_options
@@ -837,7 +849,7 @@ class Ucl:
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -852,7 +864,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contacts_from_a_segment(
                 account_id, segment_id, page=page, page_size=page_size, request_options=request_options
@@ -870,7 +882,7 @@ class Ucl:
         updated_after: str | None = None,
         updated_before: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -892,7 +904,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contacts_from_the_act_on_contacts_list(
                 account_id,
@@ -914,7 +926,7 @@ class Ucl:
         page: int | None = 0,
         page_size: int | None = 2,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -929,7 +941,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_contacts_from_the_act_on_contacts_list_by_email_address(
                 account_id, email_address, page=page, page_size=page_size, request_options=request_options
@@ -948,7 +960,7 @@ class Ucl:
         updated_before: str | None = None,
         body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -970,7 +982,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned(
                 account_id,
@@ -987,7 +999,7 @@ class Ucl:
 
     def get_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1000,14 +1012,16 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_import_definition_by_id(
                 account_id, import_definition_id, request_options=request_options
             ),
         )
 
-    def get_import_definitions(self, account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_import_definitions(
+        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1019,7 +1033,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.get_import_definitions(account_id, request_options=request_options))
 
     def get_import_status(
@@ -1037,7 +1051,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(self._with_raw_response.get_import_status(account_id, import_id, request_options=request_options))
 
     def get_schema(
@@ -1047,7 +1061,7 @@ class Ucl:
         skip_hidden: bool | None = True,
         skip_read_only: bool | None = True,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1061,7 +1075,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_schema(
                 account_id, skip_hidden=skip_hidden, skip_read_only=skip_read_only, request_options=request_options
@@ -1070,7 +1084,7 @@ class Ucl:
 
     def get_segment_by_id(
         self, account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1083,7 +1097,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_segment_by_id(account_id, segment_id, request_options=request_options)
         )
@@ -1095,7 +1109,7 @@ class Ucl:
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1109,7 +1123,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.get_segments(
                 account_id, page=page, page_size=page_size, request_options=request_options
@@ -1139,7 +1153,8 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 401 403 413 415 500 ``error`` is ``UclV2ImportContacts400Error1 | Any | RawError``."""
+            ApiError: 400 401 403 413 415 500 ``error`` is ``UclV2ImportContacts400ErrorImportContacts | Any |
+                RawError``."""
         return unwrap(
             self._with_raw_response.import_contacts(
                 account_id,
@@ -1155,9 +1170,13 @@ class Ucl:
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None,
+        body: (
+            UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+            | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1171,7 +1190,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.remove_contacts_from_direct_select_segment(
                 account_id, segment_id, body=body, request_options=request_options
@@ -1186,7 +1205,7 @@ class Ucl:
         *,
         policy: str = "OLDEST_CONTACT",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1201,7 +1220,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.remove_contacts_from_direct_select_segment_by_email(
                 account_id, segment_id, email, policy=policy, request_options=request_options
@@ -1215,7 +1234,7 @@ class Ucl:
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1229,7 +1248,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.remove_contacts_from_direct_select_segment_by_external_id(
                 account_id, segment_id, body=body, request_options=request_options
@@ -1271,9 +1290,13 @@ class Ucl:
         account_id: int,
         import_definition_id: str,
         *,
-        body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None,
+        body: (
+            UclV2ImportDefinitionRequestUpdateAnImportDefinition
+            | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1287,7 +1310,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.update_an_import_definition(
                 account_id, import_definition_id, body=body, request_options=request_options
@@ -1303,7 +1326,7 @@ class Ucl:
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1319,7 +1342,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match(
                 account_id,
@@ -1338,7 +1361,7 @@ class Ucl:
         *,
         body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1352,7 +1375,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.update_contact_in_the_act_on_contacts_list_by_id(
                 account_id, id_, body=body, request_options=request_options
@@ -1367,7 +1390,7 @@ class Ucl:
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1382,7 +1405,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.update_contacts_in_the_act_on_contacts_list_by_email_address(
                 account_id,
@@ -1398,9 +1421,11 @@ class Ucl:
         account_id: str,
         field_id: str,
         *,
-        body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None,
+        body: (
+            UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1414,7 +1439,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.update_fielddefinition(
                 account_id, field_id, body=body, request_options=request_options
@@ -1426,9 +1451,13 @@ class Ucl:
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None,
+        body: (
+            UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+            | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1442,7 +1471,7 @@ class Ucl:
             200
 
         Raises:
-            ApiError: 400 403 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 403 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             self._with_raw_response.update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(
                 account_id, segment_id, body=body, request_options=request_options
@@ -1465,7 +1494,7 @@ class AsyncUcl:
         *,
         body: UclV2ContactRequest | UclV2ContactRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -1479,7 +1508,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 409 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 409 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.add_a_single_contact_to_the_act_on_contacts_list(
                 account_id, create_contact_method, body=body, request_options=request_options
@@ -1493,7 +1522,7 @@ class AsyncUcl:
         *,
         body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1507,7 +1536,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.add_contacts_to_a_direct_select_segment(
                 account_id, segment_id, body=body, request_options=request_options
@@ -1521,7 +1550,7 @@ class AsyncUcl:
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -1535,7 +1564,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.add_contacts_to_a_direct_select_segment_by_external_id(
                 account_id, segment_id, body=body, request_options=request_options
@@ -1561,7 +1590,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(await self._with_raw_response.add_field(account_id, body=body, request_options=request_options))
 
     async def create_a_segment(
@@ -1583,7 +1612,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 409 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 409 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.create_a_segment(account_id, body=body, request_options=request_options)
         )
@@ -1607,7 +1636,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.create_an_import_definition(
                 account_id, body=body, request_options=request_options
@@ -1621,7 +1650,7 @@ class AsyncUcl:
         *,
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1635,7 +1664,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_contact_in_the_act_on_contacts_list_by_email_address(
                 account_id, email_address, delete_contact_policy=delete_contact_policy, request_options=request_options
@@ -1663,7 +1692,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -1677,7 +1706,7 @@ class AsyncUcl:
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1691,7 +1720,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_emails(
                 account_id, delete_contact_policy=delete_contact_policy, body=body, request_options=request_options
@@ -1704,7 +1733,7 @@ class AsyncUcl:
         *,
         body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1717,7 +1746,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_ids(
                 account_id, body=body, request_options=request_options
@@ -1726,7 +1755,7 @@ class AsyncUcl:
 
     async def delete_field(
         self, account_id: str, field_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1739,12 +1768,12 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(await self._with_raw_response.delete_field(account_id, field_id, request_options=request_options))
 
     async def delete_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1757,7 +1786,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_import_definition_by_id(
                 account_id, import_definition_id, request_options=request_options
@@ -1766,7 +1795,7 @@ class AsyncUcl:
 
     async def delete_segment(
         self, account_id: str, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1779,14 +1808,14 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 403 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 403 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_segment(account_id, segment_id, request_options=request_options)
         )
 
     async def get_all_scores_for_a_contact_by_email_address(
         self, account_id: str, email_address: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1799,7 +1828,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_scores_for_a_contact_by_email_address(
                 account_id, email_address, request_options=request_options
@@ -1813,7 +1842,7 @@ class AsyncUcl:
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1827,7 +1856,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_scores_for_a_contact_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -1836,7 +1865,7 @@ class AsyncUcl:
 
     async def get_all_scores_for_a_contact_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1849,7 +1878,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_scores_for_a_contact_by_id(
                 account_id, id_, request_options=request_options
@@ -1858,7 +1887,7 @@ class AsyncUcl:
 
     async def get_all_segments_that_the_contact_belong_by_email_address(
         self, account_id: str, email_address: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1871,7 +1900,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_segments_that_the_contact_belong_by_email_address(
                 account_id, email_address, request_options=request_options
@@ -1885,7 +1914,7 @@ class AsyncUcl:
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1899,7 +1928,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_segments_that_the_contact_belong_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -1908,7 +1937,7 @@ class AsyncUcl:
 
     async def get_all_segments_that_the_contact_belong_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1921,7 +1950,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_all_segments_that_the_contact_belong_by_id(
                 account_id, id_, request_options=request_options
@@ -1935,7 +1964,7 @@ class AsyncUcl:
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1949,7 +1978,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_history_by_email_address(
                 account_id, email_address, months_of_past_data=months_of_past_data, request_options=request_options
@@ -1964,7 +1993,7 @@ class AsyncUcl:
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -1979,7 +2008,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_history_by_externalid_and_object_type(
                 account_id,
@@ -1997,7 +2026,7 @@ class AsyncUcl:
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2011,7 +2040,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_history_by_id(
                 account_id, id_, months_of_past_data=months_of_past_data, request_options=request_options
@@ -2020,7 +2049,7 @@ class AsyncUcl:
 
     async def get_contact_in_the_act_on_contacts_list_by_cookie_id(
         self, account_id: str, cookie_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2033,7 +2062,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_cookie_id(
                 account_id, cookie_id, request_options=request_options
@@ -2047,7 +2076,7 @@ class AsyncUcl:
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2061,7 +2090,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(
                 account_id, external_id, object_type, request_options=request_options
@@ -2070,7 +2099,7 @@ class AsyncUcl:
 
     async def get_contact_in_the_act_on_contacts_list_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2083,7 +2112,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contact_in_the_act_on_contacts_list_by_id(
                 account_id, id_, request_options=request_options
@@ -2098,7 +2127,7 @@ class AsyncUcl:
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2113,7 +2142,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contacts_from_a_segment(
                 account_id, segment_id, page=page, page_size=page_size, request_options=request_options
@@ -2131,7 +2160,7 @@ class AsyncUcl:
         updated_after: str | None = None,
         updated_before: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2153,7 +2182,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contacts_from_the_act_on_contacts_list(
                 account_id,
@@ -2175,7 +2204,7 @@ class AsyncUcl:
         page: int | None = 0,
         page_size: int | None = 2,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2190,7 +2219,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contacts_from_the_act_on_contacts_list_by_email_address(
                 account_id, email_address, page=page, page_size=page_size, request_options=request_options
@@ -2209,7 +2238,7 @@ class AsyncUcl:
         updated_before: str | None = None,
         body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``POST`` request.
 
         Args:
@@ -2231,7 +2260,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned(
                 account_id,
@@ -2248,7 +2277,7 @@ class AsyncUcl:
 
     async def get_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2261,7 +2290,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_import_definition_by_id(
                 account_id, import_definition_id, request_options=request_options
@@ -2270,7 +2299,7 @@ class AsyncUcl:
 
     async def get_import_definitions(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2282,7 +2311,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(await self._with_raw_response.get_import_definitions(account_id, request_options=request_options))
 
     async def get_import_status(
@@ -2300,7 +2329,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 401 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_import_status(account_id, import_id, request_options=request_options)
         )
@@ -2312,7 +2341,7 @@ class AsyncUcl:
         skip_hidden: bool | None = True,
         skip_read_only: bool | None = True,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2326,7 +2355,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_schema(
                 account_id, skip_hidden=skip_hidden, skip_read_only=skip_read_only, request_options=request_options
@@ -2335,7 +2364,7 @@ class AsyncUcl:
 
     async def get_segment_by_id(
         self, account_id: str, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2348,7 +2377,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_segment_by_id(account_id, segment_id, request_options=request_options)
         )
@@ -2360,7 +2389,7 @@ class AsyncUcl:
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -2374,7 +2403,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.get_segments(
                 account_id, page=page, page_size=page_size, request_options=request_options
@@ -2404,7 +2433,8 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 401 403 413 415 500 ``error`` is ``UclV2ImportContacts400Error1 | Any | RawError``."""
+            ApiError: 400 401 403 413 415 500 ``error`` is ``UclV2ImportContacts400ErrorImportContacts | Any |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.import_contacts(
                 account_id,
@@ -2420,9 +2450,13 @@ class AsyncUcl:
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None,
+        body: (
+            UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+            | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -2436,7 +2470,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.remove_contacts_from_direct_select_segment(
                 account_id, segment_id, body=body, request_options=request_options
@@ -2451,7 +2485,7 @@ class AsyncUcl:
         *,
         policy: str = "OLDEST_CONTACT",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -2466,7 +2500,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.remove_contacts_from_direct_select_segment_by_email(
                 account_id, segment_id, email, policy=policy, request_options=request_options
@@ -2480,7 +2514,7 @@ class AsyncUcl:
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -2494,7 +2528,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.remove_contacts_from_direct_select_segment_by_external_id(
                 account_id, segment_id, body=body, request_options=request_options
@@ -2536,9 +2570,13 @@ class AsyncUcl:
         account_id: int,
         import_definition_id: str,
         *,
-        body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None,
+        body: (
+            UclV2ImportDefinitionRequestUpdateAnImportDefinition
+            | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2552,7 +2590,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Any | RawError``."""
+            ApiError: 400 ``error`` is ``dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.update_an_import_definition(
                 account_id, import_definition_id, body=body, request_options=request_options
@@ -2568,7 +2606,7 @@ class AsyncUcl:
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2584,7 +2622,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match(
                 account_id,
@@ -2603,7 +2641,7 @@ class AsyncUcl:
         *,
         body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2617,7 +2655,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 404 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 404 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.update_contact_in_the_act_on_contacts_list_by_id(
                 account_id, id_, body=body, request_options=request_options
@@ -2632,7 +2670,7 @@ class AsyncUcl:
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2647,7 +2685,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 406 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 406 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.update_contacts_in_the_act_on_contacts_list_by_email_address(
                 account_id,
@@ -2663,9 +2701,11 @@ class AsyncUcl:
         account_id: str,
         field_id: str,
         *,
-        body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None,
+        body: (
+            UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2679,7 +2719,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 415 500 ``error`` is ``Any | RawError``."""
+            ApiError: 400 415 500 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.update_fielddefinition(
                 account_id, field_id, body=body, request_options=request_options
@@ -2691,9 +2731,13 @@ class AsyncUcl:
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None,
+        body: (
+            UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+            | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2707,7 +2751,7 @@ class AsyncUcl:
             200
 
         Raises:
-            ApiError: 400 403 404 415 ``error`` is ``Any | RawError``."""
+            ApiError: 400 403 404 415 ``error`` is ``dict[str, Any] | Any | RawError``."""
         return unwrap(
             await self._with_raw_response.update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(
                 account_id, segment_id, body=body, request_options=request_options
@@ -2727,7 +2771,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2ContactRequest | UclV2ContactRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddASingleContactToTheActOnContactsListErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddASingleContactToTheActOnContactsListErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -2747,7 +2791,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactRequest | UclV2ContactRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=add_a_single_contact_to_the_act_on_contacts_list_error_mapper,
             request_options=request_options,
         )
@@ -2759,7 +2803,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddContactsToADirectSelectSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2778,7 +2822,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=add_contacts_to_a_direct_select_segment_error_mapper,
             request_options=request_options,
         )
@@ -2790,7 +2834,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddContactsToADirectSelectSegmentByExternalIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentByExternalIdErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -2811,7 +2855,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=add_contacts_to_a_direct_select_segment_by_external_id_error_mapper,
             request_options=request_options,
         )
@@ -2910,7 +2954,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactInTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactInTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -2929,7 +2973,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[param[str | None]("deleteContactPolicy", delete_contact_policy)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_contact_in_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -2975,7 +3019,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByEmailsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByEmailsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -2995,7 +3039,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_contacts_in_the_act_on_contacts_list_by_emails_error_mapper,
             request_options=request_options,
         )
@@ -3006,7 +3050,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByIdsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByIdsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3024,14 +3068,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_contacts_in_the_act_on_contacts_list_by_ids_error_mapper,
             request_options=request_options,
         )
 
     def delete_field(
         self, account_id: str, field_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteFieldErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteFieldErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3048,14 +3092,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("fieldId", field_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_field_error_mapper,
             request_options=request_options,
         )
 
     def delete_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteImportDefinitionByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteImportDefinitionByIdErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3072,14 +3116,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_import_definition_by_id_error_mapper,
             request_options=request_options,
         )
 
     def delete_segment(
         self, account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteSegmentErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3096,14 +3140,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_segment_error_mapper,
             request_options=request_options,
         )
 
     def get_all_scores_for_a_contact_by_email_address(
         self, account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllScoresForAContactByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3119,7 +3163,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/email/{emailAddress}/scores"),
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -3131,7 +3175,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3154,14 +3198,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     def get_all_scores_for_a_contact_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllScoresForAContactByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3177,14 +3221,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/id/{id}/scores"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_id_error_mapper,
             request_options=request_options,
         )
 
     def get_all_segments_that_the_contact_belong_by_email_address(
         self, account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3200,7 +3244,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/email/{emailAddress}/segments"),
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -3212,7 +3256,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3235,14 +3279,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     def get_all_segments_that_the_contact_belong_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3258,7 +3302,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/id/{id}/segments"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_id_error_mapper,
             request_options=request_options,
         )
@@ -3270,7 +3314,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3288,7 +3332,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -3301,7 +3345,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3326,7 +3370,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             ],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
@@ -3338,7 +3382,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         months_of_past_data: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3356,14 +3400,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_id_error_mapper,
             request_options=request_options,
         )
 
     def get_contact_in_the_act_on_contacts_list_by_cookie_id(
         self, account_id: str, cookie_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByCookieIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByCookieIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3379,7 +3423,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contact/cookieId/{cookieId}"),
             path_params=[param[str]("accountId", account_id), param[str]("cookieId", cookie_id)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_cookie_id_error_mapper,
             request_options=request_options,
         )
@@ -3391,7 +3435,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         object_type: str,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3412,14 +3456,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     def get_contact_in_the_act_on_contacts_list_by_id(
         self, account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3435,7 +3479,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/contact/id/{id}"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_id_error_mapper,
             request_options=request_options,
         )
@@ -3448,7 +3492,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromASegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromASegmentErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3467,7 +3511,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_a_segment_error_mapper,
             request_options=request_options,
         )
@@ -3483,7 +3527,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         updated_after: str | None = None,
         updated_before: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3516,7 +3560,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 param[str | None]("updatedBefore", updated_before),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_error_mapper,
             request_options=request_options,
         )
@@ -3529,7 +3573,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         page: int | None = 0,
         page_size: int | None = 2,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3548,7 +3592,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -3565,7 +3609,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         updated_before: str | None = None,
         body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -3600,14 +3644,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned_error_mapper,
             request_options=request_options,
         )
 
     def get_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetImportDefinitionByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetImportDefinitionByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3623,14 +3667,14 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition/{importDefinitionId}"),
             path_params=[param[str]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_import_definition_by_id_error_mapper,
             request_options=request_options,
         )
 
     def get_import_definitions(
         self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetImportDefinitionsErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetImportDefinitionsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3645,7 +3689,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition"),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_import_definitions_error_mapper,
             request_options=request_options,
         )
@@ -3680,7 +3724,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         skip_hidden: bool | None = True,
         skip_read_only: bool | None = True,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSchemaErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3697,17 +3741,18 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/schema/"),
             path_params=[param[str]("accountId", account_id)],
             query_params=[
-                param[bool | None]("skipHidden", skip_hidden), param[bool | None]("skipReadOnly", skip_read_only)
+                param[bool | None]("skipHidden", skip_hidden),
+                param[bool | None]("skipReadOnly", skip_read_only),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_schema_error_mapper,
             request_options=request_options,
         )
 
     def get_segment_by_id(
         self, account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetSegmentByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSegmentByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3723,7 +3768,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_segment_by_id_error_mapper,
             request_options=request_options,
         )
@@ -3735,7 +3780,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetSegmentsErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSegmentsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -3753,7 +3798,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("accountId", account_id)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_segments_error_mapper,
             request_options=request_options,
         )
@@ -3797,9 +3842,13 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None,
+        body: (
+            UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+            | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3816,9 +3865,15 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}/contacts"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+                    | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_error_mapper,
             request_options=request_options,
         )
@@ -3831,7 +3886,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         policy: str = "OLDEST_CONTACT",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByEmailErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByEmailErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3851,7 +3906,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             query_params=[param[str]("email", email), param[str]("policy", policy)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_by_email_error_mapper,
             request_options=request_options,
         )
@@ -3863,7 +3918,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -3884,7 +3939,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_by_external_id_error_mapper,
             request_options=request_options,
         )
@@ -3929,9 +3984,13 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         account_id: int,
         import_definition_id: str,
         *,
-        body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None,
+        body: (
+            UclV2ImportDefinitionRequestUpdateAnImportDefinition
+            | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateAnImportDefinitionErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateAnImportDefinitionErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -3948,9 +4007,15 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition/{importDefinitionId}"),
             path_params=[param[int]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2ImportDefinitionRequestUpdateAnImportDefinition
+                    | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_an_import_definition_error_mapper,
             request_options=request_options,
         )
@@ -3964,7 +4029,9 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]:
+    ) -> ApiResult[
+        dict[str, Any], UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody
+    ]:
         """Send a ``PUT`` request.
 
         Args:
@@ -3992,7 +4059,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
                 UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None
             ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match_error_mapper,
             request_options=request_options,
         )
@@ -4004,7 +4071,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactInTheActOnContactsListByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByIdErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4023,7 +4090,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactIdRequest | UclV2ContactIdRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_contact_in_the_act_on_contacts_list_by_id_error_mapper,
             request_options=request_options,
         )
@@ -4036,7 +4103,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4057,7 +4124,7 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_contacts_in_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4067,9 +4134,11 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         account_id: str,
         field_id: str,
         *,
-        body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None,
+        body: (
+            UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateFielddefinitionErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateFielddefinitionErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4086,9 +4155,11 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/schema/field/{fieldId}"),
             path_params=[param[str]("accountId", account_id), param[str]("fieldId", field_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None](body),
+            body=json_body[
+                UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_fielddefinition_error_mapper,
             request_options=request_options,
         )
@@ -4098,9 +4169,13 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None,
+        body: (
+            UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+            | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+            | None
+        ) = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4117,9 +4192,15 @@ class UclWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+                    | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error_mapper,
             request_options=request_options,
         )
@@ -4133,7 +4214,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2ContactRequest | UclV2ContactRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddASingleContactToTheActOnContactsListErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddASingleContactToTheActOnContactsListErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -4153,7 +4234,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactRequest | UclV2ContactRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=add_a_single_contact_to_the_act_on_contacts_list_error_mapper,
             request_options=request_options,
         )
@@ -4165,7 +4246,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddContactsToADirectSelectSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4184,7 +4265,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=add_contacts_to_a_direct_select_segment_error_mapper,
             request_options=request_options,
         )
@@ -4196,7 +4277,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, AddContactsToADirectSelectSegmentByExternalIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentByExternalIdErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -4217,7 +4298,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=add_contacts_to_a_direct_select_segment_by_external_id_error_mapper,
             request_options=request_options,
         )
@@ -4316,7 +4397,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactInTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactInTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4335,7 +4416,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             query_params=[param[str | None]("deleteContactPolicy", delete_contact_policy)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_contact_in_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4381,7 +4462,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         delete_contact_policy: str | None = "OLDEST_CONTACT",
         body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByEmailsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByEmailsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4401,7 +4482,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_contacts_in_the_act_on_contacts_list_by_emails_error_mapper,
             request_options=request_options,
         )
@@ -4412,7 +4493,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByIdsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByIdsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4430,14 +4511,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_contacts_in_the_act_on_contacts_list_by_ids_error_mapper,
             request_options=request_options,
         )
 
     async def delete_field(
         self, account_id: str, field_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteFieldErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteFieldErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4454,14 +4535,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("fieldId", field_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_field_error_mapper,
             request_options=request_options,
         )
 
     async def delete_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteImportDefinitionByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteImportDefinitionByIdErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4478,14 +4559,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_import_definition_by_id_error_mapper,
             request_options=request_options,
         )
 
     async def delete_segment(
         self, account_id: str, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteSegmentErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -4502,14 +4583,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_segment_error_mapper,
             request_options=request_options,
         )
 
     async def get_all_scores_for_a_contact_by_email_address(
         self, account_id: str, email_address: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllScoresForAContactByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4525,7 +4606,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/email/{emailAddress}/scores"),
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4537,7 +4618,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4560,14 +4641,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     async def get_all_scores_for_a_contact_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllScoresForAContactByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllScoresForAContactByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4583,14 +4664,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/id/{id}/scores"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_scores_for_a_contact_by_id_error_mapper,
             request_options=request_options,
         )
 
     async def get_all_segments_that_the_contact_belong_by_email_address(
         self, account_id: str, email_address: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4606,7 +4687,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/email/{emailAddress}/segments"),
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4618,7 +4699,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4641,14 +4722,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     async def get_all_segments_that_the_contact_belong_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4664,7 +4745,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contactReport/id/{id}/segments"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_all_segments_that_the_contact_belong_by_id_error_mapper,
             request_options=request_options,
         )
@@ -4676,7 +4757,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4694,7 +4775,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4707,7 +4788,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4732,7 +4813,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             ],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
@@ -4744,7 +4825,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         months_of_past_data: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactHistoryByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactHistoryByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4762,14 +4843,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             query_params=[param[str | None]("monthsOfPastData", months_of_past_data)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_history_by_id_error_mapper,
             request_options=request_options,
         )
 
     async def get_contact_in_the_act_on_contacts_list_by_cookie_id(
         self, account_id: str, cookie_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByCookieIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByCookieIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4785,7 +4866,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contact/cookieId/{cookieId}"),
             path_params=[param[str]("accountId", account_id), param[str]("cookieId", cookie_id)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_cookie_id_error_mapper,
             request_options=request_options,
         )
@@ -4797,7 +4878,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         object_type: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4818,14 +4899,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 param[str]("objectType", object_type),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type_error_mapper,
             request_options=request_options,
         )
 
     async def get_contact_in_the_act_on_contacts_list_by_id(
         self, account_id: str, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetContactInTheActOnContactsListByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4841,7 +4922,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/contact/id/{id}"),
             path_params=[param[str]("accountId", account_id), param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contact_in_the_act_on_contacts_list_by_id_error_mapper,
             request_options=request_options,
         )
@@ -4854,7 +4935,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromASegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromASegmentErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4873,7 +4954,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_a_segment_error_mapper,
             request_options=request_options,
         )
@@ -4889,7 +4970,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         updated_after: str | None = None,
         updated_before: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4922,7 +5003,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 param[str | None]("updatedBefore", updated_before),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_error_mapper,
             request_options=request_options,
         )
@@ -4935,7 +5016,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         page: int | None = 0,
         page_size: int | None = 2,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -4954,7 +5035,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id), param[str]("emailAddress", email_address)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -4971,7 +5052,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         updated_before: str | None = None,
         body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]:
         """Send a ``POST`` request.
 
         Args:
@@ -5006,14 +5087,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned_error_mapper,
             request_options=request_options,
         )
 
     async def get_import_definition_by_id(
         self, account_id: str, import_definition_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetImportDefinitionByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetImportDefinitionByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -5029,14 +5110,14 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition/{importDefinitionId}"),
             path_params=[param[str]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_import_definition_by_id_error_mapper,
             request_options=request_options,
         )
 
     async def get_import_definitions(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetImportDefinitionsErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetImportDefinitionsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -5051,7 +5132,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition"),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_import_definitions_error_mapper,
             request_options=request_options,
         )
@@ -5086,7 +5167,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         skip_hidden: bool | None = True,
         skip_read_only: bool | None = True,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetSchemaErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSchemaErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -5103,17 +5184,18 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/schema/"),
             path_params=[param[str]("accountId", account_id)],
             query_params=[
-                param[bool | None]("skipHidden", skip_hidden), param[bool | None]("skipReadOnly", skip_read_only)
+                param[bool | None]("skipHidden", skip_hidden),
+                param[bool | None]("skipReadOnly", skip_read_only),
             ],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_schema_error_mapper,
             request_options=request_options,
         )
 
     async def get_segment_by_id(
         self, account_id: str, segment_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetSegmentByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSegmentByIdErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -5129,7 +5211,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_segment_by_id_error_mapper,
             request_options=request_options,
         )
@@ -5141,7 +5223,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         page: int | None = 0,
         page_size: int | None = 50,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, GetSegmentsErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetSegmentsErrorBody]:
         """Send a ``GET`` request.
 
         Args:
@@ -5159,7 +5241,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             path_params=[param[str]("accountId", account_id)],
             query_params=[param[int | None]("page", page), param[int | None]("pageSize", page_size)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_segments_error_mapper,
             request_options=request_options,
         )
@@ -5203,9 +5285,13 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None,
+        body: (
+            UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+            | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -5222,9 +5308,15 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}/contacts"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment
+                    | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_error_mapper,
             request_options=request_options,
         )
@@ -5237,7 +5329,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         policy: str = "OLDEST_CONTACT",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByEmailErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByEmailErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -5257,7 +5349,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             query_params=[param[str]("email", email), param[str]("policy", policy)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_by_email_error_mapper,
             request_options=request_options,
         )
@@ -5269,7 +5361,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -5290,7 +5382,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 body
             ),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=remove_contacts_from_direct_select_segment_by_external_id_error_mapper,
             request_options=request_options,
         )
@@ -5335,9 +5427,13 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         account_id: int,
         import_definition_id: str,
         *,
-        body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None,
+        body: (
+            UclV2ImportDefinitionRequestUpdateAnImportDefinition
+            | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateAnImportDefinitionErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateAnImportDefinitionErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5354,9 +5450,15 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/import/definition/{importDefinitionId}"),
             path_params=[param[int]("accountId", account_id), param[str]("importDefinitionId", import_definition_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2ImportDefinitionRequestUpdateAnImportDefinition
+                    | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_an_import_definition_error_mapper,
             request_options=request_options,
         )
@@ -5370,7 +5472,9 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]:
+    ) -> ApiResult[
+        dict[str, Any], UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody
+    ]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5398,7 +5502,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
                 UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None
             ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match_error_mapper,
             request_options=request_options,
         )
@@ -5410,7 +5514,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         *,
         body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactInTheActOnContactsListByIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByIdErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5429,7 +5533,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactIdRequest | UclV2ContactIdRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_contact_in_the_act_on_contacts_list_by_id_error_mapper,
             request_options=request_options,
         )
@@ -5442,7 +5546,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT,
         body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5463,7 +5567,7 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_contacts_in_the_act_on_contacts_list_by_email_address_error_mapper,
             request_options=request_options,
         )
@@ -5473,9 +5577,11 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         account_id: str,
         field_id: str,
         *,
-        body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None,
+        body: (
+            UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateFielddefinitionErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateFielddefinitionErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5492,9 +5598,11 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/schema/field/{fieldId}"),
             path_params=[param[str]("accountId", account_id), param[str]("fieldId", field_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None](body),
+            body=json_body[
+                UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_fielddefinition_error_mapper,
             request_options=request_options,
         )
@@ -5504,9 +5612,13 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
         account_id: str,
         segment_id: str,
         *,
-        body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None,
+        body: (
+            UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+            | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+            | None
+        ) = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]:
         """Send a ``PUT`` request.
 
         Args:
@@ -5523,9 +5635,15 @@ class AsyncUclWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAu
             url_template=self._server.default("/ucl/v2/{accountId}/segment/{segmentId}"),
             path_params=[param[str]("accountId", account_id), param[str]("segmentId", segment_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None](body),
+            body=json_body[
+                (
+                    UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
+                    | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict
+                    | None
+                )
+            ](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error_mapper,
             request_options=request_options,
         )

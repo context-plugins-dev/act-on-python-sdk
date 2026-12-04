@@ -11,16 +11,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `POST /api/1/footer/`
 - **Auth**: `sec0`
 - **Server**: `default`
-- **Signature**: `def add_a_new_footer(*, body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def add_a_new_footer(*, body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |
 | --- | --- |
-| `Api1FooterRequest1` | `act_on/models/api1_footer_request1.py` |
-| `Api1FooterRequest1Dict` | `act_on/models/api1_footer_request1.py` |
+| `Api1FooterRequestAddANewFooter` | `act_on/models/api1_footer_request_add_a_new_footer.py` |
+| `Api1FooterRequestAddANewFooterDict` | `act_on/models/api1_footer_request_add_a_new_footer.py` |
 
 ### client.footer.delete_a_footer
 
@@ -30,8 +30,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.footer.get_a_footer
@@ -42,8 +42,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.footer.get_footer_list
@@ -52,8 +52,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `sec0`
 - **Server**: `default`
 - **Signature**: `def get_footer_list(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.footer.update_a_footer
@@ -64,8 +64,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_a_footer(id_: str, *, body: Api1FooterRequest | Api1FooterRequestDict | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 | Type | Source |

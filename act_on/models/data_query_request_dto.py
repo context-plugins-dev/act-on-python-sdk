@@ -4,8 +4,14 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .join_strategy_dto2 import JoinStrategyDto2, JoinStrategyDto2Dict
-from .pagination_dto1 import PaginationDto1, PaginationDto1Dict
+from .join_strategy_dto_data_query_request_dto import (
+    JoinStrategyDtoDataQueryRequestDto,
+    JoinStrategyDtoDataQueryRequestDtoDict,
+)
+from .pagination_dto_data_query_request_dto import (
+    PaginationDtoDataQueryRequestDto,
+    PaginationDtoDataQueryRequestDtoDict,
+)
 from .sort_field_dto import SortFieldDto, SortFieldDtoDict
 
 
@@ -28,7 +34,7 @@ class DataQueryRequestDto(SdkBaseModel):
     size: Optional[int] = UNSET
     """Number of items per page. DEPRECATED: Use pagination object instead."""
 
-    pagination: Optional[PaginationDto1] = UNSET
+    pagination: Optional[PaginationDtoDataQueryRequestDto] = UNSET
     """Pagination information supporting both offset and cursor-based pagination"""
 
     sort_by: Optional[str] = Field(default=UNSET, alias="sortBy")
@@ -46,7 +52,7 @@ class DataQueryRequestDto(SdkBaseModel):
     filter_expression: Optional[str] = Field(default=UNSET, alias="filterExpression")
     """Filter expression."""
 
-    join_strategy: Optional[JoinStrategyDto2] = Field(default=UNSET, alias="joinStrategy")
+    join_strategy: Optional[JoinStrategyDtoDataQueryRequestDto] = Field(default=UNSET, alias="joinStrategy")
     """Join strategy."""
 
     search_term: Optional[str] = Field(default=UNSET, alias="searchTerm")
@@ -63,11 +69,11 @@ class DataQueryRequestDtoDict(TypedDict):
     select_fields: NotRequired[list[str]]
     page: NotRequired[int]
     size: NotRequired[int]
-    pagination: NotRequired[PaginationDto1Dict]
+    pagination: NotRequired[PaginationDtoDataQueryRequestDtoDict]
     sort_by: NotRequired[str]
     sort_by_direction: NotRequired[str]
     sort_fields: NotRequired[list[SortFieldDtoDict]]
     filter_expression: NotRequired[str]
-    join_strategy: NotRequired[JoinStrategyDto2Dict]
+    join_strategy: NotRequired[JoinStrategyDtoDataQueryRequestDtoDict]
     search_term: NotRequired[str]
     datetime_fields_timezone: NotRequired[str]

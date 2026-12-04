@@ -14,10 +14,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_dataset(account_id: str, object_id: str, body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, CreateDatasetErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], CreateDatasetErrorBody]`
 - **Error**: `CreateDatasetErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -34,10 +34,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteDatasetErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteDatasetErrorBody]`
 - **Error**: `DeleteDatasetErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -52,10 +52,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_ids(account_id: str, object_id: str, identifier: str, body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DeleteIdsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DeleteIdsErrorBody]`
 - **Error**: `DeleteIdsErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -72,10 +72,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def describe_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, DescribeDatasetErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], DescribeDatasetErrorBody]`
 - **Error**: `DescribeDatasetErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 404] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 404] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -108,10 +108,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_job_status(account_id: str, job_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `job_id`
 - **Params**: `account_id` — path `accountId` · `job_id` — path `jobId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GetJobStatusErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GetJobStatusErrorBody]`
 - **Error**: `GetJobStatusErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -126,10 +126,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def ingest_file(account_id: str, object_id: str, identifier: str, file: FileInput, *, ingest_mode: IngestModeOrStr | None = IngestMode.UPSERT, create_new_dataset: bool | None = False, abort_on_invalid_row: bool | None = False, description: str | None = None, file_type: str | None = "csv", request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`, `file`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path · `ingest_mode` — query `ingestMode` · `create_new_dataset` — query `createNewDataset` · `abort_on_invalid_row` — query `abortOnInvalidRow` · `description` — query · `file_type` — query `fileType` · `file` — multipart file
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, IngestFileErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], IngestFileErrorBody]`
 - **Error**: `IngestFileErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -145,10 +145,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def ingest_json_stream(account_id: str, object_id: str, identifier: str, ingest_mode: str, abort_on_invalid_row: bool, *, description: str | None = None, create_new_dataset: bool | None = False, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`, `ingest_mode`, `abort_on_invalid_row`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path · `ingest_mode` — query `ingestMode` · `abort_on_invalid_row` — query `abortOnInvalidRow` · `description` — query · `create_new_dataset` — query `createNewDataset`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, IngestJsonStreamErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], IngestJsonStreamErrorBody]`
 - **Error**: `IngestJsonStreamErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -163,10 +163,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def list_all_datasets(account_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`
 - **Params**: `account_id` — path `accountId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, ListAllDatasetsErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], ListAllDatasetsErrorBody]`
 - **Error**: `ListAllDatasetsErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -181,10 +181,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def list_datasets_by_schema_id(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, ListDatasetsBySchemaIdErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], ListDatasetsBySchemaIdErrorBody]`
 - **Error**: `ListDatasetsBySchemaIdErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -199,10 +199,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_dataset(account_id: str, object_id: str, identifier: str, body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `identifier`, `body`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `identifier` — path · `body` — JSON body
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, UpdateDatasetErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], UpdateDatasetErrorBody]`
 - **Error**: `UpdateDatasetErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 404, 409] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 404, 409] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -219,10 +219,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def validate_file(account_id: str, object_id: str, file: FileInput, *, file_type: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `account_id`, `object_id`, `file`
 - **Params**: `account_id` — path `accountId` · `object_id` — path `objectId` · `file` — multipart file · `file_type` — multipart field `fileType`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, ValidateFileErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], ValidateFileErrorBody]`
 - **Error**: `ValidateFileErrorBody` — **Case A (typed)**
-- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `Any` [403, 409, 415] · `RawError` [anything unmapped]
+- **Error arms**: `HttpErrorResponse` [400, 401, 500] · `dict[str, Any]` [403, 409, 415] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |

@@ -56,7 +56,7 @@ class CustomDataDatasetApi:
         body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Creates an empty dataset for a specific Custom Data schema
 
         Args:
@@ -70,15 +70,15 @@ class CustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.create_dataset(account_id, object_id, body, request_options=request_options)
         )
 
     def delete_dataset(
         self, account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Permanently removes a dataset and all its data
 
         Args:
@@ -92,8 +92,8 @@ class CustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_dataset(account_id, object_id, identifier, request_options=request_options)
         )
@@ -106,7 +106,7 @@ class CustomDataDatasetApi:
         body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -121,15 +121,15 @@ class CustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.delete_ids(account_id, object_id, identifier, body, request_options=request_options)
         )
 
     def describe_dataset(
         self, account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Returns detailed information about a dataset
 
         Args:
@@ -144,7 +144,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Dataset not found Internal Server Error ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.describe_dataset(account_id, object_id, identifier, request_options=request_options)
         )
@@ -170,7 +170,7 @@ class CustomDataDatasetApi:
 
     def get_job_status(
         self, account_id: str, job_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """If complete and not successful, also retrieves the report download endpoint
 
         Args:
@@ -184,7 +184,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.get_job_status(account_id, job_id, request_options=request_options))
 
     def ingest_file(
@@ -200,7 +200,7 @@ class CustomDataDatasetApi:
         description: str | None = None,
         file_type: str | None = "csv",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Uploads and processes a data file for the specified dataset
 
         Args:
@@ -221,7 +221,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden CSV Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.ingest_file(
                 account_id,
@@ -248,7 +248,7 @@ class CustomDataDatasetApi:
         description: str | None = None,
         create_new_dataset: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Processes a JSON data stream for the specified dataset
 
         Args:
@@ -267,7 +267,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden JSON Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.ingest_json_stream(
                 account_id,
@@ -281,7 +281,9 @@ class CustomDataDatasetApi:
             ),
         )
 
-    def list_all_datasets(self, account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def list_all_datasets(
+        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Returns all datasets available for the account
 
         Args:
@@ -293,13 +295,13 @@ class CustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.list_all_datasets(account_id, request_options=request_options))
 
     def list_datasets_by_schema_id(
         self, account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Returns all datasets for a specific custom object schema
 
         Args:
@@ -312,8 +314,8 @@ class CustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.list_datasets_by_schema_id(account_id, object_id, request_options=request_options)
         )
@@ -326,7 +328,7 @@ class CustomDataDatasetApi:
         body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Modifies metadata for an existing dataset
 
         Args:
@@ -342,7 +344,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request - invalid name format Unauthorized Forbidden Dataset not found Dataset name already
-                exists Internal Server Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                exists Internal Server Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.update_dataset(
                 account_id, object_id, identifier, body, request_options=request_options
@@ -357,7 +359,7 @@ class CustomDataDatasetApi:
         *,
         file_type: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Checks if a file is valid for the specified schema
 
         Args:
@@ -373,7 +375,7 @@ class CustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden CSV Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.validate_file(
                 account_id, object_id, file, file_type=file_type, request_options=request_options
@@ -396,7 +398,7 @@ class AsyncCustomDataDatasetApi:
         body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Creates an empty dataset for a specific Custom Data schema
 
         Args:
@@ -410,8 +412,8 @@ class AsyncCustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.create_dataset(account_id, object_id, body, request_options=request_options)
         )
@@ -423,7 +425,7 @@ class AsyncCustomDataDatasetApi:
         identifier: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Permanently removes a dataset and all its data
 
         Args:
@@ -437,8 +439,8 @@ class AsyncCustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_dataset(
                 account_id, object_id, identifier, request_options=request_options
@@ -453,7 +455,7 @@ class AsyncCustomDataDatasetApi:
         body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -468,8 +470,8 @@ class AsyncCustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.delete_ids(
                 account_id, object_id, identifier, body, request_options=request_options
@@ -483,7 +485,7 @@ class AsyncCustomDataDatasetApi:
         identifier: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Returns detailed information about a dataset
 
         Args:
@@ -498,7 +500,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Dataset not found Internal Server Error ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.describe_dataset(
                 account_id, object_id, identifier, request_options=request_options
@@ -526,7 +528,7 @@ class AsyncCustomDataDatasetApi:
 
     async def get_job_status(
         self, account_id: str, job_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """If complete and not successful, also retrieves the report download endpoint
 
         Args:
@@ -540,7 +542,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden Unsupported Media Type. Internal Server Error. ``error`` is
-                ``HttpErrorResponse | Any | RawError``."""
+                ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.get_job_status(account_id, job_id, request_options=request_options))
 
     async def ingest_file(
@@ -556,7 +558,7 @@ class AsyncCustomDataDatasetApi:
         description: str | None = None,
         file_type: str | None = "csv",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Uploads and processes a data file for the specified dataset
 
         Args:
@@ -577,7 +579,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden CSV Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.ingest_file(
                 account_id,
@@ -604,7 +606,7 @@ class AsyncCustomDataDatasetApi:
         description: str | None = None,
         create_new_dataset: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Processes a JSON data stream for the specified dataset
 
         Args:
@@ -623,7 +625,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden JSON Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.ingest_json_stream(
                 account_id,
@@ -639,7 +641,7 @@ class AsyncCustomDataDatasetApi:
 
     async def list_all_datasets(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Returns all datasets available for the account
 
         Args:
@@ -651,13 +653,13 @@ class AsyncCustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(await self._with_raw_response.list_all_datasets(account_id, request_options=request_options))
 
     async def list_datasets_by_schema_id(
         self, account_id: str, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Returns all datasets for a specific custom object schema
 
         Args:
@@ -670,8 +672,8 @@ class AsyncCustomDataDatasetApi:
             Successful response
 
         Raises:
-            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad request Unauthorized Forbidden Internal Server Error. ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.list_datasets_by_schema_id(
                 account_id, object_id, request_options=request_options
@@ -686,7 +688,7 @@ class AsyncCustomDataDatasetApi:
         body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Modifies metadata for an existing dataset
 
         Args:
@@ -702,7 +704,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request - invalid name format Unauthorized Forbidden Dataset not found Dataset name already
-                exists Internal Server Error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                exists Internal Server Error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.update_dataset(
                 account_id, object_id, identifier, body, request_options=request_options
@@ -717,7 +719,7 @@ class AsyncCustomDataDatasetApi:
         *,
         file_type: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Checks if a file is valid for the specified schema
 
         Args:
@@ -733,7 +735,7 @@ class AsyncCustomDataDatasetApi:
 
         Raises:
             ApiError: Bad request Unauthorized Forbidden CSV Validation failed Unsupported Media Type. Internal Server
-                Error. ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                Error. ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.validate_file(
                 account_id, object_id, file, file_type=file_type, request_options=request_options
@@ -753,7 +755,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateDatasetErrorBody]:
         """Creates an empty dataset for a specific Custom Data schema
 
         Args:
@@ -774,14 +776,14 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateDatasetRequestDto | CreateDatasetRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=create_dataset_error_mapper,
             request_options=request_options,
         )
 
     def delete_dataset(
         self, account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DeleteDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteDatasetErrorBody]:
         """Permanently removes a dataset and all its data
 
         Args:
@@ -805,7 +807,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_dataset_error_mapper,
             request_options=request_options,
         )
@@ -818,7 +820,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteIdsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteIdsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -844,14 +846,14 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=delete_ids_error_mapper,
             request_options=request_options,
         )
 
     def describe_dataset(
         self, account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, DescribeDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], DescribeDatasetErrorBody]:
         """Returns detailed information about a dataset
 
         Args:
@@ -874,7 +876,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
                 param[str]("identifier", identifier),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=describe_dataset_error_mapper,
             request_options=request_options,
         )
@@ -906,7 +908,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
 
     def get_job_status(
         self, account_id: str, job_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetJobStatusErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetJobStatusErrorBody]:
         """If complete and not successful, also retrieves the report download endpoint
 
         Args:
@@ -924,7 +926,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ),
             path_params=[param[str]("accountId", account_id), param[str]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=get_job_status_error_mapper,
             request_options=request_options,
         )
@@ -942,7 +944,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         description: str | None = None,
         file_type: str | None = "csv",
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, IngestFileErrorBody]:
+    ) -> ApiResult[dict[str, Any], IngestFileErrorBody]:
         """Uploads and processes a data file for the specified dataset
 
         Args:
@@ -980,7 +982,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(file_part("file", file)),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=ingest_file_error_mapper,
             request_options=request_options,
         )
@@ -996,7 +998,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         description: str | None = None,
         create_new_dataset: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, IngestJsonStreamErrorBody]:
+    ) -> ApiResult[dict[str, Any], IngestJsonStreamErrorBody]:
         """Processes a JSON data stream for the specified dataset
 
         Args:
@@ -1030,14 +1032,14 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=ingest_json_stream_error_mapper,
             request_options=request_options,
         )
 
     def list_all_datasets(
         self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, ListAllDatasetsErrorBody]:
+    ) -> ApiResult[dict[str, Any], ListAllDatasetsErrorBody]:
         """Returns all datasets available for the account
 
         Args:
@@ -1054,14 +1056,14 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=list_all_datasets_error_mapper,
             request_options=request_options,
         )
 
     def list_datasets_by_schema_id(
         self, account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, ListDatasetsBySchemaIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], ListDatasetsBySchemaIdErrorBody]:
         """Returns all datasets for a specific custom object schema
 
         Args:
@@ -1079,7 +1081,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             ),
             path_params=[param[str]("accountId", account_id), param[str]("objectId", object_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=list_datasets_by_schema_id_error_mapper,
             request_options=request_options,
         )
@@ -1092,7 +1094,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateDatasetErrorBody]:
         """Modifies metadata for an existing dataset
 
         Args:
@@ -1118,7 +1120,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=update_dataset_error_mapper,
             request_options=request_options,
         )
@@ -1131,7 +1133,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
         *,
         file_type: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, ValidateFileErrorBody]:
+    ) -> ApiResult[dict[str, Any], ValidateFileErrorBody]:
         """Checks if a file is valid for the specified schema
 
         Args:
@@ -1153,7 +1155,7 @@ class CustomDataDatasetApiWithRawResponse(SecuredRawResponse[RawClient, Server, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(file_part("file", file), param[str | None]("fileType", file_type)),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=validate_file_error_mapper,
             request_options=request_options,
         )
@@ -1167,7 +1169,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, CreateDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], CreateDatasetErrorBody]:
         """Creates an empty dataset for a specific Custom Data schema
 
         Args:
@@ -1188,7 +1190,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateDatasetRequestDto | CreateDatasetRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=create_dataset_error_mapper,
             request_options=request_options,
         )
@@ -1200,7 +1202,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         identifier: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteDatasetErrorBody]:
         """Permanently removes a dataset and all its data
 
         Args:
@@ -1224,7 +1226,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_dataset_error_mapper,
             request_options=request_options,
         )
@@ -1237,7 +1239,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DeleteIdsErrorBody]:
+    ) -> ApiResult[dict[str, Any], DeleteIdsErrorBody]:
         """Send a ``DELETE`` request.
 
         Args:
@@ -1263,7 +1265,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=delete_ids_error_mapper,
             request_options=request_options,
         )
@@ -1275,7 +1277,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         identifier: str,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, DescribeDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], DescribeDatasetErrorBody]:
         """Returns detailed information about a dataset
 
         Args:
@@ -1298,7 +1300,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
                 param[str]("identifier", identifier),
             ],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=describe_dataset_error_mapper,
             request_options=request_options,
         )
@@ -1330,7 +1332,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
 
     async def get_job_status(
         self, account_id: str, job_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, GetJobStatusErrorBody]:
+    ) -> ApiResult[dict[str, Any], GetJobStatusErrorBody]:
         """If complete and not successful, also retrieves the report download endpoint
 
         Args:
@@ -1348,7 +1350,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             ),
             path_params=[param[str]("accountId", account_id), param[str]("jobId", job_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=get_job_status_error_mapper,
             request_options=request_options,
         )
@@ -1366,7 +1368,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         description: str | None = None,
         file_type: str | None = "csv",
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, IngestFileErrorBody]:
+    ) -> ApiResult[dict[str, Any], IngestFileErrorBody]:
         """Uploads and processes a data file for the specified dataset
 
         Args:
@@ -1404,7 +1406,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(file_part("file", file)),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=ingest_file_error_mapper,
             request_options=request_options,
         )
@@ -1420,7 +1422,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         description: str | None = None,
         create_new_dataset: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, IngestJsonStreamErrorBody]:
+    ) -> ApiResult[dict[str, Any], IngestJsonStreamErrorBody]:
         """Processes a JSON data stream for the specified dataset
 
         Args:
@@ -1454,14 +1456,14 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             ],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=ingest_json_stream_error_mapper,
             request_options=request_options,
         )
 
     async def list_all_datasets(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, ListAllDatasetsErrorBody]:
+    ) -> ApiResult[dict[str, Any], ListAllDatasetsErrorBody]:
         """Returns all datasets available for the account
 
         Args:
@@ -1478,14 +1480,14 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             ),
             path_params=[param[str]("accountId", account_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=list_all_datasets_error_mapper,
             request_options=request_options,
         )
 
     async def list_datasets_by_schema_id(
         self, account_id: str, object_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, ListDatasetsBySchemaIdErrorBody]:
+    ) -> ApiResult[dict[str, Any], ListDatasetsBySchemaIdErrorBody]:
         """Returns all datasets for a specific custom object schema
 
         Args:
@@ -1503,7 +1505,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             ),
             path_params=[param[str]("accountId", account_id), param[str]("objectId", object_id)],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=list_datasets_by_schema_id_error_mapper,
             request_options=request_options,
         )
@@ -1516,7 +1518,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, UpdateDatasetErrorBody]:
+    ) -> ApiResult[dict[str, Any], UpdateDatasetErrorBody]:
         """Modifies metadata for an existing dataset
 
         Args:
@@ -1542,7 +1544,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=update_dataset_error_mapper,
             request_options=request_options,
         )
@@ -1555,7 +1557,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
         *,
         file_type: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, ValidateFileErrorBody]:
+    ) -> ApiResult[dict[str, Any], ValidateFileErrorBody]:
         """Checks if a file is valid for the specified schema
 
         Args:
@@ -1577,7 +1579,7 @@ class AsyncCustomDataDatasetApiWithRawResponse(SecuredRawResponse[AsyncRawClient
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=multipart_body(file_part("file", file), param[str | None]("fileType", file_type)),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=validate_file_error_mapper,
             request_options=request_options,
         )

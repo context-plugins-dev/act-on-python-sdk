@@ -14,8 +14,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_classic_form_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.form.get_form_list
@@ -43,11 +43,11 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Api1FormReportResponse`
 - **Returns (raw)**: `ApiResult[Api1FormReportResponse, GetFormReportErrorBody]`
 - **Error**: `GetFormReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1FormReport400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1FormReport400ErrorGetFormReport` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1FormReportResponse` | `act_on/models/api1_form_report_response.py` |
 | `GetFormReportErrorBody` | `act_on/errors/get_form_report_error.py` |
-| `Api1FormReport400Error1` | `act_on/models/api1_form_report400_error1.py` |
+| `Api1FormReport400ErrorGetFormReport` | `act_on/models/api1_form_report400_error_get_form_report.py` |
 

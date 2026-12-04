@@ -5,7 +5,7 @@ from typing import Any, Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 
-SendAMessageErrorBody: TypeAlias = Any | RawError
+SendAMessageErrorBody: TypeAlias = dict[str, Any] | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,7 +13,7 @@ class _SendAMessageError:
     def map(self, status_code: int, content: bytes) -> SendAMessageErrorBody:
         match status_code:
             case 400:
-                return decode_json[Any](content)
+                return decode_json[dict[str, Any]](content)
             case _:
                 return RawError(status_code, content)
 

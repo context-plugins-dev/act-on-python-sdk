@@ -27,7 +27,9 @@ class CustomEvents:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = CustomEventsWithRawResponse(client, server, auth)
 
-    def get_upload_custom_event_status(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_upload_custom_event_status(
+        self, id_: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get the status of a custom event upload a simple HTTP GET to the Fact & Reporting API
 
         Args:
@@ -47,7 +49,7 @@ class CustomEvents:
         *,
         body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Upload a set of custom events with a simple HTTP POST to the Fact API.
 
         Args:
@@ -73,7 +75,7 @@ class AsyncCustomEvents:
 
     async def get_upload_custom_event_status(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get the status of a custom event upload a simple HTTP GET to the Fact & Reporting API
 
         Args:
@@ -95,7 +97,7 @@ class AsyncCustomEvents:
         *,
         body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Upload a set of custom events with a simple HTTP POST to the Fact API.
 
         Args:
@@ -118,7 +120,7 @@ class AsyncCustomEvents:
 class CustomEventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_upload_custom_event_status(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the status of a custom event upload a simple HTTP GET to the Fact & Reporting API
 
         Args:
@@ -133,7 +135,7 @@ class CustomEventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/api/1/customevents/{id}/status"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -143,7 +145,7 @@ class CustomEventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Upload a set of custom events with a simple HTTP POST to the Fact API.
 
         Args:
@@ -159,7 +161,7 @@ class CustomEventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1CustomeventsRequest | Api1CustomeventsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -168,7 +170,7 @@ class CustomEventsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 class AsyncCustomEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_upload_custom_event_status(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the status of a custom event upload a simple HTTP GET to the Fact & Reporting API
 
         Args:
@@ -183,7 +185,7 @@ class AsyncCustomEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/api/1/customevents/{id}/status"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -193,7 +195,7 @@ class AsyncCustomEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Upload a set of custom events with a simple HTTP POST to the Fact API.
 
         Args:
@@ -209,7 +211,7 @@ class AsyncCustomEventsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1CustomeventsRequest | Api1CustomeventsRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

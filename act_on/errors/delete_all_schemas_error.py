@@ -6,7 +6,7 @@ from typing import Any, Final, TypeAlias
 from ..core import ErrorMapper, RawError, decode_json
 from ..models.http_error_response import HttpErrorResponse
 
-DeleteAllSchemasErrorBody: TypeAlias = HttpErrorResponse | Any | RawError
+DeleteAllSchemasErrorBody: TypeAlias = HttpErrorResponse | dict[str, Any] | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -16,7 +16,7 @@ class _DeleteAllSchemasError:
             case 400 | 401 | 500:
                 return decode_json[HttpErrorResponse](content)
             case 415:
-                return decode_json[Any](content)
+                return decode_json[dict[str, Any]](content)
             case _:
                 return RawError(status_code, content)
 

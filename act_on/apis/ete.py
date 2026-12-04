@@ -39,7 +39,8 @@ class Ete:
             200
 
         Raises:
-            ApiError: 400 500 ``error`` is ``EteV1EmailResponse1 | EteV1Email500Error1 | RawError``."""
+            ApiError: 400 500 ``error`` is ``EteV1EmailResponseEteRequest | EteV1Email500ErrorEteRequest |
+                RawError``."""
         return unwrap(self._with_raw_response.ete_request(accountid, templateid, request_options=request_options))
 
     @property
@@ -66,7 +67,8 @@ class AsyncEte:
             200
 
         Raises:
-            ApiError: 400 500 ``error`` is ``EteV1EmailResponse1 | EteV1Email500Error1 | RawError``."""
+            ApiError: 400 500 ``error`` is ``EteV1EmailResponseEteRequest | EteV1Email500ErrorEteRequest |
+                RawError``."""
         return unwrap(await self._with_raw_response.ete_request(accountid, templateid, request_options=request_options))
 
     @property

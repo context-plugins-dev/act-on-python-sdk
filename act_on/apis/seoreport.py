@@ -26,7 +26,7 @@ class Seoreport:
 
     def get_a_new_seo_report(
         self, *, keyword: str | None = None, url: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Run an SEO report on a website that you specify.
 
         Args:
@@ -59,7 +59,7 @@ class AsyncSeoreport:
         keyword: str | None = None,
         url: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Run an SEO report on a website that you specify.
 
         Args:
@@ -87,7 +87,7 @@ class AsyncSeoreport:
 class SeoreportWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_a_new_seo_report(
         self, *, keyword: str | None = None, url: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Run an SEO report on a website that you specify.
 
         Args:
@@ -103,7 +103,7 @@ class SeoreportWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/api/1/seoreport"),
             query_params=[param[str | None]("keyword", keyword), param[str | None]("url", url)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -116,7 +116,7 @@ class AsyncSeoreportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         keyword: str | None = None,
         url: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Run an SEO report on a website that you specify.
 
         Args:
@@ -132,7 +132,7 @@ class AsyncSeoreportWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/api/1/seoreport"),
             query_params=[param[str | None]("keyword", keyword), param[str | None]("url", url)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

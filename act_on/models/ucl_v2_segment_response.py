@@ -6,11 +6,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .source2 import Source2, Source2Dict
+from .source_ucl_v2_segment_response import SourceUclV2SegmentResponse, SourceUclV2SegmentResponseDict
 
 
 class UclV2SegmentResponse(SdkBaseModel):
-    source: Optional[Source2] = UNSET
+    source: Optional[SourceUclV2SegmentResponse] = UNSET
     error_message: Optional[Any] = Field(default=UNSET, alias="errorMessage")
     status_code: int = Field(default=0, alias="statusCode")
     object_id: Optional[Any] = Field(default=UNSET, alias="objectId")
@@ -18,7 +18,7 @@ class UclV2SegmentResponse(SdkBaseModel):
 
 
 class UclV2SegmentResponseDict(TypedDict):
-    source: NotRequired[Source2Dict]
+    source: NotRequired[SourceUclV2SegmentResponseDict]
     error_message: NotRequired[Any]
     status_code: NotRequired[int]
     object_id: NotRequired[Any]

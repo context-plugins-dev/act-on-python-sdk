@@ -20,7 +20,10 @@ from ..core import (
     unwrap,
 )
 from ..models.api1_footer_request import Api1FooterRequest, Api1FooterRequestDict
-from ..models.api1_footer_request1 import Api1FooterRequest1, Api1FooterRequest1Dict
+from ..models.api1_footer_request_add_a_new_footer import (
+    Api1FooterRequestAddANewFooter,
+    Api1FooterRequestAddANewFooterDict,
+)
 from ..server.server import Server
 
 
@@ -31,9 +34,9 @@ class Footer:
     def add_a_new_footer(
         self,
         *,
-        body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None,
+        body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a new footer to your account. To view default formatting for footers, use the Get footer list API. The
         default footer (id 0) contains standard elements that you might want to re-use while creating a new footer. When
         you add a new footer, Act-On automatically assigns an id. You can, however, assign a meaningful footer title of
@@ -53,7 +56,7 @@ class Footer:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.add_a_new_footer(body=body, request_options=request_options))
 
-    def delete_a_footer(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_a_footer(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete an existing footer from the account.
 
         Args:
@@ -68,7 +71,7 @@ class Footer:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.delete_a_footer(id_, request_options=request_options))
 
-    def get_a_footer(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_a_footer(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get the specified footer by ID. Act-On assigns integer IDs to footers in numerical order when added, starting
         with the default footer with ID of 0 at account initiation.
 
@@ -84,7 +87,7 @@ class Footer:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.get_a_footer(id_, request_options=request_options))
 
-    def get_footer_list(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_footer_list(self, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get a list of footers in your account.
 
         Args:
@@ -104,7 +107,7 @@ class Footer:
         *,
         body: Api1FooterRequest | Api1FooterRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update an existing footer in the account.
 
         Args:
@@ -132,9 +135,9 @@ class AsyncFooter:
     async def add_a_new_footer(
         self,
         *,
-        body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None,
+        body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a new footer to your account. To view default formatting for footers, use the Get footer list API. The
         default footer (id 0) contains standard elements that you might want to re-use while creating a new footer. When
         you add a new footer, Act-On automatically assigns an id. You can, however, assign a meaningful footer title of
@@ -154,7 +157,9 @@ class AsyncFooter:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.add_a_new_footer(body=body, request_options=request_options))
 
-    async def delete_a_footer(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_a_footer(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete an existing footer from the account.
 
         Args:
@@ -169,7 +174,9 @@ class AsyncFooter:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_a_footer(id_, request_options=request_options))
 
-    async def get_a_footer(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_a_footer(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get the specified footer by ID. Act-On assigns integer IDs to footers in numerical order when added, starting
         with the default footer with ID of 0 at account initiation.
 
@@ -185,7 +192,7 @@ class AsyncFooter:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.get_a_footer(id_, request_options=request_options))
 
-    async def get_footer_list(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_footer_list(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get a list of footers in your account.
 
         Args:
@@ -205,7 +212,7 @@ class AsyncFooter:
         *,
         body: Api1FooterRequest | Api1FooterRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update an existing footer in the account.
 
         Args:
@@ -230,9 +237,9 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def add_a_new_footer(
         self,
         *,
-        body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None,
+        body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a new footer to your account. To view default formatting for footers, use the Get footer list API. The
         default footer (id 0) contains standard elements that you might want to re-use while creating a new footer. When
         you add a new footer, Act-On automatically assigns an id. You can, however, assign a meaningful footer title of
@@ -251,16 +258,16 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="POST",
             url_template=self._server.default("/api/1/footer/"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1FooterRequest1 | Api1FooterRequest1Dict | None](body),
+            body=json_body[Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def delete_a_footer(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete an existing footer from the account.
 
         Args:
@@ -276,14 +283,14 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def get_a_footer(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the specified footer by ID. Act-On assigns integer IDs to footers in numerical order when added, starting
         with the default footer with ID of 0 at account initiation.
 
@@ -299,12 +306,14 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/footer/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
-    def get_footer_list(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]:
+    def get_footer_list(
+        self, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of footers in your account.
 
         Args:
@@ -317,7 +326,7 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/api/1/footer"),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -328,7 +337,7 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: Api1FooterRequest | Api1FooterRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update an existing footer in the account.
 
         Args:
@@ -346,7 +355,7 @@ class FooterWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1FooterRequest | Api1FooterRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -356,9 +365,9 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
     async def add_a_new_footer(
         self,
         *,
-        body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None,
+        body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a new footer to your account. To view default formatting for footers, use the Get footer list API. The
         default footer (id 0) contains standard elements that you might want to re-use while creating a new footer. When
         you add a new footer, Act-On automatically assigns an id. You can, however, assign a meaningful footer title of
@@ -377,16 +386,16 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="POST",
             url_template=self._server.default("/api/1/footer/"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1FooterRequest1 | Api1FooterRequest1Dict | None](body),
+            body=json_body[Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def delete_a_footer(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete an existing footer from the account.
 
         Args:
@@ -402,14 +411,14 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_a_footer(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the specified footer by ID. Act-On assigns integer IDs to footers in numerical order when added, starting
         with the default footer with ID of 0 at account initiation.
 
@@ -425,14 +434,14 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/api/1/footer/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_footer_list(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of footers in your account.
 
         Args:
@@ -445,7 +454,7 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default("/api/1/footer"),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -456,7 +465,7 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         body: Api1FooterRequest | Api1FooterRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update an existing footer in the account.
 
         Args:
@@ -474,7 +483,7 @@ class AsyncFooterWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1FooterRequest | Api1FooterRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

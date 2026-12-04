@@ -26,7 +26,7 @@ class Program:
 
     def get_list_of_programs(
         self, *, type_: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of all programs of a specified type.
 
         Args:
@@ -53,7 +53,7 @@ class AsyncProgram:
 
     async def get_list_of_programs(
         self, *, type_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Get a list of all programs of a specified type.
 
         Args:
@@ -77,7 +77,7 @@ class AsyncProgram:
 class ProgramWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_list_of_programs(
         self, *, type_: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of all programs of a specified type.
 
         Args:
@@ -93,7 +93,7 @@ class ProgramWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             url_template=self._server.default("/api/1/program"),
             query_params=[param[str | None]("type", type_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -102,7 +102,7 @@ class ProgramWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 class AsyncProgramWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_list_of_programs(
         self, *, type_: str | None = None, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of all programs of a specified type.
 
         Args:
@@ -118,7 +118,7 @@ class AsyncProgramWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             url_template=self._server.default("/api/1/program"),
             query_params=[param[str | None]("type", type_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

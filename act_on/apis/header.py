@@ -20,7 +20,7 @@ from ..core import (
     unwrap,
 )
 from ..models.api1_header_request import Api1HeaderRequest, Api1HeaderRequestDict
-from ..models.api1_header_request1 import Api1HeaderRequest1, Api1HeaderRequest1Dict
+from ..models.api1_header_request_add_a_header import Api1HeaderRequestAddAHeader, Api1HeaderRequestAddAHeaderDict
 from ..server.server import Server
 
 
@@ -31,9 +31,9 @@ class Header:
     def add_a_header(
         self,
         *,
-        body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None,
+        body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a new header to your account.
 
         Args:
@@ -48,7 +48,7 @@ class Header:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.add_a_header(body=body, request_options=request_options))
 
-    def delete_a_header(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_a_header(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete the specified header from your account.
 
         Args:
@@ -63,7 +63,7 @@ class Header:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.delete_a_header(id_, request_options=request_options))
 
-    def get_a_header(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_a_header(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get the specified header from your account.
 
         Args:
@@ -78,7 +78,7 @@ class Header:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.get_a_header(id_, request_options=request_options))
 
-    def get_header_list(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_header_list(self, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get a list of headers in the account.
 
         Args:
@@ -98,7 +98,7 @@ class Header:
         *,
         body: Api1HeaderRequest | Api1HeaderRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update the specified header.
 
         Args:
@@ -126,9 +126,9 @@ class AsyncHeader:
     async def add_a_header(
         self,
         *,
-        body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None,
+        body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Add a new header to your account.
 
         Args:
@@ -143,7 +143,9 @@ class AsyncHeader:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.add_a_header(body=body, request_options=request_options))
 
-    async def delete_a_header(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_a_header(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete the specified header from your account.
 
         Args:
@@ -158,7 +160,9 @@ class AsyncHeader:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_a_header(id_, request_options=request_options))
 
-    async def get_a_header(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_a_header(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get the specified header from your account.
 
         Args:
@@ -173,7 +177,7 @@ class AsyncHeader:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.get_a_header(id_, request_options=request_options))
 
-    async def get_header_list(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_header_list(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get a list of headers in the account.
 
         Args:
@@ -193,7 +197,7 @@ class AsyncHeader:
         *,
         body: Api1HeaderRequest | Api1HeaderRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Update the specified header.
 
         Args:
@@ -218,9 +222,9 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def add_a_header(
         self,
         *,
-        body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None,
+        body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a new header to your account.
 
         Args:
@@ -234,16 +238,16 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="POST",
             url_template=self._server.default("/api/1/header/"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1HeaderRequest1 | Api1HeaderRequest1Dict | None](body),
+            body=json_body[Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def delete_a_header(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete the specified header from your account.
 
         Args:
@@ -259,14 +263,14 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def get_a_header(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the specified header from your account.
 
         Args:
@@ -281,12 +285,14 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/header/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
-    def get_header_list(self, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]:
+    def get_header_list(
+        self, *, request_options: RequestOptionsOrDict | None = None
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of headers in the account.
 
         Args:
@@ -299,7 +305,7 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             http_method="GET",
             url_template=self._server.default("/api/1/header"),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -310,7 +316,7 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         body: Api1HeaderRequest | Api1HeaderRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update the specified header.
 
         Args:
@@ -328,7 +334,7 @@ class HeaderWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1HeaderRequest | Api1HeaderRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -338,9 +344,9 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
     async def add_a_header(
         self,
         *,
-        body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None,
+        body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Add a new header to your account.
 
         Args:
@@ -354,16 +360,16 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="POST",
             url_template=self._server.default("/api/1/header/"),
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[Api1HeaderRequest1 | Api1HeaderRequest1Dict | None](body),
+            body=json_body[Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def delete_a_header(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete the specified header from your account.
 
         Args:
@@ -379,14 +385,14 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_a_header(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the specified header from your account.
 
         Args:
@@ -401,14 +407,14 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/api/1/header/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_header_list(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of headers in the account.
 
         Args:
@@ -421,7 +427,7 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             http_method="GET",
             url_template=self._server.default("/api/1/header"),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -432,7 +438,7 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         *,
         body: Api1HeaderRequest | Api1HeaderRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Update the specified header.
 
         Args:
@@ -450,7 +456,7 @@ class AsyncHeaderWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[Api1HeaderRequest | Api1HeaderRequestDict | None](body),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

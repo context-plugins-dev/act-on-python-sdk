@@ -31,7 +31,9 @@ class CustomDataQueryApi:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = CustomDataQueryApiWithRawResponse(client, server, auth)
 
-    def cache_hydration_preflight(self, account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def cache_hydration_preflight(
+        self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Performs cache hydration to optimize subsequent query performance
 
         Args:
@@ -43,8 +45,8 @@ class CustomDataQueryApi:
             Cache hydration completed successfully
 
         Raises:
-            ApiError: Bad Request Unauthorized Forbidden Internal server error ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad Request Unauthorized Forbidden Internal server error ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(self._with_raw_response.cache_hydration_preflight(account_id, request_options=request_options))
 
     def internal_query_data(
@@ -55,7 +57,7 @@ class CustomDataQueryApi:
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Performs an internal query on custom object data with a simple join with Account Object Context
 
         Args:
@@ -71,7 +73,7 @@ class CustomDataQueryApi:
 
         Raises:
             ApiError: Bad request - invalid query parameters Unauthorized Forbidden Dataset or object not found Internal
-                server error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                server error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.internal_query_data(
                 account_id, object_id, dataset_id, body, request_options=request_options
@@ -86,7 +88,7 @@ class CustomDataQueryApi:
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Performs a query on Custom Data dataset with a simple join with Account Object Context
 
         Args:
@@ -102,7 +104,7 @@ class CustomDataQueryApi:
 
         Raises:
             ApiError: Bad request - invalid query parameters Unauthorized Forbidden Dataset or object not found Internal
-                server error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                server error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             self._with_raw_response.query_data(account_id, object_id, dataset_id, body, request_options=request_options)
         )
@@ -118,7 +120,7 @@ class AsyncCustomDataQueryApi:
 
     async def cache_hydration_preflight(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Performs cache hydration to optimize subsequent query performance
 
         Args:
@@ -130,8 +132,8 @@ class AsyncCustomDataQueryApi:
             Cache hydration completed successfully
 
         Raises:
-            ApiError: Bad Request Unauthorized Forbidden Internal server error ``error`` is ``HttpErrorResponse | Any |
-                RawError``."""
+            ApiError: Bad Request Unauthorized Forbidden Internal server error ``error`` is ``HttpErrorResponse |
+                dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.cache_hydration_preflight(account_id, request_options=request_options)
         )
@@ -144,7 +146,7 @@ class AsyncCustomDataQueryApi:
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Performs an internal query on custom object data with a simple join with Account Object Context
 
         Args:
@@ -160,7 +162,7 @@ class AsyncCustomDataQueryApi:
 
         Raises:
             ApiError: Bad request - invalid query parameters Unauthorized Forbidden Dataset or object not found Internal
-                server error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                server error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.internal_query_data(
                 account_id, object_id, dataset_id, body, request_options=request_options
@@ -175,7 +177,7 @@ class AsyncCustomDataQueryApi:
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> Any:
+    ) -> dict[str, Any]:
         """Performs a query on Custom Data dataset with a simple join with Account Object Context
 
         Args:
@@ -191,7 +193,7 @@ class AsyncCustomDataQueryApi:
 
         Raises:
             ApiError: Bad request - invalid query parameters Unauthorized Forbidden Dataset or object not found Internal
-                server error ``error`` is ``HttpErrorResponse | Any | RawError``."""
+                server error ``error`` is ``HttpErrorResponse | dict[str, Any] | RawError``."""
         return unwrap(
             await self._with_raw_response.query_data(
                 account_id, object_id, dataset_id, body, request_options=request_options
@@ -206,7 +208,7 @@ class AsyncCustomDataQueryApi:
 class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def cache_hydration_preflight(
         self, account_id: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CacheHydrationPreflightErrorBody]:
+    ) -> ApiResult[dict[str, Any], CacheHydrationPreflightErrorBody]:
         """Performs cache hydration to optimize subsequent query performance
 
         Args:
@@ -224,7 +226,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             path_params=[param[str]("accountId", account_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=cache_hydration_preflight_error_mapper,
             request_options=request_options,
         )
@@ -237,7 +239,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, InternalQueryDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], InternalQueryDataErrorBody]:
         """Performs an internal query on custom object data with a simple join with Account Object Context
 
         Args:
@@ -263,7 +265,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DataQueryRequestDto | DataQueryRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=internal_query_data_error_mapper,
             request_options=request_options,
         )
@@ -276,7 +278,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, QueryDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], QueryDataErrorBody]:
         """Performs a query on Custom Data dataset with a simple join with Account Object Context
 
         Args:
@@ -302,7 +304,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DataQueryRequestDto | DataQueryRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=query_data_error_mapper,
             request_options=request_options,
         )
@@ -311,7 +313,7 @@ class CustomDataQueryApiWithRawResponse(SecuredRawResponse[RawClient, Server, Au
 class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cache_hydration_preflight(
         self, account_id: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, CacheHydrationPreflightErrorBody]:
+    ) -> ApiResult[dict[str, Any], CacheHydrationPreflightErrorBody]:
         """Performs cache hydration to optimize subsequent query performance
 
         Args:
@@ -329,7 +331,7 @@ class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             path_params=[param[str]("accountId", account_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=cache_hydration_preflight_error_mapper,
             request_options=request_options,
         )
@@ -342,7 +344,7 @@ class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, InternalQueryDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], InternalQueryDataErrorBody]:
         """Performs an internal query on custom object data with a simple join with Account Object Context
 
         Args:
@@ -368,7 +370,7 @@ class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DataQueryRequestDto | DataQueryRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=internal_query_data_error_mapper,
             request_options=request_options,
         )
@@ -381,7 +383,7 @@ class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
         body: DataQueryRequestDto | DataQueryRequestDtoDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[Any, QueryDataErrorBody]:
+    ) -> ApiResult[dict[str, Any], QueryDataErrorBody]:
         """Performs a query on Custom Data dataset with a simple join with Account Object Context
 
         Args:
@@ -407,7 +409,7 @@ class AsyncCustomDataQueryApiWithRawResponse(SecuredRawResponse[AsyncRawClient, 
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[DataQueryRequestDto | DataQueryRequestDtoDict](body),
             auth_scheme=self._auth.bearer_auth,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=query_data_error_mapper,
             request_options=request_options,
         )

@@ -16,7 +16,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `TokenGrantTypePasswordResponse`
 - **Returns (raw)**: `ApiResult[TokenGrantTypePasswordResponse, GrantTypePasswordErrorBody]`
 - **Error**: `GrantTypePasswordErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [401, 403] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [401, 403] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -29,10 +29,10 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `sec0`
 - **Server**: `default`
 - **Signature**: `def grant_type_password_scott(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, GrantTypePasswordScottErrorBody]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], GrantTypePasswordScottErrorBody]`
 - **Error**: `GrantTypePasswordScottErrorBody` — **Case A (typed)**
-- **Error arms**: `Any` [400] · `RawError` [anything unmapped]
+- **Error arms**: `dict[str, Any]` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |

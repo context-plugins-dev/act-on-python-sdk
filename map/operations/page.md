@@ -14,8 +14,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def delete_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.page.get_landing_page
@@ -26,8 +26,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 
 ### client.page.get_landing_page_list
@@ -55,13 +55,13 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `Api1PageReportResponse`
 - **Returns (raw)**: `ApiResult[Api1PageReportResponse, GetLandingPageReportErrorBody]`
 - **Error**: `GetLandingPageReportErrorBody` — **Case A (typed)**
-- **Error arms**: `Api1PageReport400Error1` [400] · `RawError` [anything unmapped]
+- **Error arms**: `Api1PageReport400ErrorGetLandingPageReport` [400] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `Api1PageReportResponse` | `act_on/models/api1_page_report_response.py` |
 | `GetLandingPageReportErrorBody` | `act_on/errors/get_landing_page_report_error.py` |
-| `Api1PageReport400Error1` | `act_on/models/api1_page_report400_error1.py` |
+| `Api1PageReport400ErrorGetLandingPageReport` | `act_on/models/api1_page_report400_error_get_landing_page_report.py` |
 
 ### client.page.get_landing_page_urls
 
@@ -71,7 +71,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_landing_page_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `id_`
 - **Params**: `id_` — path `id`
-- **Returns (parsed)**: `Any`
-- **Returns (raw)**: `ApiResult[Any, RawError]`
+- **Returns (parsed)**: `dict[str, Any]`
+- **Returns (raw)**: `ApiResult[dict[str, Any], RawError]`
 - **Error**: `RawError` — **Case B**
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from collections.abc import Sequence
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -35,16 +36,16 @@ from .base_client import DEFAULT_TIMEOUT, BaseActOnClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
-    ApiKeyHeaderScheme,
+    AsyncApiKeyHeaderScheme,
+    AsyncBearerAuthScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
     AsyncSdkHook,
     AsyncSdkHooksDict,
-    BearerAuthScheme,
     LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 from .server.server_config import ServerConfigOrDict
@@ -60,8 +61,8 @@ class AsyncActOnClient(BaseActOnClient[AsyncRawClient]):
         logging_options: LoggingOptionsOrDict | None = None,
         hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        sec0: str | None = None,
-        bearer_auth: str | None = None,
+        sec0: str | Callable[[], Awaitable[str]] | None = None,
+        bearer_auth: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
         super().__init__(
             server_config=server_config, timeout=timeout, retry_options=retry_options, logging_options=logging_options
@@ -82,9 +83,15 @@ class AsyncActOnClient(BaseActOnClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if sec0 is None:
+            sec0 = os.environ.get("ACT_ON_SEC0", "").strip() or None
+        if bearer_auth is None:
+            bearer_auth = os.environ.get("ACT_ON_BEARER_AUTH", "").strip() or None
         self._auth = AsyncAuthSchemes(
-            sec0=ApiKeyHeaderScheme("Authorization", sec0) if sec0 is not None else no_auth,
-            bearer_auth=BearerAuthScheme(bearer_auth) if bearer_auth is not None else no_auth,
+            sec0=AsyncApiKeyHeaderScheme("Authorization", sec0) if sec0 is not None else UnconfiguredAuthScheme("sec0"),
+            bearer_auth=(
+                AsyncBearerAuthScheme(bearer_auth) if bearer_auth is not None else UnconfiguredAuthScheme("bearer_auth")
+            ),
         )
 
     @cached_property

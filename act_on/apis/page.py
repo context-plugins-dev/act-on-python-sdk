@@ -28,7 +28,7 @@ class Page:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = PageWithRawResponse(client, server, auth)
 
-    def delete_landing_page(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def delete_landing_page(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Delete a page
 
         Args:
@@ -43,7 +43,7 @@ class Page:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(self._with_raw_response.delete_landing_page(id_, request_options=request_options))
 
-    def get_landing_page(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_landing_page(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -86,10 +86,10 @@ class Page:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1PageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1PageReport400ErrorGetLandingPageReport | RawError``."""
         return unwrap(self._with_raw_response.get_landing_page_report(id_, request_options=request_options))
 
-    def get_landing_page_urls(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_landing_page_urls(self, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get the URLs for the specified promotional page.
 
         Args:
@@ -113,7 +113,9 @@ class AsyncPage:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncPageWithRawResponse(client, server, auth)
 
-    async def delete_landing_page(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def delete_landing_page(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Delete a page
 
         Args:
@@ -128,7 +130,9 @@ class AsyncPage:
             ApiError: If the API responds with an error status code. ``error`` is ``RawError``."""
         return unwrap(await self._with_raw_response.delete_landing_page(id_, request_options=request_options))
 
-    async def get_landing_page(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_landing_page(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Send a ``GET`` request.
 
         Args:
@@ -173,10 +177,12 @@ class AsyncPage:
             200
 
         Raises:
-            ApiError: 400 ``error`` is ``Api1PageReport400Error1 | RawError``."""
+            ApiError: 400 ``error`` is ``Api1PageReport400ErrorGetLandingPageReport | RawError``."""
         return unwrap(await self._with_raw_response.get_landing_page_report(id_, request_options=request_options))
 
-    async def get_landing_page_urls(self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_landing_page_urls(
+        self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get the URLs for the specified promotional page.
 
         Args:
@@ -199,7 +205,7 @@ class AsyncPage:
 class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def delete_landing_page(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete a page
 
         Args:
@@ -215,14 +221,14 @@ class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     def get_landing_page(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Send a ``GET`` request.
 
         Args:
@@ -237,7 +243,7 @@ class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/page/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -286,7 +292,7 @@ class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def get_landing_page_urls(
         self, id_: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the URLs for the specified promotional page.
 
         Args:
@@ -301,7 +307,7 @@ class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/api/1/page/{id}/urls"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -310,7 +316,7 @@ class PageWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 class AsyncPageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def delete_landing_page(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Delete a page
 
         Args:
@@ -326,14 +332,14 @@ class AsyncPageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             path_params=[param[str]("id", id_)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
 
     async def get_landing_page(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Send a ``GET`` request.
 
         Args:
@@ -348,7 +354,7 @@ class AsyncPageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/api/1/page/{id}"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -397,7 +403,7 @@ class AsyncPageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
 
     async def get_landing_page_urls(
         self, id_: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get the URLs for the specified promotional page.
 
         Args:
@@ -412,7 +418,7 @@ class AsyncPageWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/api/1/page/{id}/urls"),
             path_params=[param[str]("id", id_)],
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

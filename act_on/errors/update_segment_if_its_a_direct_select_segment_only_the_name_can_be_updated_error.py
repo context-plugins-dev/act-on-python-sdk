@@ -5,7 +5,7 @@ from typing import Any, Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 
-UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody: TypeAlias = Any | RawError
+UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody: TypeAlias = dict[str, Any] | Any | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -14,7 +14,9 @@ class _UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError:
         self, status_code: int, content: bytes
     ) -> UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody:
         match status_code:
-            case 400 | 403 | 404 | 415:
+            case 400:
+                return decode_json[dict[str, Any]](content)
+            case 403 | 404 | 415:
                 return decode_json[Any](content)
             case _:
                 return RawError(status_code, content)

@@ -23,7 +23,7 @@ class Account:
     def __init__(self, client: RawClient, server: Server, auth: AuthSchemes) -> None:
         self._with_raw_response = AccountWithRawResponse(client, server, auth)
 
-    def get_defined_email_senders(self, *, request_options: RequestOptionsOrDict | None = None) -> Any:
+    def get_defined_email_senders(self, *, request_options: RequestOptionsOrDict | None = None) -> dict[str, Any]:
         """Get a list of all defined email senders for the account.
 
         Args:
@@ -46,7 +46,9 @@ class AsyncAccount:
     def __init__(self, client: AsyncRawClient, server: Server, auth: AsyncAuthSchemes) -> None:
         self._with_raw_response = AsyncAccountWithRawResponse(client, server, auth)
 
-    async def get_defined_email_senders(self, *, request_options: AsyncRequestOptionsOrDict | None = None) -> Any:
+    async def get_defined_email_senders(
+        self, *, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> dict[str, Any]:
         """Get a list of all defined email senders for the account.
 
         Args:
@@ -68,7 +70,7 @@ class AsyncAccount:
 class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_defined_email_senders(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of all defined email senders for the account.
 
         Args:
@@ -81,7 +83,7 @@ class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/api/1/account/senders"),
             auth_scheme=self._auth.sec0,
-            decoder=json_decoder[Any],
+            decoder=json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )
@@ -90,7 +92,7 @@ class AccountWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_defined_email_senders(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[Any, RawError]:
+    ) -> ApiResult[dict[str, Any], RawError]:
         """Get a list of all defined email senders for the account.
 
         Args:
@@ -103,7 +105,7 @@ class AsyncAccountWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/api/1/account/senders"),
             auth_scheme=self._auth.sec0,
-            decoder=async_json_decoder[Any],
+            decoder=async_json_decoder[dict[str, Any]],
             error_mapper=raw_error_response,
             request_options=request_options,
         )

@@ -9,7 +9,7 @@
 > Source: [Account](act_on/apis/account.py)
 
 <details>
-<summary><code>def get_defined_email_senders(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_defined_email_senders(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -35,7 +35,7 @@ Get a list of all defined email senders for the account.
 result = client.account.with_raw_response.get_defined_email_senders()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -46,7 +46,7 @@ match result:
 result = await async_client.account.with_raw_response.get_defined_email_senders()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -71,9 +71,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -90,7 +90,7 @@ match result:
 > Source: [Campaigns](act_on/apis/campaigns.py)
 
 <details>
-<summary><code>def get_campaign(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_campaign(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -116,7 +116,7 @@ Use to retrieve a listing of emails by type.
 result = client.campaigns.with_raw_response.get_campaign("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -127,7 +127,7 @@ match result:
 result = await async_client.campaigns.with_raw_response.get_campaign("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -153,9 +153,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -168,7 +168,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_campaigns_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_campaigns_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -194,7 +194,7 @@ Use to retrieve a listing of emails by type.
 result = client.campaigns.with_raw_response.get_campaigns_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -205,7 +205,7 @@ match result:
 result = await async_client.campaigns.with_raw_response.get_campaigns_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -230,9 +230,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -249,7 +249,7 @@ match result:
 > Source: [CustomDataDatasetApi](act_on/apis/custom_data_dataset_api.py)
 
 <details>
-<summary><code>def create_dataset(account_id: str, object_id: str, body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CreateDatasetErrorBody]</code></summary>
+<summary><code>def create_dataset(account_id: str, object_id: str, body: CreateDatasetRequestDto | CreateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CreateDatasetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -277,7 +277,7 @@ result = client.custom_data_dataset_api.with_raw_response.create_dataset(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateDatasetErrorBody
 ```
@@ -290,7 +290,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.create_dat
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateDatasetErrorBody
 ```
@@ -318,9 +318,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [CreateDatasetErrorBody](act_on/errors/create_dataset_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [CreateDatasetErrorBody](act_on/errors/create_dataset_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[CreateDatasetErrorBody](act_on/errors/create_dataset_error.py)</code>
 
@@ -329,7 +329,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -341,7 +341,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteDatasetErrorBody]</code></summary>
+<summary><code>def delete_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteDatasetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -369,7 +369,7 @@ result = client.custom_data_dataset_api.with_raw_response.delete_dataset(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteDatasetErrorBody
 ```
@@ -382,7 +382,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.delete_dat
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteDatasetErrorBody
 ```
@@ -410,9 +410,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteDatasetErrorBody](act_on/errors/delete_dataset_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteDatasetErrorBody](act_on/errors/delete_dataset_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[DeleteDatasetErrorBody](act_on/errors/delete_dataset_error.py)</code>
 
@@ -421,7 +421,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -433,7 +433,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_ids(account_id: str, object_id: str, identifier: str, body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteIdsErrorBody]</code></summary>
+<summary><code>def delete_ids(account_id: str, object_id: str, identifier: str, body: DeleteRecordsRequestDto | DeleteRecordsRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteIdsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -461,7 +461,7 @@ result = client.custom_data_dataset_api.with_raw_response.delete_ids(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteIdsErrorBody
 ```
@@ -474,7 +474,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.delete_ids
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteIdsErrorBody
 ```
@@ -503,9 +503,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteIdsErrorBody](act_on/errors/delete_ids_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteIdsErrorBody](act_on/errors/delete_ids_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[DeleteIdsErrorBody](act_on/errors/delete_ids_error.py)</code>
 
@@ -514,7 +514,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -526,7 +526,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def describe_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DescribeDatasetErrorBody]</code></summary>
+<summary><code>def describe_dataset(account_id: str, object_id: str, identifier: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DescribeDatasetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -554,7 +554,7 @@ result = client.custom_data_dataset_api.with_raw_response.describe_dataset(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DescribeDatasetErrorBody
 ```
@@ -567,7 +567,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.describe_d
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DescribeDatasetErrorBody
 ```
@@ -595,9 +595,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DescribeDatasetErrorBody](act_on/errors/describe_dataset_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DescribeDatasetErrorBody](act_on/errors/describe_dataset_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Dataset details retrieved successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Dataset details retrieved successfully
 
 **On `Failure`**: `error` is <code>[DescribeDatasetErrorBody](act_on/errors/describe_dataset_error.py)</code>
 
@@ -606,7 +606,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 404 | <code>Any</code> |
+| 403, 404 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -707,7 +707,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_job_status(account_id: str, job_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetJobStatusErrorBody]</code></summary>
+<summary><code>def get_job_status(account_id: str, job_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetJobStatusErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -733,7 +733,7 @@ If complete and not successful, also retrieves the report download endpoint
 result = client.custom_data_dataset_api.with_raw_response.get_job_status("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetJobStatusErrorBody
 ```
@@ -746,7 +746,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.get_job_st
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetJobStatusErrorBody
 ```
@@ -773,9 +773,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetJobStatusErrorBody](act_on/errors/get_job_status_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetJobStatusErrorBody](act_on/errors/get_job_status_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[GetJobStatusErrorBody](act_on/errors/get_job_status_error.py)</code>
 
@@ -784,7 +784,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 415 | <code>Any</code> |
+| 403, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -796,7 +796,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def ingest_file(account_id: str, object_id: str, identifier: str, file: FileInput, *, ingest_mode: IngestModeOrStr | None = IngestMode.UPSERT, create_new_dataset: bool | None = False, abort_on_invalid_row: bool | None = False, description: str | None = None, file_type: str | None = "csv", request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, IngestFileErrorBody]</code></summary>
+<summary><code>def ingest_file(account_id: str, object_id: str, identifier: str, file: FileInput, *, ingest_mode: IngestModeOrStr | None = IngestMode.UPSERT, create_new_dataset: bool | None = False, abort_on_invalid_row: bool | None = False, description: str | None = None, file_type: str | None = "csv", request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], IngestFileErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -824,7 +824,7 @@ result = client.custom_data_dataset_api.with_raw_response.ingest_file(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type IngestFileErrorBody
 ```
@@ -837,7 +837,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.ingest_fil
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type IngestFileErrorBody
 ```
@@ -871,9 +871,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [IngestFileErrorBody](act_on/errors/ingest_file_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [IngestFileErrorBody](act_on/errors/ingest_file_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[IngestFileErrorBody](act_on/errors/ingest_file_error.py)</code>
 
@@ -882,7 +882,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 409, 415 | <code>Any</code> |
+| 403, 409, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -894,7 +894,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def ingest_json_stream(account_id: str, object_id: str, identifier: str, ingest_mode: str, abort_on_invalid_row: bool, *, description: str | None = None, create_new_dataset: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, IngestJsonStreamErrorBody]</code></summary>
+<summary><code>def ingest_json_stream(account_id: str, object_id: str, identifier: str, ingest_mode: str, abort_on_invalid_row: bool, *, description: str | None = None, create_new_dataset: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], IngestJsonStreamErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -922,7 +922,7 @@ result = client.custom_data_dataset_api.with_raw_response.ingest_json_stream(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type IngestJsonStreamErrorBody
 ```
@@ -935,7 +935,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.ingest_jso
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type IngestJsonStreamErrorBody
 ```
@@ -967,9 +967,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [IngestJsonStreamErrorBody](act_on/errors/ingest_json_stream_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [IngestJsonStreamErrorBody](act_on/errors/ingest_json_stream_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[IngestJsonStreamErrorBody](act_on/errors/ingest_json_stream_error.py)</code>
 
@@ -978,7 +978,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 409, 415 | <code>Any</code> |
+| 403, 409, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -990,7 +990,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_all_datasets(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, ListAllDatasetsErrorBody]</code></summary>
+<summary><code>def list_all_datasets(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], ListAllDatasetsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1016,7 +1016,7 @@ Returns all datasets available for the account
 result = client.custom_data_dataset_api.with_raw_response.list_all_datasets("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListAllDatasetsErrorBody
 ```
@@ -1027,7 +1027,7 @@ match result:
 result = await async_client.custom_data_dataset_api.with_raw_response.list_all_datasets("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListAllDatasetsErrorBody
 ```
@@ -1053,9 +1053,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [ListAllDatasetsErrorBody](act_on/errors/list_all_datasets_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [ListAllDatasetsErrorBody](act_on/errors/list_all_datasets_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[ListAllDatasetsErrorBody](act_on/errors/list_all_datasets_error.py)</code>
 
@@ -1064,7 +1064,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1076,7 +1076,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_datasets_by_schema_id(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, ListDatasetsBySchemaIdErrorBody]</code></summary>
+<summary><code>def list_datasets_by_schema_id(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], ListDatasetsBySchemaIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1104,7 +1104,7 @@ result = client.custom_data_dataset_api.with_raw_response.list_datasets_by_schem
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListDatasetsBySchemaIdErrorBody
 ```
@@ -1117,7 +1117,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.list_datas
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListDatasetsBySchemaIdErrorBody
 ```
@@ -1144,9 +1144,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [ListDatasetsBySchemaIdErrorBody](act_on/errors/list_datasets_by_schema_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [ListDatasetsBySchemaIdErrorBody](act_on/errors/list_datasets_by_schema_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[ListDatasetsBySchemaIdErrorBody](act_on/errors/list_datasets_by_schema_id_error.py)</code>
 
@@ -1155,7 +1155,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1167,7 +1167,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_dataset(account_id: str, object_id: str, identifier: str, body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateDatasetErrorBody]</code></summary>
+<summary><code>def update_dataset(account_id: str, object_id: str, identifier: str, body: UpdateDatasetRequestDto | UpdateDatasetRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateDatasetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1195,7 +1195,7 @@ result = client.custom_data_dataset_api.with_raw_response.update_dataset(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateDatasetErrorBody
 ```
@@ -1208,7 +1208,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.update_dat
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateDatasetErrorBody
 ```
@@ -1237,9 +1237,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateDatasetErrorBody](act_on/errors/update_dataset_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateDatasetErrorBody](act_on/errors/update_dataset_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Dataset successfully updated
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Dataset successfully updated
 
 **On `Failure`**: `error` is <code>[UpdateDatasetErrorBody](act_on/errors/update_dataset_error.py)</code>
 
@@ -1248,7 +1248,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 404, 409 | <code>Any</code> |
+| 403, 404, 409 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1260,7 +1260,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def validate_file(account_id: str, object_id: str, file: FileInput, *, file_type: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, ValidateFileErrorBody]</code></summary>
+<summary><code>def validate_file(account_id: str, object_id: str, file: FileInput, *, file_type: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], ValidateFileErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1288,7 +1288,7 @@ result = client.custom_data_dataset_api.with_raw_response.validate_file(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ValidateFileErrorBody
 ```
@@ -1301,7 +1301,7 @@ result = await async_client.custom_data_dataset_api.with_raw_response.validate_f
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ValidateFileErrorBody
 ```
@@ -1330,9 +1330,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [ValidateFileErrorBody](act_on/errors/validate_file_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [ValidateFileErrorBody](act_on/errors/validate_file_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[ValidateFileErrorBody](act_on/errors/validate_file_error.py)</code>
 
@@ -1341,7 +1341,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 409, 415 | <code>Any</code> |
+| 403, 409, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1357,7 +1357,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [CustomDataQueryApi](act_on/apis/custom_data_query_api.py)
 
 <details>
-<summary><code>def cache_hydration_preflight(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CacheHydrationPreflightErrorBody]</code></summary>
+<summary><code>def cache_hydration_preflight(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CacheHydrationPreflightErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1383,7 +1383,7 @@ Performs cache hydration to optimize subsequent query performance
 result = client.custom_data_query_api.with_raw_response.cache_hydration_preflight("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CacheHydrationPreflightErrorBody
 ```
@@ -1394,7 +1394,7 @@ match result:
 result = await async_client.custom_data_query_api.with_raw_response.cache_hydration_preflight("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CacheHydrationPreflightErrorBody
 ```
@@ -1420,9 +1420,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [CacheHydrationPreflightErrorBody](act_on/errors/cache_hydration_preflight_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [CacheHydrationPreflightErrorBody](act_on/errors/cache_hydration_preflight_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Cache hydration completed successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Cache hydration completed successfully
 
 **On `Failure`**: `error` is <code>[CacheHydrationPreflightErrorBody](act_on/errors/cache_hydration_preflight_error.py)</code>
 
@@ -1431,7 +1431,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403 | <code>Any</code> |
+| 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1443,7 +1443,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def internal_query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, InternalQueryDataErrorBody]</code></summary>
+<summary><code>def internal_query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], InternalQueryDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1471,7 +1471,7 @@ result = client.custom_data_query_api.with_raw_response.internal_query_data(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type InternalQueryDataErrorBody
 ```
@@ -1484,7 +1484,7 @@ result = await async_client.custom_data_query_api.with_raw_response.internal_que
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type InternalQueryDataErrorBody
 ```
@@ -1513,9 +1513,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [InternalQueryDataErrorBody](act_on/errors/internal_query_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [InternalQueryDataErrorBody](act_on/errors/internal_query_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Query executed successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Query executed successfully
 
 **On `Failure`**: `error` is <code>[InternalQueryDataErrorBody](act_on/errors/internal_query_data_error.py)</code>
 
@@ -1524,7 +1524,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 404 | <code>Any</code> |
+| 403, 404 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1536,7 +1536,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, QueryDataErrorBody]</code></summary>
+<summary><code>def query_data(account_id: str, object_id: str, dataset_id: str, body: DataQueryRequestDto | DataQueryRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], QueryDataErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1564,7 +1564,7 @@ result = client.custom_data_query_api.with_raw_response.query_data(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueryDataErrorBody
 ```
@@ -1577,7 +1577,7 @@ result = await async_client.custom_data_query_api.with_raw_response.query_data(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueryDataErrorBody
 ```
@@ -1606,9 +1606,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [QueryDataErrorBody](act_on/errors/query_data_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [QueryDataErrorBody](act_on/errors/query_data_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Query executed successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Query executed successfully
 
 **On `Failure`**: `error` is <code>[QueryDataErrorBody](act_on/errors/query_data_error.py)</code>
 
@@ -1617,7 +1617,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 404 | <code>Any</code> |
+| 403, 404 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1633,7 +1633,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [CustomDataSchemaApi](act_on/apis/custom_data_schema_api.py)
 
 <details>
-<summary><code>def add_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, AddFieldsErrorBody]</code></summary>
+<summary><code>def add_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], AddFieldsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1661,7 +1661,7 @@ result = client.custom_data_schema_api.with_raw_response.add_fields(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddFieldsErrorBody
 ```
@@ -1674,7 +1674,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.add_fields(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddFieldsErrorBody
 ```
@@ -1702,9 +1702,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [AddFieldsErrorBody](act_on/errors/add_fields_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [AddFieldsErrorBody](act_on/errors/add_fields_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Fields added successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Fields added successfully
 
 **On `Failure`**: `error` is <code>[AddFieldsErrorBody](act_on/errors/add_fields_error.py)</code>
 
@@ -1713,7 +1713,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404, 415 | <code>Any</code> |
+| 404, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1725,7 +1725,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_schema(account_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, dry_run: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, CreateSchemaErrorBody]</code></summary>
+<summary><code>def create_schema(account_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, dry_run: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], CreateSchemaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1751,7 +1751,7 @@ Send a `POST` request.
 result = client.custom_data_schema_api.with_raw_response.create_schema("some example string", CreateSchemaRequestDto())
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateSchemaErrorBody
 ```
@@ -1764,7 +1764,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.create_sche
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateSchemaErrorBody
 ```
@@ -1792,9 +1792,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [CreateSchemaErrorBody](act_on/errors/create_schema_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [CreateSchemaErrorBody](act_on/errors/create_schema_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Successful response
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Successful response
 
 **On `Failure`**: `error` is <code>[CreateSchemaErrorBody](act_on/errors/create_schema_error.py)</code>
 
@@ -1803,7 +1803,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 403, 409, 415 | <code>Any</code> |
+| 403, 409, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1815,7 +1815,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_all_schemas(account_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteAllSchemasErrorBody]</code></summary>
+<summary><code>def delete_all_schemas(account_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteAllSchemasErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1841,7 +1841,7 @@ Send a `DELETE` request.
 result = client.custom_data_schema_api.with_raw_response.delete_all_schemas("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAllSchemasErrorBody
 ```
@@ -1852,7 +1852,7 @@ match result:
 result = await async_client.custom_data_schema_api.with_raw_response.delete_all_schemas("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAllSchemasErrorBody
 ```
@@ -1879,9 +1879,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteAllSchemasErrorBody](act_on/errors/delete_all_schemas_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteAllSchemasErrorBody](act_on/errors/delete_all_schemas_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Retrieved.
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Retrieved.
 
 **On `Failure`**: `error` is <code>[DeleteAllSchemasErrorBody](act_on/errors/delete_all_schemas_error.py)</code>
 
@@ -1890,7 +1890,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 415 | <code>Any</code> |
+| 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1902,7 +1902,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_fields(account_id: str, object_id: str, body: list[str], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteFieldsErrorBody]</code></summary>
+<summary><code>def delete_fields(account_id: str, object_id: str, body: list[str], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteFieldsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1930,7 +1930,7 @@ result = client.custom_data_schema_api.with_raw_response.delete_fields(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteFieldsErrorBody
 ```
@@ -1943,7 +1943,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.delete_fiel
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteFieldsErrorBody
 ```
@@ -1971,9 +1971,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteFieldsErrorBody](act_on/errors/delete_fields_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteFieldsErrorBody](act_on/errors/delete_fields_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Fields deleted successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Fields deleted successfully
 
 **On `Failure`**: `error` is <code>[DeleteFieldsErrorBody](act_on/errors/delete_fields_error.py)</code>
 
@@ -1982,7 +1982,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404, 415 | <code>Any</code> |
+| 404, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -1994,7 +1994,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_schema(account_id: str, object_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteSchemaErrorBody]</code></summary>
+<summary><code>def delete_schema(account_id: str, object_id: str, *, hard: bool | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteSchemaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2020,7 +2020,7 @@ Send a `DELETE` request.
 result = client.custom_data_schema_api.with_raw_response.delete_schema("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteSchemaErrorBody
 ```
@@ -2033,7 +2033,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.delete_sche
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteSchemaErrorBody
 ```
@@ -2061,9 +2061,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteSchemaErrorBody](act_on/errors/delete_schema_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteSchemaErrorBody](act_on/errors/delete_schema_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Retrieved.
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Retrieved.
 
 **On `Failure`**: `error` is <code>[DeleteSchemaErrorBody](act_on/errors/delete_schema_error.py)</code>
 
@@ -2072,7 +2072,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404, 415 | <code>Any</code> |
+| 404, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2084,7 +2084,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_schemas(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllSchemasErrorBody]</code></summary>
+<summary><code>def get_all_schemas(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllSchemasErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2110,7 +2110,7 @@ Get all Custom Data schemas
 result = client.custom_data_schema_api.with_raw_response.get_all_schemas("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSchemasErrorBody
 ```
@@ -2121,7 +2121,7 @@ match result:
 result = await async_client.custom_data_schema_api.with_raw_response.get_all_schemas("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSchemasErrorBody
 ```
@@ -2147,9 +2147,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllSchemasErrorBody](act_on/errors/get_all_schemas_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllSchemasErrorBody](act_on/errors/get_all_schemas_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Retrieved.
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Retrieved.
 
 **On `Failure`**: `error` is <code>[GetAllSchemasErrorBody](act_on/errors/get_all_schemas_error.py)</code>
 
@@ -2158,7 +2158,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 415 | <code>Any</code> |
+| 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2170,7 +2170,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_schema(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetSchemaApiErrorBody]</code></summary>
+<summary><code>def get_schema(account_id: str, object_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetSchemaApiErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2196,7 +2196,7 @@ Get a Custom Data schema
 result = client.custom_data_schema_api.with_raw_response.get_schema("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSchemaApiErrorBody
 ```
@@ -2209,7 +2209,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.get_schema(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSchemaApiErrorBody
 ```
@@ -2236,9 +2236,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetSchemaApiErrorBody](act_on/errors/get_schema_api_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetSchemaApiErrorBody](act_on/errors/get_schema_api_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Retrieved.
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Retrieved.
 
 **On `Failure`**: `error` is <code>[GetSchemaApiErrorBody](act_on/errors/get_schema_api_error.py)</code>
 
@@ -2247,7 +2247,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404, 415 | <code>Any</code> |
+| 404, 415 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2259,7 +2259,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateFieldsErrorBody]</code></summary>
+<summary><code>def update_fields(account_id: str, object_id: str, body: list[FieldDefinitionDto | FieldDefinitionDtoDict], *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateFieldsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2287,7 +2287,7 @@ result = client.custom_data_schema_api.with_raw_response.update_fields(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateFieldsErrorBody
 ```
@@ -2300,7 +2300,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.update_fiel
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateFieldsErrorBody
 ```
@@ -2328,9 +2328,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateFieldsErrorBody](act_on/errors/update_fields_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateFieldsErrorBody](act_on/errors/update_fields_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Fields updated successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Fields updated successfully
 
 **On `Failure`**: `error` is <code>[UpdateFieldsErrorBody](act_on/errors/update_fields_error.py)</code>
 
@@ -2339,7 +2339,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404 | <code>Any</code> |
+| 404 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2351,7 +2351,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_schema(account_id: str, object_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateSchemaErrorBody]</code></summary>
+<summary><code>def update_schema(account_id: str, object_id: str, body: CreateSchemaRequestDto | CreateSchemaRequestDtoDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateSchemaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2379,7 +2379,7 @@ result = client.custom_data_schema_api.with_raw_response.update_schema(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSchemaErrorBody
 ```
@@ -2392,7 +2392,7 @@ result = await async_client.custom_data_schema_api.with_raw_response.update_sche
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSchemaErrorBody
 ```
@@ -2420,9 +2420,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateSchemaErrorBody](act_on/errors/update_schema_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateSchemaErrorBody](act_on/errors/update_schema_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- Schema updated successfully
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- Schema updated successfully
 
 **On `Failure`**: `error` is <code>[UpdateSchemaErrorBody](act_on/errors/update_schema_error.py)</code>
 
@@ -2431,7 +2431,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 401, 500 | <code>[HttpErrorResponse](act_on/models/http_error_response.py)</code> |
-| 404 | <code>Any</code> |
+| 404 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2447,7 +2447,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [CustomEvents](act_on/apis/custom_events.py)
 
 <details>
-<summary><code>def get_upload_custom_event_status(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_upload_custom_event_status(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2473,7 +2473,7 @@ Get the status of a custom event upload a simple HTTP GET to the Fact & Reportin
 result = client.custom_events.with_raw_response.get_upload_custom_event_status("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2484,7 +2484,7 @@ match result:
 result = await async_client.custom_events.with_raw_response.get_upload_custom_event_status("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2510,9 +2510,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -2525,7 +2525,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def upload_custom_events(*, body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def upload_custom_events(*, body: Api1CustomeventsRequest | Api1CustomeventsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2551,7 +2551,7 @@ Upload a set of custom events with a simple HTTP POST to the Fact API.
 result = client.custom_events.with_raw_response.upload_custom_events()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2562,7 +2562,7 @@ match result:
 result = await async_client.custom_events.with_raw_response.upload_custom_events()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2588,9 +2588,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -2681,8 +2681,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[EteV1EmailResponse1](act_on/models/unions/ete_v1_email_response1.py)</code> |
-| 500 | <code>[EteV1Email500Error1](act_on/models/ete_v1_email500_error1.py)</code> |
+| 400 | <code>[EteV1EmailResponseEteRequest](act_on/models/unions/ete_v1_email_response_ete_request.py)</code> |
+| 500 | <code>[EteV1Email500ErrorEteRequest](act_on/models/ete_v1_email500_error_ete_request.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -2698,7 +2698,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Footer](act_on/apis/footer.py)
 
 <details>
-<summary><code>def add_a_new_footer(*, body: Api1FooterRequest1 | Api1FooterRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def add_a_new_footer(*, body: Api1FooterRequestAddANewFooter | Api1FooterRequestAddANewFooterDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2727,7 +2727,7 @@ NOTE: the request must be URL form encoded.
 result = client.footer.with_raw_response.add_a_new_footer()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2738,7 +2738,7 @@ match result:
 result = await async_client.footer.with_raw_response.add_a_new_footer()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2753,7 +2753,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[Api1FooterRequest1](act_on/models/api1_footer_request1.py) \| [Api1FooterRequest1Dict](act_on/models/api1_footer_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1FooterRequestAddANewFooter](act_on/models/api1_footer_request_add_a_new_footer.py) \| [Api1FooterRequestAddANewFooterDict](act_on/models/api1_footer_request_add_a_new_footer.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -2764,9 +2764,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -2779,7 +2779,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2805,7 +2805,7 @@ Delete an existing footer from the account.
 result = client.footer.with_raw_response.delete_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2816,7 +2816,7 @@ match result:
 result = await async_client.footer.with_raw_response.delete_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2842,9 +2842,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -2857,7 +2857,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_a_footer(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2883,7 +2883,7 @@ Get the specified footer by ID. Act-On assigns integer IDs to footers in numeric
 result = client.footer.with_raw_response.get_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2894,7 +2894,7 @@ match result:
 result = await async_client.footer.with_raw_response.get_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2920,9 +2920,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -2935,7 +2935,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_footer_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_footer_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -2961,7 +2961,7 @@ Get a list of footers in your account.
 result = client.footer.with_raw_response.get_footer_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2972,7 +2972,7 @@ match result:
 result = await async_client.footer.with_raw_response.get_footer_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -2997,9 +2997,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3012,7 +3012,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_a_footer(id_: str, *, body: Api1FooterRequest | Api1FooterRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_a_footer(id_: str, *, body: Api1FooterRequest | Api1FooterRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3038,7 +3038,7 @@ Update an existing footer in the account.
 result = client.footer.with_raw_response.update_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3049,7 +3049,7 @@ match result:
 result = await async_client.footer.with_raw_response.update_a_footer("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3076,9 +3076,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3095,7 +3095,7 @@ match result:
 > Source: [Form](act_on/apis/form.py)
 
 <details>
-<summary><code>def get_classic_form_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_classic_form_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3121,7 +3121,7 @@ Get the promotional URLs associated with the specified form, by form ID. To get 
 result = client.form.with_raw_response.get_classic_form_urls("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3132,7 +3132,7 @@ match result:
 result = await async_client.form.with_raw_response.get_classic_form_urls("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3158,9 +3158,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3323,7 +3323,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1FormReport400Error1](act_on/models/api1_form_report400_error1.py)</code> |
+| 400 | <code>[Api1FormReport400ErrorGetFormReport](act_on/models/api1_form_report400_error_get_form_report.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -3339,7 +3339,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Header](act_on/apis/header.py)
 
 <details>
-<summary><code>def add_a_header(*, body: Api1HeaderRequest1 | Api1HeaderRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def add_a_header(*, body: Api1HeaderRequestAddAHeader | Api1HeaderRequestAddAHeaderDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3365,7 +3365,7 @@ Add a new header to your account.
 result = client.header.with_raw_response.add_a_header()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3376,7 +3376,7 @@ match result:
 result = await async_client.header.with_raw_response.add_a_header()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3391,7 +3391,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[Api1HeaderRequest1](act_on/models/api1_header_request1.py) \| [Api1HeaderRequest1Dict](act_on/models/api1_header_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1HeaderRequestAddAHeader](act_on/models/api1_header_request_add_a_header.py) \| [Api1HeaderRequestAddAHeaderDict](act_on/models/api1_header_request_add_a_header.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -3402,9 +3402,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3417,7 +3417,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3443,7 +3443,7 @@ Delete the specified header from your account.
 result = client.header.with_raw_response.delete_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3454,7 +3454,7 @@ match result:
 result = await async_client.header.with_raw_response.delete_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3480,9 +3480,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3495,7 +3495,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_a_header(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3521,7 +3521,7 @@ Get the specified header from your account.
 result = client.header.with_raw_response.get_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3532,7 +3532,7 @@ match result:
 result = await async_client.header.with_raw_response.get_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3558,9 +3558,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3573,7 +3573,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_header_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_header_list(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3599,7 +3599,7 @@ Get a list of headers in the account.
 result = client.header.with_raw_response.get_header_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3610,7 +3610,7 @@ match result:
 result = await async_client.header.with_raw_response.get_header_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3635,9 +3635,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3650,7 +3650,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_a_header(id_: str, *, body: Api1HeaderRequest | Api1HeaderRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_a_header(id_: str, *, body: Api1HeaderRequest | Api1HeaderRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3676,7 +3676,7 @@ Update the specified header.
 result = client.header.with_raw_response.update_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3687,7 +3687,7 @@ match result:
 result = await async_client.header.with_raw_response.update_a_header("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3714,9 +3714,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -3807,7 +3807,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1Image400Error1](act_on/models/api1_image400_error1.py)</code> |
+| 400 | <code>[Api1Image400ErrorAddAnImage](act_on/models/api1_image400_error_add_an_image.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -3819,7 +3819,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ImageResponse2, DeleteAnImageErrorBody]</code></summary>
+<summary><code>def delete_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ImageResponseDeleteAnImage, DeleteAnImageErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3845,7 +3845,7 @@ Delete an image (by id) from your account. To obtain a list of all images in the
 result = client.image.with_raw_response.delete_an_image("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ImageResponse2
+        ...  # TODO: Handle 'payload' of type Api1ImageResponseDeleteAnImage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAnImageErrorBody
 ```
@@ -3856,7 +3856,7 @@ match result:
 result = await async_client.image.with_raw_response.delete_an_image("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ImageResponse2
+        ...  # TODO: Handle 'payload' of type Api1ImageResponseDeleteAnImage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAnImageErrorBody
 ```
@@ -3882,9 +3882,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ImageResponse2](act_on/models/api1_image_response2.py), [DeleteAnImageErrorBody](act_on/errors/delete_an_image_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ImageResponseDeleteAnImage](act_on/models/api1_image_response_delete_an_image.py), [DeleteAnImageErrorBody](act_on/errors/delete_an_image_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1ImageResponse2](act_on/models/api1_image_response2.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1ImageResponseDeleteAnImage](act_on/models/api1_image_response_delete_an_image.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteAnImageErrorBody](act_on/errors/delete_an_image_error.py)</code>
 
@@ -3892,7 +3892,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Api1Image404Error1](act_on/models/api1_image404_error1.py)</code> |
+| 404 | <code>[Api1Image404ErrorDeleteAnImage](act_on/models/api1_image404_error_delete_an_image.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -3904,7 +3904,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ImageResponse1, RawError]</code></summary>
+<summary><code>def get_an_image(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ImageResponseGetAnImage, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -3930,7 +3930,7 @@ Get the image, specified by Act-On id, from the account. To obtain a list of all
 result = client.image.with_raw_response.get_an_image("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ImageResponse1
+        ...  # TODO: Handle 'payload' of type Api1ImageResponseGetAnImage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3941,7 +3941,7 @@ match result:
 result = await async_client.image.with_raw_response.get_an_image("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ImageResponse1
+        ...  # TODO: Handle 'payload' of type Api1ImageResponseGetAnImage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -3967,9 +3967,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ImageResponse1](act_on/models/api1_image_response1.py), [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ImageResponseGetAnImage](act_on/models/api1_image_response_get_an_image.py), [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1ImageResponse1](act_on/models/api1_image_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1ImageResponseGetAnImage](act_on/models/api1_image_response_get_an_image.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4059,7 +4059,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_an_image(id_: str, *, body: Api1ImageRequest1 | Api1ImageRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_an_image(id_: str, *, body: Api1ImageRequestUpdateAnImage | Api1ImageRequestUpdateAnImageDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4112,7 +4112,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | Specify the ID of the image |
-| <code>body</code> | <code>[Api1ImageRequest1](act_on/models/api1_image_request1.py) \| [Api1ImageRequest1Dict](act_on/models/api1_image_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1ImageRequestUpdateAnImage](act_on/models/api1_image_request_update_an_image.py) \| [Api1ImageRequestUpdateAnImageDict](act_on/models/api1_image_request_update_an_image.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -4142,7 +4142,7 @@ match result:
 > Source: [ListApi](act_on/apis/list_api.py)
 
 <details>
-<summary><code>def add_a_contact(listid: str, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListRecordResponse4, AddAContactErrorBody]</code></summary>
+<summary><code>def add_a_contact(listid: str, *, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListRecordResponseAddAContact, AddAContactErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4168,7 +4168,7 @@ Add a contact record to the specified list.
 result = client.list_api.with_raw_response.add_a_contact("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListRecordResponse4
+        ...  # TODO: Handle 'payload' of type Api1ListRecordResponseAddAContact
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddAContactErrorBody
 ```
@@ -4179,7 +4179,7 @@ match result:
 result = await async_client.list_api.with_raw_response.add_a_contact("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListRecordResponse4
+        ...  # TODO: Handle 'payload' of type Api1ListRecordResponseAddAContact
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddAContactErrorBody
 ```
@@ -4206,9 +4206,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListRecordResponse4](act_on/models/api1_list_record_response4.py), [AddAContactErrorBody](act_on/errors/add_a_contact_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListRecordResponseAddAContact](act_on/models/api1_list_record_response_add_a_contact.py), [AddAContactErrorBody](act_on/errors/add_a_contact_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1ListRecordResponse4](act_on/models/api1_list_record_response4.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1ListRecordResponseAddAContact](act_on/models/api1_list_record_response_add_a_contact.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddAContactErrorBody](act_on/errors/add_a_contact_error.py)</code>
 
@@ -4228,7 +4228,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_a_new_list(*, body: Api1ListRequest | Api1ListRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def create_a_new_list(*, body: Api1ListRequest | Api1ListRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4254,7 +4254,7 @@ Create a new list in your account.
 result = client.list_api.with_raw_response.create_a_new_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4265,7 +4265,7 @@ match result:
 result = await async_client.list_api.with_raw_response.create_a_new_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4291,9 +4291,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4380,7 +4380,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1ListRecord400Error1](act_on/models/api1_list_record400_error1.py)</code> |
+| 400 | <code>[Api1ListRecord400ErrorModel](act_on/models/api1_list_record400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -4392,7 +4392,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_a_list(listid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_a_list(listid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4418,7 +4418,7 @@ Delete the specified list from your account.
 result = client.list_api.with_raw_response.delete_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4429,7 +4429,7 @@ match result:
 result = await async_client.list_api.with_raw_response.delete_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4455,9 +4455,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4470,7 +4470,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_records_from_a_list(listid: str, *, contactids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListRecordResponse2, RawError]</code></summary>
+<summary><code>def delete_records_from_a_list(listid: str, *, contactids: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListRecordResponseDeleteRecordsFromAList, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4496,7 +4496,7 @@ Delete multiple records from the specified list.
 result = client.list_api.with_raw_response.delete_records_from_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListRecordResponse2
+        ...  # TODO: Handle 'payload' of type Api1ListRecordResponseDeleteRecordsFromAList
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4507,7 +4507,7 @@ match result:
 result = await async_client.list_api.with_raw_response.delete_records_from_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListRecordResponse2
+        ...  # TODO: Handle 'payload' of type Api1ListRecordResponseDeleteRecordsFromAList
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4534,9 +4534,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListRecordResponse2](act_on/models/api1_list_record_response2.py), [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListRecordResponseDeleteRecordsFromAList](act_on/models/api1_list_record_response_delete_records_from_a_list.py), [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1ListRecordResponse2](act_on/models/api1_list_record_response2.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1ListRecordResponseDeleteRecordsFromAList](act_on/models/api1_list_record_response_delete_records_from_a_list.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4636,7 +4636,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_contact_from_list_based_on_cookie_id_or_e_mail(listid: str, *, email: str | None = None, cookieid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactFromListBasedOnCookieIdOrEMailErrorBody]</code></summary>
+<summary><code>def get_contact_from_list_based_on_cookie_id_or_e_mail(listid: str, *, email: str | None = None, cookieid: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactFromListBasedOnCookieIdOrEMailErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4662,7 +4662,7 @@ Gets a contact record from a list based on a cookie ID and/or email address.
 result = client.list_api.with_raw_response.get_contact_from_list_based_on_cookie_id_or_e_mail("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactFromListBasedOnCookieIdOrEMailErrorBody
 ```
@@ -4675,7 +4675,7 @@ result = await async_client.list_api.with_raw_response.get_contact_from_list_bas
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactFromListBasedOnCookieIdOrEMailErrorBody
 ```
@@ -4703,9 +4703,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactFromListBasedOnCookieIdOrEMailErrorBody](act_on/errors/get_contact_from_list_based_on_cookie_id_or_e_mail_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactFromListBasedOnCookieIdOrEMailErrorBody](act_on/errors/get_contact_from_list_based_on_cookie_id_or_e_mail_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactFromListBasedOnCookieIdOrEMailErrorBody](act_on/errors/get_contact_from_list_based_on_cookie_id_or_e_mail_error.py)</code>
 
@@ -4713,7 +4713,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -4725,7 +4725,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_history_and_score(listid: str, recordid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_contact_history_and_score(listid: str, recordid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4752,7 +4752,7 @@ For information about how to get a contact record when you do not know the recor
 result = client.list_api.with_raw_response.get_contact_history_and_score("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4765,7 +4765,7 @@ result = await async_client.list_api.with_raw_response.get_contact_history_and_s
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4792,9 +4792,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4882,7 +4882,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1ListRecord400Error1](act_on/models/api1_list_record400_error1.py)</code> |
+| 400 | <code>[Api1ListRecord400ErrorModel](act_on/models/api1_list_record400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -4894,7 +4894,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_record_id_based_on_cookie_value(*, cookie: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_contact_record_id_based_on_cookie_value(*, cookie: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4920,7 +4920,7 @@ Gets a contact record ID from your account based on a cookie ID.
 result = client.list_api.with_raw_response.get_contact_record_id_based_on_cookie_value()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4931,7 +4931,7 @@ match result:
 result = await async_client.list_api.with_raw_response.get_contact_record_id_based_on_cookie_value()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -4957,9 +4957,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -4972,7 +4972,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_hard_bounce_list(*, count: str | None = None, offset: str | None = "0", createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_hard_bounce_list(*, count: str | None = None, offset: str | None = "0", createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -4998,7 +4998,7 @@ Get a list of hard bounces associated with the account.
 result = client.list_api.with_raw_response.get_hard_bounce_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5009,7 +5009,7 @@ match result:
 result = await async_client.list_api.with_raw_response.get_hard_bounce_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5038,9 +5038,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5206,7 +5206,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1ListStatus400Error1](act_on/models/api1_list_status400_error1.py)</code> |
+| 400 | <code>[Api1ListStatus400ErrorGetListUploadStatus](act_on/models/api1_list_status400_error_get_list_upload_status.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -5218,7 +5218,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_opt_out_list(*, count: int | None = None, offset: int | None = 0, createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_opt_out_list(*, count: int | None = None, offset: int | None = 0, createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5244,7 +5244,7 @@ Get a list of spam complaints from your account.
 result = client.list_api.with_raw_response.get_opt_out_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5255,7 +5255,7 @@ match result:
 result = await async_client.list_api.with_raw_response.get_opt_out_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5284,9 +5284,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5372,7 +5372,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -5384,7 +5384,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_spam_complaint_list(*, count: int | None = None, offset: int | None = 0, createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_spam_complaint_list(*, count: int | None = None, offset: int | None = 0, createdbefore: str | None = None, createdafter: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5410,7 +5410,7 @@ Get a list of spam complaints from your account.
 result = client.list_api.with_raw_response.get_spam_complaint_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5421,7 +5421,7 @@ match result:
 result = await async_client.list_api.with_raw_response.get_spam_complaint_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5450,9 +5450,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5465,7 +5465,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def remove_opt_outs_1(*, body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def remove_opt_outs_1(*, body: Api1ListOptinRequest | Api1ListOptinRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5491,7 +5491,7 @@ Send a `PUT` request.
 result = client.list_api.with_raw_response.remove_opt_outs_1()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5502,7 +5502,7 @@ match result:
 result = await async_client.list_api.with_raw_response.remove_opt_outs_1()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5528,9 +5528,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5622,7 +5622,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1ListRecord400Error1](act_on/models/api1_list_record400_error1.py)</code> |
+| 400 | <code>[Api1ListRecord400ErrorModel](act_on/models/api1_list_record400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -5634,7 +5634,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_optout_list(*, body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_optout_list(*, body: Api1ListOptoutRequest | Api1ListOptoutRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5660,7 +5660,7 @@ Update or Merge to an existing optout list.
 result = client.list_api.with_raw_response.update_optout_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5671,7 +5671,7 @@ match result:
 result = await async_client.list_api.with_raw_response.update_optout_list()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5697,9 +5697,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5712,7 +5712,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_or_merge_a_list(listid: str, *, body: Api1ListRequest1 | Api1ListRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListResponse1, UpdateOrMergeAListErrorBody]</code></summary>
+<summary><code>def update_or_merge_a_list(listid: str, *, body: Api1ListRequestUpdateOrMergeAList | Api1ListRequestUpdateOrMergeAListDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1ListResponseUpdateOrMergeAList, UpdateOrMergeAListErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -5738,7 +5738,7 @@ Update or Merge to an existing Act-On list.
 result = client.list_api.with_raw_response.update_or_merge_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListResponse1
+        ...  # TODO: Handle 'payload' of type Api1ListResponseUpdateOrMergeAList
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateOrMergeAListErrorBody
 ```
@@ -5749,7 +5749,7 @@ match result:
 result = await async_client.list_api.with_raw_response.update_or_merge_a_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1ListResponse1
+        ...  # TODO: Handle 'payload' of type Api1ListResponseUpdateOrMergeAList
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateOrMergeAListErrorBody
 ```
@@ -5765,7 +5765,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>listid</code> | <code>str</code> | Value sent with the request. |
-| <code>body</code> | <code>[Api1ListRequest1](act_on/models/api1_list_request1.py) \| [Api1ListRequest1Dict](act_on/models/api1_list_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1ListRequestUpdateOrMergeAList](act_on/models/api1_list_request_update_or_merge_a_list.py) \| [Api1ListRequestUpdateOrMergeAListDict](act_on/models/api1_list_request_update_or_merge_a_list.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -5776,9 +5776,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListResponse1](act_on/models/api1_list_response1.py), [UpdateOrMergeAListErrorBody](act_on/errors/update_or_merge_a_list_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1ListResponseUpdateOrMergeAList](act_on/models/api1_list_response_update_or_merge_a_list.py), [UpdateOrMergeAListErrorBody](act_on/errors/update_or_merge_a_list_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1ListResponse1](act_on/models/api1_list_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1ListResponseUpdateOrMergeAList](act_on/models/api1_list_response_update_or_merge_a_list.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateOrMergeAListErrorBody](act_on/errors/update_or_merge_a_list_error.py)</code>
 
@@ -5786,7 +5786,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1ListResponse2](act_on/models/unions/api1_list_response2.py)</code> |
+| 400 | <code>[Api1ListResponseUpdateOrMergeAListOneOf](act_on/models/unions/api1_list_response_update_or_merge_a_list_one_of.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -5798,7 +5798,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def upsert_a_contact_record_by_email(listid: str, *, email: str | None = None, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def upsert_a_contact_record_by_email(listid: str, *, email: str | None = None, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -5829,7 +5829,7 @@ Please take note that this means that any duplicate records are NOT updated.
 result = client.list_api.with_raw_response.upsert_a_contact_record_by_email("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5840,7 +5840,7 @@ match result:
 result = await async_client.list_api.with_raw_response.upsert_a_contact_record_by_email("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -5868,9 +5868,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -5887,7 +5887,7 @@ match result:
 > Source: [Logo](act_on/apis/logo.py)
 
 <details>
-<summary><code>def add_a_logo(*, body: Api1LogoRequest | Api1LogoRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponse1, AddALogoErrorBody]</code></summary>
+<summary><code>def add_a_logo(*, body: Api1LogoRequest | Api1LogoRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponseWithStatus, AddALogoErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -5913,7 +5913,7 @@ Add a logo image file or URL to your account.
 result = client.logo.with_raw_response.add_a_logo()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse1
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddALogoErrorBody
 ```
@@ -5924,7 +5924,7 @@ match result:
 result = await async_client.logo.with_raw_response.add_a_logo()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse1
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddALogoErrorBody
 ```
@@ -5950,9 +5950,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponse1](act_on/models/api1_logo_response1.py), [AddALogoErrorBody](act_on/errors/add_a_logo_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponseWithStatus](act_on/models/api1_logo_response_with_status.py), [AddALogoErrorBody](act_on/errors/add_a_logo_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1LogoResponse1](act_on/models/api1_logo_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1LogoResponseWithStatus](act_on/models/api1_logo_response_with_status.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddALogoErrorBody](act_on/errors/add_a_logo_error.py)</code>
 
@@ -5960,8 +5960,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1Logo400Error1](act_on/models/api1_logo400_error1.py)</code> |
-| 422 | <code>[Api1Logo422Error1](act_on/models/api1_logo422_error1.py)</code> |
+| 400 | <code>[Api1Logo400ErrorModel](act_on/models/api1_logo400_error_model.py)</code> |
+| 422 | <code>[Api1Logo422ErrorAddALogo](act_on/models/api1_logo422_error_add_a_logo.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -5973,7 +5973,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_a_logo(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponse4, DeleteALogoErrorBody]</code></summary>
+<summary><code>def delete_a_logo(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponseDeleteALogo, DeleteALogoErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -5999,7 +5999,7 @@ Delete the specified logo from your account.
 result = client.logo.with_raw_response.delete_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse4
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseDeleteALogo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteALogoErrorBody
 ```
@@ -6010,7 +6010,7 @@ match result:
 result = await async_client.logo.with_raw_response.delete_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse4
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseDeleteALogo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteALogoErrorBody
 ```
@@ -6036,9 +6036,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponse4](act_on/models/api1_logo_response4.py), [DeleteALogoErrorBody](act_on/errors/delete_a_logo_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponseDeleteALogo](act_on/models/api1_logo_response_delete_a_logo.py), [DeleteALogoErrorBody](act_on/errors/delete_a_logo_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1LogoResponse4](act_on/models/api1_logo_response4.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1LogoResponseDeleteALogo](act_on/models/api1_logo_response_delete_a_logo.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteALogoErrorBody](act_on/errors/delete_a_logo_error.py)</code>
 
@@ -6046,7 +6046,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Api1Logo404Error1](act_on/models/api1_logo404_error1.py)</code> |
+| 404 | <code>[Api1Logo404ErrorModel](act_on/models/api1_logo404_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6058,7 +6058,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_a_logo(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponse2, GetALogoErrorBody]</code></summary>
+<summary><code>def get_a_logo(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponseGetALogo, GetALogoErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6084,7 +6084,7 @@ Gets the specified logo from your account.
 result = client.logo.with_raw_response.get_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse2
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseGetALogo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetALogoErrorBody
 ```
@@ -6095,7 +6095,7 @@ match result:
 result = await async_client.logo.with_raw_response.get_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse2
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseGetALogo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetALogoErrorBody
 ```
@@ -6121,9 +6121,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponse2](act_on/models/api1_logo_response2.py), [GetALogoErrorBody](act_on/errors/get_a_logo_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponseGetALogo](act_on/models/api1_logo_response_get_a_logo.py), [GetALogoErrorBody](act_on/errors/get_a_logo_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1LogoResponse2](act_on/models/api1_logo_response2.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1LogoResponseGetALogo](act_on/models/api1_logo_response_get_a_logo.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetALogoErrorBody](act_on/errors/get_a_logo_error.py)</code>
 
@@ -6131,7 +6131,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Api1Logo404Error1](act_on/models/api1_logo404_error1.py)</code> |
+| 404 | <code>[Api1Logo404ErrorModel](act_on/models/api1_logo404_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6220,7 +6220,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_a_logo(id_: str, *, body: Api1LogoRequest1 | Api1LogoRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponse1, UpdateALogoErrorBody]</code></summary>
+<summary><code>def update_a_logo(id_: str, *, body: Api1LogoRequestUpdateALogo | Api1LogoRequestUpdateALogoDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1LogoResponseWithStatus, UpdateALogoErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6246,7 +6246,7 @@ Updates the information for an existing logo in your logo repository.
 result = client.logo.with_raw_response.update_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse1
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateALogoErrorBody
 ```
@@ -6257,7 +6257,7 @@ match result:
 result = await async_client.logo.with_raw_response.update_a_logo("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1LogoResponse1
+        ...  # TODO: Handle 'payload' of type Api1LogoResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateALogoErrorBody
 ```
@@ -6273,7 +6273,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | Specify the ID of the logo |
-| <code>body</code> | <code>[Api1LogoRequest1](act_on/models/api1_logo_request1.py) \| [Api1LogoRequest1Dict](act_on/models/api1_logo_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1LogoRequestUpdateALogo](act_on/models/api1_logo_request_update_a_logo.py) \| [Api1LogoRequestUpdateALogoDict](act_on/models/api1_logo_request_update_a_logo.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -6284,9 +6284,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponse1](act_on/models/api1_logo_response1.py), [UpdateALogoErrorBody](act_on/errors/update_a_logo_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1LogoResponseWithStatus](act_on/models/api1_logo_response_with_status.py), [UpdateALogoErrorBody](act_on/errors/update_a_logo_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1LogoResponse1](act_on/models/api1_logo_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1LogoResponseWithStatus](act_on/models/api1_logo_response_with_status.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateALogoErrorBody](act_on/errors/update_a_logo_error.py)</code>
 
@@ -6294,7 +6294,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1Logo400Error1](act_on/models/api1_logo400_error1.py)</code> |
+| 400 | <code>[Api1Logo400ErrorModel](act_on/models/api1_logo400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6310,7 +6310,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Media](act_on/apis/media.py)
 
 <details>
-<summary><code>def add_a_media_file(*, body: Api1MediaRequest1 | Api1MediaRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponse2, AddAMediaFileErrorBody]</code></summary>
+<summary><code>def add_a_media_file(*, body: Api1MediaRequestAddAMediaFile | Api1MediaRequestAddAMediaFileDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponseWithStatus, AddAMediaFileErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6336,7 +6336,7 @@ Add a media file to your account.
 result = client.media.with_raw_response.add_a_media_file()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse2
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddAMediaFileErrorBody
 ```
@@ -6347,7 +6347,7 @@ match result:
 result = await async_client.media.with_raw_response.add_a_media_file()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse2
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddAMediaFileErrorBody
 ```
@@ -6362,7 +6362,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[Api1MediaRequest1](act_on/models/api1_media_request1.py) \| [Api1MediaRequest1Dict](act_on/models/api1_media_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1MediaRequestAddAMediaFile](act_on/models/api1_media_request_add_a_media_file.py) \| [Api1MediaRequestAddAMediaFileDict](act_on/models/api1_media_request_add_a_media_file.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -6373,9 +6373,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponse2](act_on/models/api1_media_response2.py), [AddAMediaFileErrorBody](act_on/errors/add_a_media_file_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponseWithStatus](act_on/models/api1_media_response_with_status.py), [AddAMediaFileErrorBody](act_on/errors/add_a_media_file_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1MediaResponse2](act_on/models/api1_media_response2.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1MediaResponseWithStatus](act_on/models/api1_media_response_with_status.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddAMediaFileErrorBody](act_on/errors/add_a_media_file_error.py)</code>
 
@@ -6383,7 +6383,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 403 | <code>[Api1Media403Error1](act_on/models/api1_media403_error1.py)</code> |
+| 403 | <code>[Api1Media403ErrorAddAMediaFile](act_on/models/api1_media403_error_add_a_media_file.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6395,7 +6395,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_a_media_object(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponse3, DeleteAMediaObjectErrorBody]</code></summary>
+<summary><code>def delete_a_media_object(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponseDeleteAMediaObject, DeleteAMediaObjectErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6421,7 +6421,7 @@ Delete a media file from your account.
 result = client.media.with_raw_response.delete_a_media_object("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse3
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseDeleteAMediaObject
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAMediaObjectErrorBody
 ```
@@ -6432,7 +6432,7 @@ match result:
 result = await async_client.media.with_raw_response.delete_a_media_object("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse3
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseDeleteAMediaObject
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteAMediaObjectErrorBody
 ```
@@ -6458,9 +6458,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponse3](act_on/models/api1_media_response3.py), [DeleteAMediaObjectErrorBody](act_on/errors/delete_a_media_object_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponseDeleteAMediaObject](act_on/models/api1_media_response_delete_a_media_object.py), [DeleteAMediaObjectErrorBody](act_on/errors/delete_a_media_object_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1MediaResponse3](act_on/models/api1_media_response3.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1MediaResponseDeleteAMediaObject](act_on/models/api1_media_response_delete_a_media_object.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteAMediaObjectErrorBody](act_on/errors/delete_a_media_object_error.py)</code>
 
@@ -6468,7 +6468,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Api1Media404Error1](act_on/models/api1_media404_error1.py)</code> |
+| 404 | <code>[Api1Media404ErrorDeleteAMediaObject](act_on/models/api1_media404_error_delete_a_media_object.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6553,7 +6553,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MediaReportTimeline400Error1](act_on/models/api1_media_report_timeline400_error1.py)</code> |
+| 400 | <code>[Api1MediaReportTimeline400ErrorGetAMediaTimelineReport](act_on/models/api1_media_report_timeline400_error_get_a_media_timeline_report.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6638,7 +6638,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MediaReportViews400Error1](act_on/models/api1_media_report_views400_error1.py)</code> |
+| 400 | <code>[Api1MediaReportViews400ErrorGetAMediaViewReport](act_on/models/api1_media_report_views400_error_get_a_media_view_report.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6650,7 +6650,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_media_file(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponse1, RawError]</code></summary>
+<summary><code>def get_media_file(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponseGetMediaFile, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -6676,7 +6676,7 @@ Gets a path to the specified media file that was previously added to your accoun
 result = client.media.with_raw_response.get_media_file("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse1
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseGetMediaFile
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -6687,7 +6687,7 @@ match result:
 result = await async_client.media.with_raw_response.get_media_file("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse1
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseGetMediaFile
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -6713,9 +6713,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponse1](act_on/models/api1_media_response1.py), [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponseGetMediaFile](act_on/models/api1_media_response_get_media_file.py), [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1MediaResponse1](act_on/models/api1_media_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1MediaResponseGetMediaFile](act_on/models/api1_media_response_get_media_file.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -6805,7 +6805,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_media_message_report(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_media_message_report(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -6831,7 +6831,7 @@ Get a media message report from your account.
 result = client.media.with_raw_response.get_media_message_report("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -6842,7 +6842,7 @@ match result:
 result = await async_client.media.with_raw_response.get_media_message_report("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -6868,9 +6868,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -6956,7 +6956,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MediaReport400Error1](act_on/models/api1_media_report400_error1.py)</code> |
+| 400 | <code>[Api1MediaReport400ErrorGetMediaReport](act_on/models/api1_media_report400_error_get_media_report.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -6968,7 +6968,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_media_file(id_: str, *, body: Api1MediaRequest | Api1MediaRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponse2, UpdateMediaFileErrorBody]</code></summary>
+<summary><code>def update_media_file(id_: str, *, body: Api1MediaRequest | Api1MediaRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MediaResponseWithStatus, UpdateMediaFileErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -6994,7 +6994,7 @@ Update/replace an existing media file in your account.
 result = client.media.with_raw_response.update_media_file("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse2
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateMediaFileErrorBody
 ```
@@ -7005,7 +7005,7 @@ match result:
 result = await async_client.media.with_raw_response.update_media_file("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MediaResponse2
+        ...  # TODO: Handle 'payload' of type Api1MediaResponseWithStatus
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateMediaFileErrorBody
 ```
@@ -7032,9 +7032,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponse2](act_on/models/api1_media_response2.py), [UpdateMediaFileErrorBody](act_on/errors/update_media_file_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MediaResponseWithStatus](act_on/models/api1_media_response_with_status.py), [UpdateMediaFileErrorBody](act_on/errors/update_media_file_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1MediaResponse2](act_on/models/api1_media_response2.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1MediaResponseWithStatus](act_on/models/api1_media_response_with_status.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateMediaFileErrorBody](act_on/errors/update_media_file_error.py)</code>
 
@@ -7042,7 +7042,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1Media400Error1](act_on/models/api1_media400_error1.py)</code> |
+| 400 | <code>[Api1Media400ErrorUpdateMediaFile](act_on/models/api1_media400_error_update_media_file.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7132,7 +7132,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1Medialink400Error1](act_on/models/api1_medialink400_error1.py)</code> |
+| 400 | <code>[Api1Medialink400ErrorAddAMediaLink](act_on/models/api1_medialink400_error_add_a_media_link.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7148,7 +7148,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Message](act_on/apis/message.py)
 
 <details>
-<summary><code>def add_new_template_or_draft_message(*, body: Api1MessageRequest | Api1MessageRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def add_new_template_or_draft_message(*, body: Api1MessageRequest | Api1MessageRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7174,7 +7174,7 @@ Add a draft message or template message to your account.
 result = client.message.with_raw_response.add_new_template_or_draft_message()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7185,7 +7185,7 @@ match result:
 result = await async_client.message.with_raw_response.add_new_template_or_draft_message()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7211,9 +7211,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -7226,7 +7226,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_a_message(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_a_message(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7252,7 +7252,7 @@ Delete a specified message or template.
 result = client.message.with_raw_response.delete_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7263,7 +7263,7 @@ match result:
 result = await async_client.message.with_raw_response.delete_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7289,9 +7289,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -7304,7 +7304,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_message_html_contents(id_: str, recid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_message_html_contents(id_: str, recid: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7330,7 +7330,7 @@ Get the HTML content of a Sent, Draft or Message Template
 result = client.message.with_raw_response.get_message_html_contents("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7343,7 +7343,7 @@ result = await async_client.message.with_raw_response.get_message_html_contents(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7370,9 +7370,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -7538,7 +7538,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MessageReport400Error1](act_on/models/api1_message_report400_error1.py)</code> |
+| 400 | <code>[Api1MessageReport400ErrorModel](act_on/models/api1_message_report400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7623,7 +7623,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MessageReport400Error1](act_on/models/api1_message_report400_error1.py)</code> |
+| 400 | <code>[Api1MessageReport400ErrorModel](act_on/models/api1_message_report400_error_model.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7635,7 +7635,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_message_report_drilldown(id_: str, drilldown: str, *, count: str | None = None, offset: str | None = None, responseformat: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MessageReportResponse1, GetMessageReportDrilldownErrorBody]</code></summary>
+<summary><code>def get_message_report_drilldown(id_: str, drilldown: str, *, count: str | None = None, offset: str | None = None, responseformat: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Api1MessageReportResponseGetMessageReportDrilldown, GetMessageReportDrilldownErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -7661,7 +7661,7 @@ Get a drilldown report for a specific email message.
 result = client.message.with_raw_response.get_message_report_drilldown("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MessageReportResponse1
+        ...  # TODO: Handle 'payload' of type Api1MessageReportResponseGetMessageReportDrilldown
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetMessageReportDrilldownErrorBody
 ```
@@ -7674,7 +7674,7 @@ result = await async_client.message.with_raw_response.get_message_report_drilldo
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Api1MessageReportResponse1
+        ...  # TODO: Handle 'payload' of type Api1MessageReportResponseGetMessageReportDrilldown
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetMessageReportDrilldownErrorBody
 ```
@@ -7704,9 +7704,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MessageReportResponse1](act_on/models/api1_message_report_response1.py), [GetMessageReportDrilldownErrorBody](act_on/errors/get_message_report_drilldown_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;[Api1MessageReportResponseGetMessageReportDrilldown](act_on/models/api1_message_report_response_get_message_report_drilldown.py), [GetMessageReportDrilldownErrorBody](act_on/errors/get_message_report_drilldown_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[Api1MessageReportResponse1](act_on/models/api1_message_report_response1.py)</code> -- 200
+**On `Success`**: `payload` is <code>[Api1MessageReportResponseGetMessageReportDrilldown](act_on/models/api1_message_report_response_get_message_report_drilldown.py)</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetMessageReportDrilldownErrorBody](act_on/errors/get_message_report_drilldown_error.py)</code>
 
@@ -7714,8 +7714,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1MessageReport400Error1](act_on/models/api1_message_report400_error1.py)</code> |
-| 404 | <code>[Api1MessageReport404Error1](act_on/models/api1_message_report404_error1.py)</code> |
+| 400 | <code>[Api1MessageReport400ErrorModel](act_on/models/api1_message_report400_error_model.py)</code> |
+| 404 | <code>[Api1MessageReport404ErrorGetMessageReportDrilldown](act_on/models/api1_message_report404_error_get_message_report_drilldown.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7727,7 +7727,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def resend_a_message(msgid: str, *, body: Api1MessageSendRequest1 | Api1MessageSendRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def resend_a_message(msgid: str, *, body: Api1MessageSendRequestResendAMessage | Api1MessageSendRequestResendAMessageDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7753,7 +7753,7 @@ Update/resend the specified message.
 result = client.message.with_raw_response.resend_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7764,7 +7764,7 @@ match result:
 result = await async_client.message.with_raw_response.resend_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7780,7 +7780,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>msgid</code> | <code>str</code> | Specify the ID of the previously sent message. |
-| <code>body</code> | <code>[Api1MessageSendRequest1](act_on/models/api1_message_send_request1.py) \| [Api1MessageSendRequest1Dict](act_on/models/api1_message_send_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1MessageSendRequestResendAMessage](act_on/models/api1_message_send_request_resend_a_message.py) \| [Api1MessageSendRequestResendAMessageDict](act_on/models/api1_message_send_request_resend_a_message.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -7791,9 +7791,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -7806,7 +7806,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def send_a_message(msgid: str, *, body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, SendAMessageErrorBody]</code></summary>
+<summary><code>def send_a_message(msgid: str, *, body: Api1MessageSendRequest | Api1MessageSendRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], SendAMessageErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -7832,7 +7832,7 @@ Send the specified message with a simple HTTP POST to the Email Campaign API.
 result = client.message.with_raw_response.send_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SendAMessageErrorBody
 ```
@@ -7843,7 +7843,7 @@ match result:
 result = await async_client.message.with_raw_response.send_a_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type SendAMessageErrorBody
 ```
@@ -7870,9 +7870,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [SendAMessageErrorBody](act_on/errors/send_a_message_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [SendAMessageErrorBody](act_on/errors/send_a_message_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[SendAMessageErrorBody](act_on/errors/send_a_message_error.py)</code>
 
@@ -7880,7 +7880,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -7892,7 +7892,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_template_or_draft_message(id_: str, *, body: Api1MessageRequest1 | Api1MessageRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_template_or_draft_message(id_: str, *, body: Api1MessageRequestUpdateTemplateOrDraftMessage | Api1MessageRequestUpdateTemplateOrDraftMessageDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -7918,7 +7918,7 @@ Update an existing draft message or template in your account.
 result = client.message.with_raw_response.update_template_or_draft_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7929,7 +7929,7 @@ match result:
 result = await async_client.message.with_raw_response.update_template_or_draft_message("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -7945,7 +7945,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>id_</code> | <code>str</code> | Specify the ID of the template or draft message |
-| <code>body</code> | <code>[Api1MessageRequest1](act_on/models/api1_message_request1.py) \| [Api1MessageRequest1Dict](act_on/models/api1_message_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[Api1MessageRequestUpdateTemplateOrDraftMessage](act_on/models/api1_message_request_update_template_or_draft_message.py) \| [Api1MessageRequestUpdateTemplateOrDraftMessageDict](act_on/models/api1_message_request_update_template_or_draft_message.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -7956,9 +7956,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -7975,7 +7975,7 @@ match result:
 > Source: [Page](act_on/apis/page.py)
 
 <details>
-<summary><code>def delete_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8001,7 +8001,7 @@ Delete a page
 result = client.page.with_raw_response.delete_landing_page("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8012,7 +8012,7 @@ match result:
 result = await async_client.page.with_raw_response.delete_landing_page("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8038,9 +8038,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8053,7 +8053,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_landing_page(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8079,7 +8079,7 @@ Send a `GET` request.
 result = client.page.with_raw_response.get_landing_page("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8090,7 +8090,7 @@ match result:
 result = await async_client.page.with_raw_response.get_landing_page("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8116,9 +8116,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8281,7 +8281,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[Api1PageReport400Error1](act_on/models/api1_page_report400_error1.py)</code> |
+| 400 | <code>[Api1PageReport400ErrorGetLandingPageReport](act_on/models/api1_page_report400_error_get_landing_page_report.py)</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -8293,7 +8293,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_landing_page_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_landing_page_urls(id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8319,7 +8319,7 @@ Get the URLs for the specified promotional page.
 result = client.page.with_raw_response.get_landing_page_urls("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8330,7 +8330,7 @@ match result:
 result = await async_client.page.with_raw_response.get_landing_page_urls("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8356,9 +8356,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8375,7 +8375,7 @@ match result:
 > Source: [Program](act_on/apis/program.py)
 
 <details>
-<summary><code>def get_list_of_programs(*, type_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_list_of_programs(*, type_: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8401,7 +8401,7 @@ Get a list of all programs of a specified type.
 result = client.program.with_raw_response.get_list_of_programs()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8412,7 +8412,7 @@ match result:
 result = await async_client.program.with_raw_response.get_list_of_programs()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8438,9 +8438,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8457,7 +8457,7 @@ match result:
 > Source: [Seokeywords](act_on/apis/seokeywords.py)
 
 <details>
-<summary><code>def get_seo_keywords(*, url: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_seo_keywords(*, url: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8483,7 +8483,7 @@ Fetch the SEO keywords defined in your account.
 result = client.seokeywords.with_raw_response.get_seo_keywords()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8494,7 +8494,7 @@ match result:
 result = await async_client.seokeywords.with_raw_response.get_seo_keywords()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8520,9 +8520,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8539,7 +8539,7 @@ match result:
 > Source: [Seoreport](act_on/apis/seoreport.py)
 
 <details>
-<summary><code>def get_a_new_seo_report(*, keyword: str | None = None, url: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_a_new_seo_report(*, keyword: str | None = None, url: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8565,7 +8565,7 @@ Run an SEO report on a website that you specify.
 result = client.seoreport.with_raw_response.get_a_new_seo_report()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8576,7 +8576,7 @@ match result:
 result = await async_client.seoreport.with_raw_response.get_a_new_seo_report()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8603,9 +8603,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8699,7 +8699,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def get_subscription_opt_outs_by_category(*, category: str | None = None, count: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def get_subscription_opt_outs_by_category(*, category: str | None = None, count: str | None = None, offset: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8725,7 +8725,7 @@ Download list of records specifically opted out of a specific category
 result = client.subscription.with_raw_response.get_subscription_opt_outs_by_category()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8736,7 +8736,7 @@ match result:
 result = await async_client.subscription.with_raw_response.get_subscription_opt_outs_by_category()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8764,9 +8764,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8779,7 +8779,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def set_multiple_subscriptions_by_email_address(*, body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def set_multiple_subscriptions_by_email_address(*, body: Api1SubscriptionSetcategoriesRequest | Api1SubscriptionSetcategoriesRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8805,7 +8805,7 @@ Add/remove individual records from a subscription category by email address.
 result = client.subscription.with_raw_response.set_multiple_subscriptions_by_email_address()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8816,7 +8816,7 @@ match result:
 result = await async_client.subscription.with_raw_response.set_multiple_subscriptions_by_email_address()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8842,9 +8842,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -8857,7 +8857,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_subscription_by_email(*, body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def update_subscription_by_email(*, body: Api1SubscriptionOptoutRequest | Api1SubscriptionOptoutRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -8883,7 +8883,7 @@ Add/remove individual records from a subscription category by email address.
 result = client.subscription.with_raw_response.update_subscription_by_email()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8894,7 +8894,7 @@ match result:
 result = await async_client.subscription.with_raw_response.update_subscription_by_email()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -8920,9 +8920,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -9019,7 +9019,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 401, 403 | <code>Any</code> |
+| 401, 403 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9031,7 +9031,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def grant_type_password_scott(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GrantTypePasswordScottErrorBody]</code></summary>
+<summary><code>def grant_type_password_scott(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GrantTypePasswordScottErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9057,7 +9057,7 @@ Send a `POST` request.
 result = client.token.with_raw_response.grant_type_password_scott()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GrantTypePasswordScottErrorBody
 ```
@@ -9068,7 +9068,7 @@ match result:
 result = await async_client.token.with_raw_response.grant_type_password_scott()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GrantTypePasswordScottErrorBody
 ```
@@ -9093,9 +9093,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GrantTypePasswordScottErrorBody](act_on/errors/grant_type_password_scott_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GrantTypePasswordScottErrorBody](act_on/errors/grant_type_password_scott_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GrantTypePasswordScottErrorBody](act_on/errors/grant_type_password_scott_error.py)</code>
 
@@ -9103,7 +9103,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9119,7 +9119,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Ucl](act_on/apis/ucl.py)
 
 <details>
-<summary><code>def add_a_single_contact_to_the_act_on_contacts_list(account_id: str, create_contact_method: CreateContactMethodOrStr, *, body: UclV2ContactRequest | UclV2ContactRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, AddASingleContactToTheActOnContactsListErrorBody]</code></summary>
+<summary><code>def add_a_single_contact_to_the_act_on_contacts_list(account_id: str, create_contact_method: CreateContactMethodOrStr, *, body: UclV2ContactRequest | UclV2ContactRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], AddASingleContactToTheActOnContactsListErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9147,7 +9147,7 @@ result = client.ucl.with_raw_response.add_a_single_contact_to_the_act_on_contact
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddASingleContactToTheActOnContactsListErrorBody
 ```
@@ -9160,7 +9160,7 @@ result = await async_client.ucl.with_raw_response.add_a_single_contact_to_the_ac
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddASingleContactToTheActOnContactsListErrorBody
 ```
@@ -9188,9 +9188,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [AddASingleContactToTheActOnContactsListErrorBody](act_on/errors/add_a_single_contact_to_the_act_on_contacts_list_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [AddASingleContactToTheActOnContactsListErrorBody](act_on/errors/add_a_single_contact_to_the_act_on_contacts_list_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddASingleContactToTheActOnContactsListErrorBody](act_on/errors/add_a_single_contact_to_the_act_on_contacts_list_error.py)</code>
 
@@ -9198,7 +9198,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 409, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 409, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9210,7 +9211,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def add_contacts_to_a_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, AddContactsToADirectSelectSegmentErrorBody]</code></summary>
+<summary><code>def add_contacts_to_a_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequest | UclV2SegmentContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9238,7 +9239,7 @@ result = client.ucl.with_raw_response.add_contacts_to_a_direct_select_segment(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddContactsToADirectSelectSegmentErrorBody
 ```
@@ -9251,7 +9252,7 @@ result = await async_client.ucl.with_raw_response.add_contacts_to_a_direct_selec
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddContactsToADirectSelectSegmentErrorBody
 ```
@@ -9279,9 +9280,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [AddContactsToADirectSelectSegmentErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [AddContactsToADirectSelectSegmentErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddContactsToADirectSelectSegmentErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_error.py)</code>
 
@@ -9289,7 +9290,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9301,7 +9303,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def add_contacts_to_a_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, AddContactsToADirectSelectSegmentByExternalIdErrorBody]</code></summary>
+<summary><code>def add_contacts_to_a_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], AddContactsToADirectSelectSegmentByExternalIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9329,7 +9331,7 @@ result = client.ucl.with_raw_response.add_contacts_to_a_direct_select_segment_by
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddContactsToADirectSelectSegmentByExternalIdErrorBody
 ```
@@ -9342,7 +9344,7 @@ result = await async_client.ucl.with_raw_response.add_contacts_to_a_direct_selec
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AddContactsToADirectSelectSegmentByExternalIdErrorBody
 ```
@@ -9370,9 +9372,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [AddContactsToADirectSelectSegmentByExternalIdErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_by_external_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [AddContactsToADirectSelectSegmentByExternalIdErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_by_external_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[AddContactsToADirectSelectSegmentByExternalIdErrorBody](act_on/errors/add_contacts_to_a_direct_select_segment_by_external_id_error.py)</code>
 
@@ -9380,7 +9382,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9470,7 +9473,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9506,7 +9510,10 @@ Send a `POST` request.
 
 ```python
 result = client.ucl.with_raw_response.create_a_segment(
-    1, body=UclV2SegmentRequest(name="DS Segment Name", parent_id="l-unified-contacts", type_=Type2.DIRECT_SELECT)
+    1,
+    body=UclV2SegmentRequest(
+        name="DS Segment Name", parent_id="l-unified-contacts", type_=TypeUclV2SegmentRequest.DIRECT_SELECT
+    ),
 )
 match result:
     case Success(payload=payload):
@@ -9519,7 +9526,10 @@ match result:
 
 ```python
 result = await async_client.ucl.with_raw_response.create_a_segment(
-    1, body=UclV2SegmentRequest(name="DS Segment Name", parent_id="l-unified-contacts", type_=Type2.DIRECT_SELECT)
+    1,
+    body=UclV2SegmentRequest(
+        name="DS Segment Name", parent_id="l-unified-contacts", type_=TypeUclV2SegmentRequest.DIRECT_SELECT
+    ),
 )
 match result:
     case Success(payload=payload):
@@ -9560,7 +9570,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 409, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 409, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9646,7 +9657,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 401, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9658,7 +9670,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_contact_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteContactInTheActOnContactsListByEmailAddressErrorBody]</code></summary>
+<summary><code>def delete_contact_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteContactInTheActOnContactsListByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9686,7 +9698,7 @@ result = client.ucl.with_raw_response.delete_contact_in_the_act_on_contacts_list
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactInTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -9699,7 +9711,7 @@ result = await async_client.ucl.with_raw_response.delete_contact_in_the_act_on_c
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactInTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -9727,9 +9739,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteContactInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/delete_contact_in_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteContactInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/delete_contact_in_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteContactInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/delete_contact_in_the_act_on_contacts_list_by_email_address_error.py)</code>
 
@@ -9737,7 +9749,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 406, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 406, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9828,7 +9841,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 406, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 406, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9840,7 +9854,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_contacts_in_the_act_on_contacts_list_by_emails(account_id: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByEmailsErrorBody]</code></summary>
+<summary><code>def delete_contacts_in_the_act_on_contacts_list_by_emails(account_id: str, *, delete_contact_policy: str | None = "OLDEST_CONTACT", body: UclV2ContactEmailsRequest | UclV2ContactEmailsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByEmailsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9866,7 +9880,7 @@ Send a `DELETE` request.
 result = client.ucl.with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_emails("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactsInTheActOnContactsListByEmailsErrorBody
 ```
@@ -9879,7 +9893,7 @@ result = await async_client.ucl.with_raw_response.delete_contacts_in_the_act_on_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactsInTheActOnContactsListByEmailsErrorBody
 ```
@@ -9907,9 +9921,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteContactsInTheActOnContactsListByEmailsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_emails_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteContactsInTheActOnContactsListByEmailsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_emails_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteContactsInTheActOnContactsListByEmailsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_emails_error.py)</code>
 
@@ -9917,7 +9931,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -9929,7 +9944,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_contacts_in_the_act_on_contacts_list_by_ids(account_id: str, *, body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteContactsInTheActOnContactsListByIdsErrorBody]</code></summary>
+<summary><code>def delete_contacts_in_the_act_on_contacts_list_by_ids(account_id: str, *, body: UclV2ContactIdsRequest | UclV2ContactIdsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteContactsInTheActOnContactsListByIdsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -9955,7 +9970,7 @@ Send a `DELETE` request.
 result = client.ucl.with_raw_response.delete_contacts_in_the_act_on_contacts_list_by_ids("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactsInTheActOnContactsListByIdsErrorBody
 ```
@@ -9968,7 +9983,7 @@ result = await async_client.ucl.with_raw_response.delete_contacts_in_the_act_on_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteContactsInTheActOnContactsListByIdsErrorBody
 ```
@@ -9995,9 +10010,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteContactsInTheActOnContactsListByIdsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_ids_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteContactsInTheActOnContactsListByIdsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_ids_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteContactsInTheActOnContactsListByIdsErrorBody](act_on/errors/delete_contacts_in_the_act_on_contacts_list_by_ids_error.py)</code>
 
@@ -10005,7 +10020,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10017,7 +10032,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_field(account_id: str, field_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteFieldErrorBody]</code></summary>
+<summary><code>def delete_field(account_id: str, field_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteFieldErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10043,7 +10058,7 @@ Send a `DELETE` request.
 result = client.ucl.with_raw_response.delete_field("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteFieldErrorBody
 ```
@@ -10054,7 +10069,7 @@ match result:
 result = await async_client.ucl.with_raw_response.delete_field("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteFieldErrorBody
 ```
@@ -10081,9 +10096,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteFieldErrorBody](act_on/errors/delete_field_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteFieldErrorBody](act_on/errors/delete_field_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteFieldErrorBody](act_on/errors/delete_field_error.py)</code>
 
@@ -10091,7 +10106,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10103,7 +10119,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteImportDefinitionByIdErrorBody]</code></summary>
+<summary><code>def delete_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteImportDefinitionByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10129,7 +10145,7 @@ Send a `DELETE` request.
 result = client.ucl.with_raw_response.delete_import_definition_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteImportDefinitionByIdErrorBody
 ```
@@ -10142,7 +10158,7 @@ result = await async_client.ucl.with_raw_response.delete_import_definition_by_id
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteImportDefinitionByIdErrorBody
 ```
@@ -10169,9 +10185,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteImportDefinitionByIdErrorBody](act_on/errors/delete_import_definition_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteImportDefinitionByIdErrorBody](act_on/errors/delete_import_definition_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteImportDefinitionByIdErrorBody](act_on/errors/delete_import_definition_by_id_error.py)</code>
 
@@ -10179,7 +10195,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 401, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10191,7 +10208,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_segment(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, DeleteSegmentErrorBody]</code></summary>
+<summary><code>def delete_segment(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], DeleteSegmentErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10217,7 +10234,7 @@ Send a `DELETE` request.
 result = client.ucl.with_raw_response.delete_segment("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteSegmentErrorBody
 ```
@@ -10228,7 +10245,7 @@ match result:
 result = await async_client.ucl.with_raw_response.delete_segment("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteSegmentErrorBody
 ```
@@ -10255,9 +10272,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [DeleteSegmentErrorBody](act_on/errors/delete_segment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [DeleteSegmentErrorBody](act_on/errors/delete_segment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[DeleteSegmentErrorBody](act_on/errors/delete_segment_error.py)</code>
 
@@ -10265,7 +10282,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 403, 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10277,7 +10295,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_scores_for_a_contact_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllScoresForAContactByEmailAddressErrorBody]</code></summary>
+<summary><code>def get_all_scores_for_a_contact_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllScoresForAContactByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10305,7 +10323,7 @@ result = client.ucl.with_raw_response.get_all_scores_for_a_contact_by_email_addr
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByEmailAddressErrorBody
 ```
@@ -10318,7 +10336,7 @@ result = await async_client.ucl.with_raw_response.get_all_scores_for_a_contact_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByEmailAddressErrorBody
 ```
@@ -10345,9 +10363,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllScoresForAContactByEmailAddressErrorBody](act_on/errors/get_all_scores_for_a_contact_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllScoresForAContactByEmailAddressErrorBody](act_on/errors/get_all_scores_for_a_contact_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllScoresForAContactByEmailAddressErrorBody](act_on/errors/get_all_scores_for_a_contact_by_email_address_error.py)</code>
 
@@ -10355,7 +10373,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10367,7 +10386,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_scores_for_a_contact_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]</code></summary>
+<summary><code>def get_all_scores_for_a_contact_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllScoresForAContactByExternalidAndObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10395,7 +10414,7 @@ result = client.ucl.with_raw_response.get_all_scores_for_a_contact_by_externalid
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByExternalidAndObjectTypeErrorBody
 ```
@@ -10408,7 +10427,7 @@ result = await async_client.ucl.with_raw_response.get_all_scores_for_a_contact_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByExternalidAndObjectTypeErrorBody
 ```
@@ -10436,9 +10455,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllScoresForAContactByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_scores_for_a_contact_by_externalid_and_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllScoresForAContactByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_scores_for_a_contact_by_externalid_and_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllScoresForAContactByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_scores_for_a_contact_by_externalid_and_object_type_error.py)</code>
 
@@ -10446,7 +10465,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10458,7 +10478,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_scores_for_a_contact_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllScoresForAContactByIdErrorBody]</code></summary>
+<summary><code>def get_all_scores_for_a_contact_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllScoresForAContactByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10484,7 +10504,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_all_scores_for_a_contact_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByIdErrorBody
 ```
@@ -10497,7 +10517,7 @@ result = await async_client.ucl.with_raw_response.get_all_scores_for_a_contact_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllScoresForAContactByIdErrorBody
 ```
@@ -10524,9 +10544,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllScoresForAContactByIdErrorBody](act_on/errors/get_all_scores_for_a_contact_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllScoresForAContactByIdErrorBody](act_on/errors/get_all_scores_for_a_contact_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllScoresForAContactByIdErrorBody](act_on/errors/get_all_scores_for_a_contact_by_id_error.py)</code>
 
@@ -10534,7 +10554,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10546,7 +10567,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_segments_that_the_contact_belong_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]</code></summary>
+<summary><code>def get_all_segments_that_the_contact_belong_by_email_address(account_id: str, email_address: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10574,7 +10595,7 @@ result = client.ucl.with_raw_response.get_all_segments_that_the_contact_belong_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody
 ```
@@ -10587,7 +10608,7 @@ result = await async_client.ucl.with_raw_response.get_all_segments_that_the_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody
 ```
@@ -10614,9 +10635,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllSegmentsThatTheContactBelongByEmailAddressErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_email_address_error.py)</code>
 
@@ -10624,7 +10645,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10636,7 +10658,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_segments_that_the_contact_belong_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]</code></summary>
+<summary><code>def get_all_segments_that_the_contact_belong_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10664,7 +10686,7 @@ result = client.ucl.with_raw_response.get_all_segments_that_the_contact_belong_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody
 ```
@@ -10677,7 +10699,7 @@ result = await async_client.ucl.with_raw_response.get_all_segments_that_the_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody
 ```
@@ -10705,9 +10727,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_externalid_and_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_externalid_and_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_externalid_and_object_type_error.py)</code>
 
@@ -10715,7 +10737,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10727,7 +10750,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_all_segments_that_the_contact_belong_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetAllSegmentsThatTheContactBelongByIdErrorBody]</code></summary>
+<summary><code>def get_all_segments_that_the_contact_belong_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetAllSegmentsThatTheContactBelongByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10755,7 +10778,7 @@ result = client.ucl.with_raw_response.get_all_segments_that_the_contact_belong_b
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByIdErrorBody
 ```
@@ -10768,7 +10791,7 @@ result = await async_client.ucl.with_raw_response.get_all_segments_that_the_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetAllSegmentsThatTheContactBelongByIdErrorBody
 ```
@@ -10795,9 +10818,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetAllSegmentsThatTheContactBelongByIdErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetAllSegmentsThatTheContactBelongByIdErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetAllSegmentsThatTheContactBelongByIdErrorBody](act_on/errors/get_all_segments_that_the_contact_belong_by_id_error.py)</code>
 
@@ -10805,7 +10828,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10817,7 +10841,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_history_by_email_address(account_id: str, email_address: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactHistoryByEmailAddressErrorBody]</code></summary>
+<summary><code>def get_contact_history_by_email_address(account_id: str, email_address: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactHistoryByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10843,7 +10867,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_contact_history_by_email_address("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByEmailAddressErrorBody
 ```
@@ -10856,7 +10880,7 @@ result = await async_client.ucl.with_raw_response.get_contact_history_by_email_a
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByEmailAddressErrorBody
 ```
@@ -10884,9 +10908,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactHistoryByEmailAddressErrorBody](act_on/errors/get_contact_history_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactHistoryByEmailAddressErrorBody](act_on/errors/get_contact_history_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactHistoryByEmailAddressErrorBody](act_on/errors/get_contact_history_by_email_address_error.py)</code>
 
@@ -10894,7 +10918,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10906,7 +10931,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_history_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactHistoryByExternalidAndObjectTypeErrorBody]</code></summary>
+<summary><code>def get_contact_history_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactHistoryByExternalidAndObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -10934,7 +10959,7 @@ result = client.ucl.with_raw_response.get_contact_history_by_externalid_and_obje
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByExternalidAndObjectTypeErrorBody
 ```
@@ -10947,7 +10972,7 @@ result = await async_client.ucl.with_raw_response.get_contact_history_by_externa
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByExternalidAndObjectTypeErrorBody
 ```
@@ -10976,9 +11001,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactHistoryByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_history_by_externalid_and_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactHistoryByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_history_by_externalid_and_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactHistoryByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_history_by_externalid_and_object_type_error.py)</code>
 
@@ -10986,7 +11011,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -10998,7 +11024,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_history_by_id(account_id: str, id_: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactHistoryByIdErrorBody]</code></summary>
+<summary><code>def get_contact_history_by_id(account_id: str, id_: str, *, months_of_past_data: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactHistoryByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11024,7 +11050,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_contact_history_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByIdErrorBody
 ```
@@ -11037,7 +11063,7 @@ result = await async_client.ucl.with_raw_response.get_contact_history_by_id(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactHistoryByIdErrorBody
 ```
@@ -11065,9 +11091,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactHistoryByIdErrorBody](act_on/errors/get_contact_history_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactHistoryByIdErrorBody](act_on/errors/get_contact_history_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactHistoryByIdErrorBody](act_on/errors/get_contact_history_by_id_error.py)</code>
 
@@ -11075,7 +11101,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11087,7 +11114,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_in_the_act_on_contacts_list_by_cookie_id(account_id: str, cookie_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactInTheActOnContactsListByCookieIdErrorBody]</code></summary>
+<summary><code>def get_contact_in_the_act_on_contacts_list_by_cookie_id(account_id: str, cookie_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByCookieIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11115,7 +11142,7 @@ result = client.ucl.with_raw_response.get_contact_in_the_act_on_contacts_list_by
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByCookieIdErrorBody
 ```
@@ -11128,7 +11155,7 @@ result = await async_client.ucl.with_raw_response.get_contact_in_the_act_on_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByCookieIdErrorBody
 ```
@@ -11155,9 +11182,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactInTheActOnContactsListByCookieIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_cookie_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactInTheActOnContactsListByCookieIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_cookie_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactInTheActOnContactsListByCookieIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_cookie_id_error.py)</code>
 
@@ -11165,7 +11192,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11177,7 +11205,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]</code></summary>
+<summary><code>def get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type(account_id: str, external_id: str, object_type: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11205,7 +11233,7 @@ result = client.ucl.with_raw_response.get_contact_in_the_act_on_contacts_list_by
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody
 ```
@@ -11218,7 +11246,7 @@ result = await async_client.ucl.with_raw_response.get_contact_in_the_act_on_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody
 ```
@@ -11246,9 +11274,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactInTheActOnContactsListByExternalidAndObjectTypeErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_externalid_and_object_type_error.py)</code>
 
@@ -11256,7 +11284,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11268,7 +11297,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactInTheActOnContactsListByIdErrorBody]</code></summary>
+<summary><code>def get_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactInTheActOnContactsListByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11296,7 +11325,7 @@ result = client.ucl.with_raw_response.get_contact_in_the_act_on_contacts_list_by
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByIdErrorBody
 ```
@@ -11309,7 +11338,7 @@ result = await async_client.ucl.with_raw_response.get_contact_in_the_act_on_cont
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactInTheActOnContactsListByIdErrorBody
 ```
@@ -11336,9 +11365,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactInTheActOnContactsListByIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactInTheActOnContactsListByIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactInTheActOnContactsListByIdErrorBody](act_on/errors/get_contact_in_the_act_on_contacts_list_by_id_error.py)</code>
 
@@ -11346,7 +11375,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11358,7 +11388,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contacts_from_a_segment(account_id: str, segment_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactsFromASegmentErrorBody]</code></summary>
+<summary><code>def get_contacts_from_a_segment(account_id: str, segment_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactsFromASegmentErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11384,7 +11414,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_contacts_from_a_segment("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromASegmentErrorBody
 ```
@@ -11397,7 +11427,7 @@ result = await async_client.ucl.with_raw_response.get_contacts_from_a_segment(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromASegmentErrorBody
 ```
@@ -11426,9 +11456,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactsFromASegmentErrorBody](act_on/errors/get_contacts_from_a_segment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactsFromASegmentErrorBody](act_on/errors/get_contacts_from_a_segment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactsFromASegmentErrorBody](act_on/errors/get_contacts_from_a_segment_error.py)</code>
 
@@ -11436,7 +11466,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11448,7 +11479,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contacts_from_the_act_on_contacts_list(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactsFromTheActOnContactsListErrorBody]</code></summary>
+<summary><code>def get_contacts_from_the_act_on_contacts_list(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11474,7 +11505,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_contacts_from_the_act_on_contacts_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListErrorBody
 ```
@@ -11485,7 +11516,7 @@ match result:
 result = await async_client.ucl.with_raw_response.get_contacts_from_the_act_on_contacts_list("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListErrorBody
 ```
@@ -11517,9 +11548,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactsFromTheActOnContactsListErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactsFromTheActOnContactsListErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactsFromTheActOnContactsListErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_error.py)</code>
 
@@ -11527,7 +11558,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11539,7 +11571,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contacts_from_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, page: int | None = 0, page_size: int | None = 2, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactsFromTheActOnContactsListByEmailAddressErrorBody]</code></summary>
+<summary><code>def get_contacts_from_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, page: int | None = 0, page_size: int | None = 2, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11567,7 +11599,7 @@ result = client.ucl.with_raw_response.get_contacts_from_the_act_on_contacts_list
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -11580,7 +11612,7 @@ result = await async_client.ucl.with_raw_response.get_contacts_from_the_act_on_c
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -11609,9 +11641,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactsFromTheActOnContactsListByEmailAddressErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactsFromTheActOnContactsListByEmailAddressErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactsFromTheActOnContactsListByEmailAddressErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_by_email_address_error.py)</code>
 
@@ -11619,7 +11651,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11631,7 +11664,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]</code></summary>
+<summary><code>def get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned(account_id: str, *, created_after: str | None = None, created_before: str | None = None, page: int | None = 0, page_size: int | None = 50, updated_after: str | None = None, updated_before: str | None = None, body: UclV2ContactByFieldsRequest | UclV2ContactByFieldsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11659,7 +11692,7 @@ result = client.ucl.with_raw_response.get_contacts_from_the_act_on_contacts_list
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody
 ```
@@ -11672,7 +11705,7 @@ result = await async_client.ucl.with_raw_response.get_contacts_from_the_act_on_c
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody
 ```
@@ -11705,9 +11738,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedErrorBody](act_on/errors/get_contacts_from_the_act_on_contacts_list_specifying_the_fields_to_be_returned_error.py)</code>
 
@@ -11715,7 +11748,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11727,7 +11760,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetImportDefinitionByIdErrorBody]</code></summary>
+<summary><code>def get_import_definition_by_id(account_id: str, import_definition_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetImportDefinitionByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11753,7 +11786,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_import_definition_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetImportDefinitionByIdErrorBody
 ```
@@ -11766,7 +11799,7 @@ result = await async_client.ucl.with_raw_response.get_import_definition_by_id(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetImportDefinitionByIdErrorBody
 ```
@@ -11793,9 +11826,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetImportDefinitionByIdErrorBody](act_on/errors/get_import_definition_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetImportDefinitionByIdErrorBody](act_on/errors/get_import_definition_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetImportDefinitionByIdErrorBody](act_on/errors/get_import_definition_by_id_error.py)</code>
 
@@ -11803,7 +11836,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 401, 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11815,7 +11849,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_import_definitions(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetImportDefinitionsErrorBody]</code></summary>
+<summary><code>def get_import_definitions(account_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetImportDefinitionsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -11841,7 +11875,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_import_definitions("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetImportDefinitionsErrorBody
 ```
@@ -11852,7 +11886,7 @@ match result:
 result = await async_client.ucl.with_raw_response.get_import_definitions("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetImportDefinitionsErrorBody
 ```
@@ -11878,9 +11912,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetImportDefinitionsErrorBody](act_on/errors/get_import_definitions_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetImportDefinitionsErrorBody](act_on/errors/get_import_definitions_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetImportDefinitionsErrorBody](act_on/errors/get_import_definitions_error.py)</code>
 
@@ -11888,7 +11922,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 401, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11974,7 +12009,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 401, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 401, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -11986,7 +12022,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_schema(account_id: str, *, skip_hidden: bool | None = True, skip_read_only: bool | None = True, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetSchemaErrorBody]</code></summary>
+<summary><code>def get_schema(account_id: str, *, skip_hidden: bool | None = True, skip_read_only: bool | None = True, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetSchemaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12012,7 +12048,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_schema("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSchemaErrorBody
 ```
@@ -12023,7 +12059,7 @@ match result:
 result = await async_client.ucl.with_raw_response.get_schema("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSchemaErrorBody
 ```
@@ -12051,9 +12087,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetSchemaErrorBody](act_on/errors/get_schema_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetSchemaErrorBody](act_on/errors/get_schema_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetSchemaErrorBody](act_on/errors/get_schema_error.py)</code>
 
@@ -12061,7 +12097,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12073,7 +12110,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_segment_by_id(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetSegmentByIdErrorBody]</code></summary>
+<summary><code>def get_segment_by_id(account_id: str, segment_id: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetSegmentByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12099,7 +12136,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_segment_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSegmentByIdErrorBody
 ```
@@ -12110,7 +12147,7 @@ match result:
 result = await async_client.ucl.with_raw_response.get_segment_by_id("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSegmentByIdErrorBody
 ```
@@ -12137,9 +12174,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetSegmentByIdErrorBody](act_on/errors/get_segment_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetSegmentByIdErrorBody](act_on/errors/get_segment_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetSegmentByIdErrorBody](act_on/errors/get_segment_by_id_error.py)</code>
 
@@ -12147,7 +12184,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12159,7 +12197,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_segments(account_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, GetSegmentsErrorBody]</code></summary>
+<summary><code>def get_segments(account_id: str, *, page: int | None = 0, page_size: int | None = 50, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], GetSegmentsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12185,7 +12223,7 @@ Send a `GET` request.
 result = client.ucl.with_raw_response.get_segments("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSegmentsErrorBody
 ```
@@ -12196,7 +12234,7 @@ match result:
 result = await async_client.ucl.with_raw_response.get_segments("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSegmentsErrorBody
 ```
@@ -12224,9 +12262,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [GetSegmentsErrorBody](act_on/errors/get_segments_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [GetSegmentsErrorBody](act_on/errors/get_segments_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[GetSegmentsErrorBody](act_on/errors/get_segments_error.py)</code>
 
@@ -12234,7 +12272,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12322,7 +12361,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[UclV2ImportContacts400Error1](act_on/models/ucl_v2_import_contacts400_error1.py)</code> |
+| 400 | <code>[UclV2ImportContacts400ErrorImportContacts](act_on/models/ucl_v2_import_contacts400_error_import_contacts.py)</code> |
 | 401, 403, 413, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
@@ -12335,7 +12374,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def remove_contacts_from_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequest1 | UclV2SegmentContactsRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentErrorBody]</code></summary>
+<summary><code>def remove_contacts_from_direct_select_segment(account_id: str, segment_id: str, *, body: UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment | UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12363,7 +12402,7 @@ result = client.ucl.with_raw_response.remove_contacts_from_direct_select_segment
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentErrorBody
 ```
@@ -12376,7 +12415,7 @@ result = await async_client.ucl.with_raw_response.remove_contacts_from_direct_se
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentErrorBody
 ```
@@ -12393,7 +12432,7 @@ match result:
 | --- | --- | --- |
 | <code>account_id</code> | <code>str</code> | The Act-On account Id for this request |
 | <code>segment_id</code> | <code>str</code> | The Act-On segment Id for this request |
-| <code>body</code> | <code>[UclV2SegmentContactsRequest1](act_on/models/ucl_v2_segment_contacts_request1.py) \| [UclV2SegmentContactsRequest1Dict](act_on/models/ucl_v2_segment_contacts_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment](act_on/models/ucl_v2_segment_contacts_request_remove_contacts_from_direct_select_segment.py) \| [UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegmentDict](act_on/models/ucl_v2_segment_contacts_request_remove_contacts_from_direct_select_segment.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12404,9 +12443,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RemoveContactsFromDirectSelectSegmentErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RemoveContactsFromDirectSelectSegmentErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RemoveContactsFromDirectSelectSegmentErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_error.py)</code>
 
@@ -12414,7 +12453,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12426,7 +12466,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def remove_contacts_from_direct_select_segment_by_email(account_id: str, segment_id: str, email: str, *, policy: str = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByEmailErrorBody]</code></summary>
+<summary><code>def remove_contacts_from_direct_select_segment_by_email(account_id: str, segment_id: str, email: str, *, policy: str = "OLDEST_CONTACT", request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByEmailErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12450,11 +12490,11 @@ Send a `DELETE` request.
 
 ```python
 result = client.ucl.with_raw_response.remove_contacts_from_direct_select_segment_by_email(
-    "some example string", "some example string", "some example string", policy="some example string"
+    "some example string", "some example string", "some example string", policy="OLDEST_CONTACT"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentByEmailErrorBody
 ```
@@ -12463,11 +12503,11 @@ match result:
 
 ```python
 result = await async_client.ucl.with_raw_response.remove_contacts_from_direct_select_segment_by_email(
-    "some example string", "some example string", "some example string", policy="some example string"
+    "some example string", "some example string", "some example string", policy="OLDEST_CONTACT"
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentByEmailErrorBody
 ```
@@ -12496,9 +12536,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RemoveContactsFromDirectSelectSegmentByEmailErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_email_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RemoveContactsFromDirectSelectSegmentByEmailErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_email_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RemoveContactsFromDirectSelectSegmentByEmailErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_email_error.py)</code>
 
@@ -12506,7 +12546,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12518,7 +12559,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def remove_contacts_from_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]</code></summary>
+<summary><code>def remove_contacts_from_direct_select_segment_by_external_id(account_id: str, segment_id: str, *, body: UclV2SegmentExternalIdContactsRequest | UclV2SegmentExternalIdContactsRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12546,7 +12587,7 @@ result = client.ucl.with_raw_response.remove_contacts_from_direct_select_segment
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody
 ```
@@ -12559,7 +12600,7 @@ result = await async_client.ucl.with_raw_response.remove_contacts_from_direct_se
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody
 ```
@@ -12587,9 +12628,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_external_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_external_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RemoveContactsFromDirectSelectSegmentByExternalIdErrorBody](act_on/errors/remove_contacts_from_direct_select_segment_by_external_id_error.py)</code>
 
@@ -12597,7 +12638,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12697,7 +12739,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_an_import_definition(account_id: int, import_definition_id: str, *, body: UclV2ImportDefinitionRequest1 | UclV2ImportDefinitionRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateAnImportDefinitionErrorBody]</code></summary>
+<summary><code>def update_an_import_definition(account_id: int, import_definition_id: str, *, body: UclV2ImportDefinitionRequestUpdateAnImportDefinition | UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateAnImportDefinitionErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12723,7 +12765,7 @@ Send a `PUT` request.
 result = client.ucl.with_raw_response.update_an_import_definition(1, "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateAnImportDefinitionErrorBody
 ```
@@ -12734,7 +12776,7 @@ match result:
 result = await async_client.ucl.with_raw_response.update_an_import_definition(1, "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateAnImportDefinitionErrorBody
 ```
@@ -12751,7 +12793,7 @@ match result:
 | --- | --- | --- |
 | <code>account_id</code> | <code>int</code> | The Act-On account Id for this request |
 | <code>import_definition_id</code> | <code>str</code> | The Id of the import definition to update |
-| <code>body</code> | <code>[UclV2ImportDefinitionRequest1](act_on/models/ucl_v2_import_definition_request1.py) \| [UclV2ImportDefinitionRequest1Dict](act_on/models/ucl_v2_import_definition_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[UclV2ImportDefinitionRequestUpdateAnImportDefinition](act_on/models/ucl_v2_import_definition_request_update_an_import_definition.py) \| [UclV2ImportDefinitionRequestUpdateAnImportDefinitionDict](act_on/models/ucl_v2_import_definition_request_update_an_import_definition.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -12762,9 +12804,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateAnImportDefinitionErrorBody](act_on/errors/update_an_import_definition_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateAnImportDefinitionErrorBody](act_on/errors/update_an_import_definition_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateAnImportDefinitionErrorBody](act_on/errors/update_an_import_definition_error.py)</code>
 
@@ -12772,7 +12814,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12784,7 +12826,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match(account_id: str, external_id: str, object_type: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]</code></summary>
+<summary><code>def update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match(account_id: str, external_id: str, object_type: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactExternalIdExternalIdRequest | UclV2ContactExternalIdExternalIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12812,7 +12854,7 @@ result = client.ucl.with_raw_response.update_contact_in_the_act_on_contacts_list
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         # TODO: Handle 'error' of type
         # UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody
@@ -12827,7 +12869,7 @@ result = await async_client.ucl.with_raw_response.update_contact_in_the_act_on_c
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         # TODO: Handle 'error' of type
         # UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody
@@ -12859,9 +12901,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_externalid_objecttype_fallback_to_email_match_error.py)</code>
 
@@ -12869,7 +12911,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12881,7 +12924,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateContactInTheActOnContactsListByIdErrorBody]</code></summary>
+<summary><code>def update_contact_in_the_act_on_contacts_list_by_id(account_id: str, id_: str, *, body: UclV2ContactIdRequest | UclV2ContactIdRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateContactInTheActOnContactsListByIdErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -12909,7 +12952,7 @@ result = client.ucl.with_raw_response.update_contact_in_the_act_on_contacts_list
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateContactInTheActOnContactsListByIdErrorBody
 ```
@@ -12922,7 +12965,7 @@ result = await async_client.ucl.with_raw_response.update_contact_in_the_act_on_c
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateContactInTheActOnContactsListByIdErrorBody
 ```
@@ -12950,9 +12993,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateContactInTheActOnContactsListByIdErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_id_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateContactInTheActOnContactsListByIdErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_id_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateContactInTheActOnContactsListByIdErrorBody](act_on/errors/update_contact_in_the_act_on_contacts_list_by_id_error.py)</code>
 
@@ -12960,7 +13003,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 404, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 404, 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -12972,7 +13016,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_contacts_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]</code></summary>
+<summary><code>def update_contacts_in_the_act_on_contacts_list_by_email_address(account_id: str, email_address: str, *, upsert_contact_policy: UpsertContactPolicyOrStr | None = UpsertContactPolicy.OLDEST_CONTACT, body: UclV2ContactEmailRequest | UclV2ContactEmailRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateContactsInTheActOnContactsListByEmailAddressErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -13000,7 +13044,7 @@ result = client.ucl.with_raw_response.update_contacts_in_the_act_on_contacts_lis
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateContactsInTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -13013,7 +13057,7 @@ result = await async_client.ucl.with_raw_response.update_contacts_in_the_act_on_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateContactsInTheActOnContactsListByEmailAddressErrorBody
 ```
@@ -13042,9 +13086,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateContactsInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/update_contacts_in_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateContactsInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/update_contacts_in_the_act_on_contacts_list_by_email_address_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateContactsInTheActOnContactsListByEmailAddressErrorBody](act_on/errors/update_contacts_in_the_act_on_contacts_list_by_email_address_error.py)</code>
 
@@ -13052,7 +13096,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 406, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 406, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -13064,7 +13109,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_fielddefinition(account_id: str, field_id: str, *, body: UclV2SchemaFieldRequest1 | UclV2SchemaFieldRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateFielddefinitionErrorBody]</code></summary>
+<summary><code>def update_fielddefinition(account_id: str, field_id: str, *, body: UclV2SchemaFieldRequestUpdateFielddefinition | UclV2SchemaFieldRequestUpdateFielddefinitionDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateFielddefinitionErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -13090,7 +13135,7 @@ Send a `PUT` request.
 result = client.ucl.with_raw_response.update_fielddefinition("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateFielddefinitionErrorBody
 ```
@@ -13101,7 +13146,7 @@ match result:
 result = await async_client.ucl.with_raw_response.update_fielddefinition("some example string", "some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateFielddefinitionErrorBody
 ```
@@ -13118,7 +13163,7 @@ match result:
 | --- | --- | --- |
 | <code>account_id</code> | <code>str</code> | The Act-On account Id for this request |
 | <code>field_id</code> | <code>str</code> | The fieldId of the field to update |
-| <code>body</code> | <code>[UclV2SchemaFieldRequest1](act_on/models/ucl_v2_schema_field_request1.py) \| [UclV2SchemaFieldRequest1Dict](act_on/models/ucl_v2_schema_field_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[UclV2SchemaFieldRequestUpdateFielddefinition](act_on/models/ucl_v2_schema_field_request_update_fielddefinition.py) \| [UclV2SchemaFieldRequestUpdateFielddefinitionDict](act_on/models/ucl_v2_schema_field_request_update_fielddefinition.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -13129,9 +13174,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateFielddefinitionErrorBody](act_on/errors/update_fielddefinition_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateFielddefinitionErrorBody](act_on/errors/update_fielddefinition_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateFielddefinitionErrorBody](act_on/errors/update_fielddefinition_error.py)</code>
 
@@ -13139,7 +13184,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 415, 500 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 415, 500 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -13151,7 +13197,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(account_id: str, segment_id: str, *, body: UclV2SegmentRequest1 | UclV2SegmentRequest1Dict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]</code></summary>
+<summary><code>def update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated(account_id: str, segment_id: str, *, body: UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated | UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -13179,7 +13225,7 @@ result = client.ucl.with_raw_response.update_segment_if_its_a_direct_select_segm
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody
 ```
@@ -13192,7 +13238,7 @@ result = await async_client.ucl.with_raw_response.update_segment_if_its_a_direct
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody
 ```
@@ -13209,7 +13255,7 @@ match result:
 | --- | --- | --- |
 | <code>account_id</code> | <code>str</code> | The Act-On account Id for this request |
 | <code>segment_id</code> | <code>str</code> | The Act-On segment Id for this request |
-| <code>body</code> | <code>[UclV2SegmentRequest1](act_on/models/ucl_v2_segment_request1.py) \| [UclV2SegmentRequest1Dict](act_on/models/ucl_v2_segment_request1.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
+| <code>body</code> | <code>[UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated](act_on/models/ucl_v2_segment_request_update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated.py) \| [UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedDict](act_on/models/ucl_v2_segment_request_update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated.py) \| None</code> | The request body.<br>**Default**: <code>None</code> |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](act_on/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
@@ -13220,9 +13266,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody](act_on/errors/update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody](act_on/errors/update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedErrorBody](act_on/errors/update_segment_if_its_a_direct_select_segment_only_the_name_can_be_updated_error.py)</code>
 
@@ -13230,7 +13276,8 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 400, 403, 404, 415 | <code>Any</code> |
+| 400 | <code>dict&#91;str, Any&#93;</code> |
+| 403, 404, 415 | <code>Any</code> |
 | anything unmapped | <code>[RawError](act_on/core/results.py)</code> |
 
 </dd>
@@ -13324,7 +13371,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_account_user(email: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_account_user(email: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -13350,7 +13397,7 @@ Delete one user from an account.
 result = client.user.with_raw_response.delete_account_user("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -13361,7 +13408,7 @@ match result:
 result = await async_client.user.with_raw_response.delete_account_user("some example string")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -13387,9 +13434,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 
@@ -13402,7 +13449,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def delete_account_users(*, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Any, RawError]</code></summary>
+<summary><code>def delete_account_users(*, raw_body: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[dict[str, Any], RawError]</code></summary>
 
 <dl>
 <dd>
@@ -13428,7 +13475,7 @@ Delete one or more users from an account.
 result = client.user.with_raw_response.delete_account_users()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -13439,7 +13486,7 @@ match result:
 result = await async_client.user.with_raw_response.delete_account_users()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type Any
+        ...  # TODO: Handle 'payload' of type dict[str, Any]
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type RawError
 ```
@@ -13465,9 +13512,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;Any, [RawError](act_on/core/results.py)&#93;</code>
+**Returns**: <code>[ApiResult](act_on/core/results.py)&#91;dict&#91;str, Any&#93;, [RawError](act_on/core/results.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>Any</code> -- 200
+**On `Success`**: `payload` is <code>dict&#91;str, Any&#93;</code> -- 200
 
 **On `Failure`**: `error` is <code>[RawError](act_on/core/results.py)</code>
 

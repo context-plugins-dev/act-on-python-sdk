@@ -5,7 +5,7 @@ from typing import Any, Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
 
-GetContactFromListBasedOnCookieIdOrEMailErrorBody: TypeAlias = Any | RawError
+GetContactFromListBasedOnCookieIdOrEMailErrorBody: TypeAlias = dict[str, Any] | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -13,7 +13,7 @@ class _GetContactFromListBasedOnCookieIdOrEMailError:
     def map(self, status_code: int, content: bytes) -> GetContactFromListBasedOnCookieIdOrEMailErrorBody:
         match status_code:
             case 400:
-                return decode_json[Any](content)
+                return decode_json[dict[str, Any]](content)
             case _:
                 return RawError(status_code, content)
 
